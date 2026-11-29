@@ -726,48 +726,58 @@
       </div>
 
       <!-- HOT-3: HOME OF PREMIER LEAGUE -->
-      <a class="link-card" href="https://home-of-premier-league-website.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="premier-league">
-        <div class="card-info">
-          <span class="live-badge" id="epl-badge"><span class="live-dot"></span> HOME OF PREMIER LEAGUE</span>
-          
-          <div id="epl-matches-body"></div>
+      <div class="card-bundle">
+        <a class="link-card" href="https://home-of-premier-league-website.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="premier-league">
+          <div class="card-info">
+            <span class="live-badge" id="epl-badge"><span class="live-dot"></span> HOME OF PREMIER LEAGUE</span>
+            
+            <div id="epl-matches-body"></div>
 
-          <div class="match-details" style="margin-top: 4px;">
-            <span id="epl-time"><i class="fa-regular fa-clock"></i> Loading...</span>
-          </div>
+            <div class="match-details" style="margin-top: 4px;">
+              <span id="epl-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            </div>
 
-          <div class="countdown-timer" id="epl-countdown">
-            <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            <div class="countdown-timer" id="epl-countdown">
+              <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            </div>
+            <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-premier-league">0</span> clicks</span>
           </div>
-          <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-premier-league">0</span> clicks</span>
-        </div>
-        <div class="card-right-group">
-          <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
-        </div>
-      </a>
+          <div class="card-right-group">
+            <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
+          </div>
+        </a>
+        <button type="button" class="schedule-trigger-btn" onclick="openSchedulePage('epl')">
+          <i class="fa-solid fa-calendar-days"></i> To review the full schedule, please click here!
+        </button>
+      </div>
 
       <!-- HOT-4: HOME OF LALIGA -->
-      <a class="link-card" href="https://home-of-la-liga.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="la-liga">
-        <div class="card-info">
-          <span class="live-badge" id="laliga-badge"><span class="live-dot"></span> HOME OF LA LIGA</span>
-          
-          <div id="laliga-matches-body"></div>
+      <div class="card-bundle">
+        <a class="link-card" href="https://home-of-la-liga.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="la-liga">
+          <div class="card-info">
+            <span class="live-badge" id="laliga-badge"><span class="live-dot"></span> HOME OF LA LIGA</span>
+            
+            <div id="laliga-matches-body"></div>
 
-          <div class="match-details" style="margin-top: 4px;">
-            <span id="laliga-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            <div class="match-details" style="margin-top: 4px;">
+              <span id="laliga-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            </div>
+
+            <div class="countdown-timer" id="laliga-countdown">
+              <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            </div>
+            <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-la-liga">0</span> clicks</span>
           </div>
-
-          <div class="countdown-timer" id="laliga-countdown">
-            <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+          <div class="card-right-group">
+            <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
           </div>
-          <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-la-liga">0</span> clicks</span>
-        </div>
-        <div class="card-right-group">
-          <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
-        </div>
-      </a>
+        </a>
+        <button type="button" class="schedule-trigger-btn" onclick="openSchedulePage('laliga')">
+          <i class="fa-solid fa-calendar-days"></i> To review the full schedule, please click here!
+        </button>
+      </div>
 
-<!-- HOT-5: HOME OF UEFA (Compact Box + Description + League Pills + Schedule Trigger Button) -->
+      <!-- HOT-5: HOME OF UEFA -->
       <div class="card-bundle">
         <a class="link-card" href="https://home-of-uefa.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="uefa">
           <div class="card-info">
@@ -775,14 +785,13 @@
             <div class="match-details" style="margin-top: 2px;">
               <span><i class="fa-solid fa-circle-info" style="color: var(--neon-cyan);"></i> Watch all UEFA competitions and live matches here!</span>
             </div>
-<!-- Home of UEFA -->
-<div class="league-pills-wrap">
-  <span class="league-pill">UEFA Champions League</span>
-  <span class="league-pill">UEFA Europa League</span>
-  <span class="league-pill">UEFA Conference League</span>
-  <span class="league-pill">UEFA Youth League</span>
-  <span class="league-pill">UEFA Nations League</span>
-</div>
+            <div class="league-pills-wrap">
+              <span class="league-pill">UEFA Champions League</span>
+              <span class="league-pill">UEFA Europa League</span>
+              <span class="league-pill">UEFA Conference League</span>
+              <span class="league-pill">UEFA Youth League</span>
+              <span class="league-pill">UEFA Nations League</span>
+            </div>
             <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-uefa">0</span> clicks</span>
           </div>
           <div class="card-right-group">
@@ -790,11 +799,11 @@
           </div>
         </a>
         <button type="button" class="schedule-trigger-btn" onclick="openSchedulePage('uefa')">
-          <i class="fa-solid fa-calendar-days"></i> To review the schedule, please click here!
+          <i class="fa-solid fa-calendar-days"></i> To review the full schedule, please click here!
         </button>
       </div>
 
-      <!-- HOT-1: FOOTBALL XTRA (Compact Box + Description + League Pills + Schedule Trigger Button) -->
+      <!-- HOT-1: FOOTBALL XTRA -->
       <div class="card-bundle">
         <a class="link-card" href="https://football-xtra.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="football-xtra">
           <div class="card-info">
@@ -802,30 +811,29 @@
             <div class="match-details" style="margin-top: 2px;">
               <span><i class="fa-solid fa-circle-info" style="color: var(--neon-cyan);"></i> Watch all extra football leagues and international matches here!</span>
             </div>
-<!-- Football XTRA -->
-<div class="league-pills-wrap">
-  <span class="league-pill">Bundesliga</span>
-  <span class="league-pill">Bundesliga 2</span>
-  <span class="league-pill">Serie A</span>
-  <span class="league-pill">Serie B</span>
-  <span class="league-pill">Ligue 1</span>
-  <span class="league-pill">Super Lig</span>
-  <span class="league-pill">Ekstraklasa</span>
-  <span class="league-pill">Primeira Liga</span>
-  <span class="league-pill">Eredivisie</span>
-  <span class="league-pill">Bundesliga (Austria)</span>
-  <span class="league-pill">Ligat Ha’Al</span>
-  <span class="league-pill">Liga Leumit</span>
-  <span class="league-pill">Liga I</span>
-  <span class="league-pill">Liga II</span>
-  <span class="league-pill">DFB Pokal</span>
-  <span class="league-pill">Russian Cup</span>
-  <span class="league-pill">FIFA U-17 World Cup</span>
-  <span class="league-pill">Liga MX</span>
-  <span class="league-pill">Copa Libertadores</span>
-  <span class="league-pill">CAF Champions League</span>
-  <span class="league-pill">CAF Confederation Cup</span>
-</div>
+            <div class="league-pills-wrap">
+              <span class="league-pill">Bundesliga</span>
+              <span class="league-pill">Bundesliga 2</span>
+              <span class="league-pill">Serie A</span>
+              <span class="league-pill">Serie B</span>
+              <span class="league-pill">Ligue 1</span>
+              <span class="league-pill">Super Lig</span>
+              <span class="league-pill">Ekstraklasa</span>
+              <span class="league-pill">Primeira Liga</span>
+              <span class="league-pill">Eredivisie</span>
+              <span class="league-pill">Bundesliga (Austria)</span>
+              <span class="league-pill">Ligat Ha’Al</span>
+              <span class="league-pill">Liga Leumit</span>
+              <span class="league-pill">Liga I</span>
+              <span class="league-pill">Liga II</span>
+              <span class="league-pill">DFB Pokal</span>
+              <span class="league-pill">Russian Cup</span>
+              <span class="league-pill">FIFA U-17 World Cup</span>
+              <span class="league-pill">Liga MX</span>
+              <span class="league-pill">Copa Libertadores</span>
+              <span class="league-pill">CAF Champions League</span>
+              <span class="league-pill">CAF Confederation Cup</span>
+            </div>
             <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-football-xtra">0</span> clicks</span>
           </div>
           <div class="card-right-group">
@@ -833,7 +841,7 @@
           </div>
         </a>
         <button type="button" class="schedule-trigger-btn" onclick="openSchedulePage('xtra')">
-          <i class="fa-solid fa-calendar-days"></i> To review the schedule, please click here!
+          <i class="fa-solid fa-calendar-days"></i> To review the full schedule, please click here!
         </button>
       </div>
 
@@ -843,89 +851,109 @@
         <div class="section-sub-label">Ready for fast live events!</div>
       </div>
 
-            <!-- HOT-6: NOW SPORTS LIVE EVENT 1 -->
-      <a class="link-card" href="https://now-sports-live-event-website.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="hot-1">
-        <div class="card-info">
-          <span class="live-badge" id="nowsports1-badge"><span class="live-dot"></span> NOW SPORTS LIVE EVENT 1</span>
-          
-          <div id="nowsports1-matches-body"></div>
+      <!-- HOT-6: NOW SPORTS LIVE EVENT 1 -->
+      <div class="card-bundle">
+        <a class="link-card" href="https://now-sports-live-event-website.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="hot-1">
+          <div class="card-info">
+            <span class="live-badge" id="nowsports1-badge"><span class="live-dot"></span> NOW SPORTS LIVE EVENT 1</span>
+            
+            <div id="nowsports1-matches-body"></div>
 
-          <div class="match-details" style="margin-top: 4px;">
-            <span id="nowsports1-time"><i class="fa-regular fa-clock"></i> Loading...</span>
-          </div>
+            <div class="match-details" style="margin-top: 4px;">
+              <span id="nowsports1-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            </div>
 
-          <div class="countdown-timer" id="nowsports1-countdown">
-            <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            <div class="countdown-timer" id="nowsports1-countdown">
+              <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            </div>
+            <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-hot-1">0</span> clicks</span>
           </div>
-          <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-hot-1">0</span> clicks</span>
-        </div>
-        <div class="card-right-group">
-          <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
-        </div>
-      </a>
+          <div class="card-right-group">
+            <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
+          </div>
+        </a>
+        <button type="button" class="schedule-trigger-btn" onclick="openSchedulePage('nowsports1')">
+          <i class="fa-solid fa-calendar-days"></i> To review the full schedule, please click here!
+        </button>
+      </div>
 
       <!-- Now Sports Live Event 2 -->
-      <a class="link-card" href="https://now-sports-live-event-2.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="now-sports-2">
-        <div class="card-info">
-          <span class="live-badge" id="nowsports2-badge"><span class="live-dot"></span> NOW SPORTS LIVE EVENT 2</span>
-          
-          <div id="nowsports2-matches-body"></div>
+      <div class="card-bundle">
+        <a class="link-card" href="https://now-sports-live-event-2.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="now-sports-2">
+          <div class="card-info">
+            <span class="live-badge" id="nowsports2-badge"><span class="live-dot"></span> NOW SPORTS LIVE EVENT 2</span>
+            
+            <div id="nowsports2-matches-body"></div>
 
-          <div class="match-details" style="margin-top: 4px;">
-            <span id="nowsports2-time"><i class="fa-regular fa-clock"></i> Loading...</span>
-          </div>
+            <div class="match-details" style="margin-top: 4px;">
+              <span id="nowsports2-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            </div>
 
-          <div class="countdown-timer" id="nowsports2-countdown">
-            <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            <div class="countdown-timer" id="nowsports2-countdown">
+              <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            </div>
+            <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-now-sports-2">0</span> clicks</span>
           </div>
-          <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-now-sports-2">0</span> clicks</span>
-        </div>
-        <div class="card-right-group">
-          <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
-        </div>
-      </a>
+          <div class="card-right-group">
+            <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
+          </div>
+        </a>
+        <button type="button" class="schedule-trigger-btn" onclick="openSchedulePage('nowsports2')">
+          <i class="fa-solid fa-calendar-days"></i> To review the full schedule, please click here!
+        </button>
+      </div>
 
       <!-- Now Sports Live Event 3 -->
-      <a class="link-card" href="https://now-sports-live-event-3-website.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="hot-2">
-        <div class="card-info">
-          <span class="live-badge" id="nowsports3-badge"><span class="live-dot"></span> NOW SPORTS LIVE EVENT 3</span>
-          
-          <div id="nowsports3-matches-body"></div>
+      <div class="card-bundle">
+        <a class="link-card" href="https://now-sports-live-event-3-website.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="hot-2">
+          <div class="card-info">
+            <span class="live-badge" id="nowsports3-badge"><span class="live-dot"></span> NOW SPORTS LIVE EVENT 3</span>
+            
+            <div id="nowsports3-matches-body"></div>
 
-          <div class="match-details" style="margin-top: 4px;">
-            <span id="nowsports3-time"><i class="fa-regular fa-clock"></i> Loading...</span>
-          </div>
+            <div class="match-details" style="margin-top: 4px;">
+              <span id="nowsports3-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            </div>
 
-          <div class="countdown-timer" id="nowsports3-countdown">
-            <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            <div class="countdown-timer" id="nowsports3-countdown">
+              <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            </div>
+            <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-hot-2">0</span> clicks</span>
           </div>
-          <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-hot-2">0</span> clicks</span>
-        </div>
-        <div class="card-right-group">
-          <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
-        </div>
-      </a>
+          <div class="card-right-group">
+            <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
+          </div>
+        </a>
+        <button type="button" class="schedule-trigger-btn" onclick="openSchedulePage('nowsports3')">
+          <i class="fa-solid fa-calendar-days"></i> To review the full schedule, please click here!
+        </button>
+      </div>
 
       <!-- Now Sports Live Event 4 -->
-      <a class="link-card" href="https://now-sports-live-event-4-website.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="hot-4">
-        <div class="card-info">
-          <span class="live-badge" id="nowsports4-badge"><span class="live-dot"></span> NOW SPORTS LIVE EVENT 4</span>
-          
-          <div id="nowsports4-matches-body"></div>
+      <div class="card-bundle">
+        <a class="link-card" href="https://now-sports-live-event-4-website.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="hot-4">
+          <div class="card-info">
+            <span class="live-badge" id="nowsports4-badge"><span class="live-dot"></span> NOW SPORTS LIVE EVENT 4</span>
+            
+            <div id="nowsports4-matches-body"></div>
 
-          <div class="match-details" style="margin-top: 4px;">
-            <span id="nowsports4-time"><i class="fa-regular fa-clock"></i> Loading...</span>
-          </div>
+            <div class="match-details" style="margin-top: 4px;">
+              <span id="nowsports4-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            </div>
 
-          <div class="countdown-timer" id="nowsports4-countdown">
-            <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            <div class="countdown-timer" id="nowsports4-countdown">
+              <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            </div>
+            <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-hot-4">0</span> clicks</span>
           </div>
-          <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-hot-4">0</span> clicks</span>
-        </div>
-        <div class="card-right-group">
-          <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
-        </div>
-      </a>
+          <div class="card-right-group">
+            <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
+          </div>
+        </a>
+        <button type="button" class="schedule-trigger-btn" onclick="openSchedulePage('nowsports4')">
+          <i class="fa-solid fa-calendar-days"></i> To review the full schedule, please click here!
+        </button>
+      </div>
 
       <!-- Mini Website Project -->
       <div class="section-title">
@@ -934,90 +962,110 @@
       </div>
 
       <!-- FIFA+ Live Stream Hub -->
-      <a class="link-card" href="https://fifa-plus-live-stream-hub.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="fifa-plus">
-        <div class="card-info">
-          <span class="site-name">FIFA+ Live Stream Hub</span>
-          <div class="match-details" style="margin-top: 2px;">
-            <span><i class="fa-solid fa-circle-info" style="color: var(--neon-cyan);"></i> Stream past world cup matches and other FIFA matches here!</span>
+      <div class="card-bundle">
+        <a class="link-card" href="https://fifa-plus-live-stream-hub.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="fifa-plus">
+          <div class="card-info">
+            <span class="site-name">FIFA+ Live Stream Hub</span>
+            <div class="match-details" style="margin-top: 2px;">
+              <span><i class="fa-solid fa-circle-info" style="color: var(--neon-cyan);"></i> Stream past world cup matches and other FIFA matches here!</span>
+            </div>
+            <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-fifa-plus">0</span> clicks</span>
           </div>
-          <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-fifa-plus">0</span> clicks</span>
-        </div>
-        <div class="card-right-group">
-          <div class="card-action-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-        </div>
-      </a>
-
-<!-- International Friendlies Hub -->
-      <a class="link-card" href="https://example.com" target="_blank" rel="noopener noreferrer" data-track-id="intl-friendlies">
-        <div class="card-info">
-          <span class="live-badge" id="intlfriendlies-badge"><span class="live-dot"></span> INTERNATIONAL FRIENDLIES HUB</span>
-
-          <div id="intlfriendlies-matches-body"></div>
-
-          <div class="match-details" style="margin-top: 4px;">
-            <span id="intlfriendlies-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+          <div class="card-right-group">
+            <div class="card-action-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
           </div>
+        </a>
+        <button type="button" class="schedule-trigger-btn" onclick="openSchedulePage('fifaplus')">
+          <i class="fa-solid fa-calendar-days"></i> To review the full schedule, please click here!
+        </button>
+      </div>
 
-          <div class="countdown-timer" id="intlfriendlies-countdown">
-            <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+      <!-- International Friendlies Hub -->
+      <div class="card-bundle">
+        <a class="link-card" href="https://example.com" target="_blank" rel="noopener noreferrer" data-track-id="intl-friendlies">
+          <div class="card-info">
+            <span class="live-badge" id="intlfriendlies-badge"><span class="live-dot"></span> INTERNATIONAL FRIENDLIES HUB</span>
+
+            <div id="intlfriendlies-matches-body"></div>
+
+            <div class="match-details" style="margin-top: 4px;">
+              <span id="intlfriendlies-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            </div>
+
+            <div class="countdown-timer" id="intlfriendlies-countdown">
+              <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            </div>
+            <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-intl-friendlies">0</span> clicks</span>
           </div>
-          <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-intl-friendlies">0</span> clicks</span>
-        </div>
-        <div class="card-right-group">
-          <button class="fav-btn" data-id="intl-friendlies" title="Favourite" onclick="toggleFav(event, 'intl-friendlies')">
-            <i class="fa-solid fa-star"></i>
-          </button>
-          <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
-        </div>
-      </a>
+          <div class="card-right-group">
+            <button class="fav-btn" data-id="intl-friendlies" title="Favourite" onclick="toggleFav(event, 'intl-friendlies')">
+              <i class="fa-solid fa-star"></i>
+            </button>
+            <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
+          </div>
+        </a>
+        <button type="button" class="schedule-trigger-btn" onclick="openSchedulePage('intlfriendlies')">
+          <i class="fa-solid fa-calendar-days"></i> To review the full schedule, please click here!
+        </button>
+      </div>
 
       <!-- ASEAN Football Hub -->
-      <a class="link-card" href="https://example.com" target="_blank" rel="noopener noreferrer" data-track-id="asean-football">
-        <div class="card-info">
-          <span class="live-badge" id="aseanfootball-badge"><span class="live-dot"></span> ASEAN FOOTBALL HUB</span>
+      <div class="card-bundle">
+        <a class="link-card" href="https://example.com" target="_blank" rel="noopener noreferrer" data-track-id="asean-football">
+          <div class="card-info">
+            <span class="live-badge" id="aseanfootball-badge"><span class="live-dot"></span> ASEAN FOOTBALL HUB</span>
 
-          <div id="aseanfootball-matches-body"></div>
+            <div id="aseanfootball-matches-body"></div>
 
-          <div class="match-details" style="margin-top: 4px;">
-            <span id="aseanfootball-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            <div class="match-details" style="margin-top: 4px;">
+              <span id="aseanfootball-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            </div>
+
+            <div class="countdown-timer" id="aseanfootball-countdown">
+              <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            </div>
+            <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-asean-football">0</span> clicks</span>
           </div>
-
-          <div class="countdown-timer" id="aseanfootball-countdown">
-            <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+          <div class="card-right-group">
+            <button class="fav-btn" data-id="asean-football" title="Favourite" onclick="toggleFav(event, 'asean-football')">
+              <i class="fa-solid fa-star"></i>
+            </button>
+            <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
           </div>
-          <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-asean-football">0</span> clicks</span>
-        </div>
-        <div class="card-right-group">
-          <button class="fav-btn" data-id="asean-football" title="Favourite" onclick="toggleFav(event, 'asean-football')">
-            <i class="fa-solid fa-star"></i>
-          </button>
-          <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
-        </div>
-      </a>
+        </a>
+        <button type="button" class="schedule-trigger-btn" onclick="openSchedulePage('aseanfootball')">
+          <i class="fa-solid fa-calendar-days"></i> To review the full schedule, please click here!
+        </button>
+      </div>
 
       <!-- Football+ -->
-      <a class="link-card" href="https://example.com" target="_blank" rel="noopener noreferrer" data-track-id="football-plus">
-        <div class="card-info">
-          <span class="live-badge" id="footballplus-badge"><span class="live-dot"></span> FOOTBALL+</span>
+      <div class="card-bundle">
+        <a class="link-card" href="https://example.com" target="_blank" rel="noopener noreferrer" data-track-id="football-plus">
+          <div class="card-info">
+            <span class="live-badge" id="footballplus-badge"><span class="live-dot"></span> FOOTBALL+</span>
 
-          <div id="footballplus-matches-body"></div>
+            <div id="footballplus-matches-body"></div>
 
-          <div class="match-details" style="margin-top: 4px;">
-            <span id="footballplus-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            <div class="match-details" style="margin-top: 4px;">
+              <span id="footballplus-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            </div>
+
+            <div class="countdown-timer" id="footballplus-countdown">
+              <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            </div>
+            <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-football-plus">0</span> clicks</span>
           </div>
-
-          <div class="countdown-timer" id="footballplus-countdown">
-            <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+          <div class="card-right-group">
+            <button class="fav-btn" data-id="football-plus" title="Favourite" onclick="toggleFav(event, 'football-plus')">
+              <i class="fa-solid fa-star"></i>
+            </button>
+            <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
           </div>
-          <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-football-plus">0</span> clicks</span>
-        </div>
-        <div class="card-right-group">
-          <button class="fav-btn" data-id="football-plus" title="Favourite" onclick="toggleFav(event, 'football-plus')">
-            <i class="fa-solid fa-star"></i>
-          </button>
-          <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
-        </div>
-      </a>
+        </a>
+        <button type="button" class="schedule-trigger-btn" onclick="openSchedulePage('footballplus')">
+          <i class="fa-solid fa-calendar-days"></i> To review the full schedule, please click here!
+        </button>
+      </div>
 
       <!-- Other Websites -->
       <div class="section-title">
@@ -1025,97 +1073,117 @@
       </div>
 
       <!-- HOT-2: FORMULA 1 LIVE STREAMING HUB -->
-      <a class="link-card" href="https://f1-live-streaming-hub.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="f1-hub">
-        <div class="card-info">
-          <span class="live-badge" id="f1-badge"><span class="live-dot"></span> FORMULA 1 LIVE STREAMING HUB</span>
-          
-          <div id="f1-matches-body"></div>
+      <div class="card-bundle">
+        <a class="link-card" href="https://f1-live-streaming-hub.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="f1-hub">
+          <div class="card-info">
+            <span class="live-badge" id="f1-badge"><span class="live-dot"></span> FORMULA 1 LIVE STREAMING HUB</span>
+            
+            <div id="f1-matches-body"></div>
 
-          <div class="match-details" style="margin-top: 4px;">
-            <span id="f1-time"><i class="fa-regular fa-clock"></i> Loading...</span>
-          </div>
+            <div class="match-details" style="margin-top: 4px;">
+              <span id="f1-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            </div>
 
-          <div class="countdown-timer" id="f1-countdown">
-            <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            <div class="countdown-timer" id="f1-countdown">
+              <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            </div>
+            <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-f1-hub">0</span> clicks</span>
           </div>
-          <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-f1-hub">0</span> clicks</span>
-        </div>
-        <div class="card-right-group">
-          <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
-        </div>
-      </a>
+          <div class="card-right-group">
+            <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
+          </div>
+        </a>
+        <button type="button" class="schedule-trigger-btn" onclick="openSchedulePage('f1')">
+          <i class="fa-solid fa-calendar-days"></i> To review the full schedule, please click here!
+        </button>
+      </div>
 
       <!-- MotoGP Live Streaming Hub -->
-      <a class="link-card" href="https://moto-gp-live-streaming-hub.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="moto-gp">
-        <div class="card-info">
-          <span class="live-badge" id="motogp-badge"><span class="live-dot"></span> MOTOGP LIVE STREAMING HUB</span>
-          
-          <div id="motogp-matches-body"></div>
+      <div class="card-bundle">
+        <a class="link-card" href="https://moto-gp-live-streaming-hub.vercel.app/" target="_blank" rel="noopener noreferrer" data-track-id="moto-gp">
+          <div class="card-info">
+            <span class="live-badge" id="motogp-badge"><span class="live-dot"></span> MOTOGP LIVE STREAMING HUB</span>
+            
+            <div id="motogp-matches-body"></div>
 
-          <div class="match-details" style="margin-top: 4px;">
-            <span id="motogp-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            <div class="match-details" style="margin-top: 4px;">
+              <span id="motogp-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            </div>
+
+            <div class="countdown-timer" id="motogp-countdown">
+              <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            </div>
+            <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-moto-gp">0</span> clicks</span>
           </div>
-
-          <div class="countdown-timer" id="motogp-countdown">
-            <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+          <div class="card-right-group">
+            <button class="fav-btn" data-id="moto-gp" title="Favourite" onclick="toggleFav(event, 'moto-gp')">
+              <i class="fa-solid fa-star"></i>
+            </button>
+            <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
           </div>
-          <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-moto-gp">0</span> clicks</span>
-        </div>
-        <div class="card-right-group">
-          <button class="fav-btn" data-id="moto-gp" title="Favourite" onclick="toggleFav(event, 'moto-gp')">
-            <i class="fa-solid fa-star"></i>
-          </button>
-          <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
-        </div>
-      </a>
+        </a>
+        <button type="button" class="schedule-trigger-btn" onclick="openSchedulePage('motogp')">
+          <i class="fa-solid fa-calendar-days"></i> To review the full schedule, please click here!
+        </button>
+      </div>
 
-<!-- Home of Motorsports Action+ -->
-      <a class="link-card" href="https://example.com" target="_blank" rel="noopener noreferrer" data-track-id="motorsports-plus">
-        <div class="card-info">
-          <span class="live-badge" id="motorsportsplus-badge"><span class="live-dot"></span> HOME OF MOTORSPORTS ACTION+</span>
-          
-          <div id="motorsportsplus-matches-body"></div>
+      <!-- Home of Motorsports Action+ -->
+      <div class="card-bundle">
+        <a class="link-card" href="https://example.com" target="_blank" rel="noopener noreferrer" data-track-id="motorsports-plus">
+          <div class="card-info">
+            <span class="live-badge" id="motorsportsplus-badge"><span class="live-dot"></span> HOME OF MOTORSPORTS ACTION+</span>
+            
+            <div id="motorsportsplus-matches-body"></div>
 
-          <div class="match-details" style="margin-top: 4px;">
-            <span id="motorsportsplus-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            <div class="match-details" style="margin-top: 4px;">
+              <span id="motorsportsplus-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            </div>
+
+            <div class="countdown-timer" id="motorsportsplus-countdown">
+              <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            </div>
+            <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-motorsports-plus">0</span> clicks</span>
           </div>
-
-          <div class="countdown-timer" id="motorsportsplus-countdown">
-            <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+          <div class="card-right-group">
+            <button class="fav-btn" data-id="motorsports-plus" title="Favourite" onclick="toggleFav(event, 'motorsports-plus')">
+              <i class="fa-solid fa-star"></i>
+            </button>
+            <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
           </div>
-          <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-motorsports-plus">0</span> clicks</span>
-        </div>
-        <div class="card-right-group">
-          <button class="fav-btn" data-id="motorsports-plus" title="Favourite" onclick="toggleFav(event, 'motorsports-plus')">
-            <i class="fa-solid fa-star"></i>
-          </button>
-          <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
-        </div>
-      </a>
+        </a>
+        <button type="button" class="schedule-trigger-btn" onclick="openSchedulePage('motorsportsplus')">
+          <i class="fa-solid fa-calendar-days"></i> To review the full schedule, please click here!
+        </button>
+      </div>
 
       <!-- Sports+ -->
-      <a class="link-card" href="https://example.com" target="_blank" rel="noopener noreferrer" data-track-id="sports-plus">
-        <div class="card-info">
-          <span class="live-badge" id="sportsplus-badge"><span class="live-dot"></span> SPORTS+</span>
-          
-          <div id="sportsplus-matches-body"></div>
+      <div class="card-bundle">
+        <a class="link-card" href="https://example.com" target="_blank" rel="noopener noreferrer" data-track-id="sports-plus">
+          <div class="card-info">
+            <span class="live-badge" id="sportsplus-badge"><span class="live-dot"></span> SPORTS+</span>
+            
+            <div id="sportsplus-matches-body"></div>
 
-          <div class="match-details" style="margin-top: 4px;">
-            <span id="sportsplus-time"><i class="fa-regular fa-clock"></i> Loading...</span>
-          </div>
+            <div class="match-details" style="margin-top: 4px;">
+              <span id="sportsplus-time"><i class="fa-regular fa-clock"></i> Loading...</span>
+            </div>
 
-          <div class="countdown-timer" id="sportsplus-countdown">
-            <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            <div class="countdown-timer" id="sportsplus-countdown">
+              <i class="fa-solid fa-hourglass-half"></i> <span class="time-text">Loading...</span>
+            </div>
+            <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-sports-plus">0</span> clicks</span>
           </div>
-          <span class="click-counter"><i class="fa-solid fa-eye"></i> <span id="click-sports-plus">0</span> clicks</span>
-        </div>
-        <div class="card-right-group">
-          <button class="fav-btn" data-id="sports-plus" title="Favourite" onclick="toggleFav(event, 'sports-plus')">
-            <i class="fa-solid fa-star"></i>
-          </button>
-          <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
-        </div>
-      </a>
+          <div class="card-right-group">
+            <button class="fav-btn" data-id="sports-plus" title="Favourite" onclick="toggleFav(event, 'sports-plus')">
+              <i class="fa-solid fa-star"></i>
+            </button>
+            <div class="card-action-icon"><i class="fa-solid fa-play"></i></div>
+          </div>
+        </a>
+        <button type="button" class="schedule-trigger-btn" onclick="openSchedulePage('sportsplus')">
+          <i class="fa-solid fa-calendar-days"></i> To review the full schedule, please click here!
+        </button>
+      </div>
     </div>
 
     <!-- ==================== IN-PAGE DEDICATED SCHEDULE VIEW ==================== -->
@@ -1267,492 +1335,77 @@
       });
     }
 
-/* ==================== FULL SCHEDULES DATA (HOME OF UEFA & FOOTBALL XTRA) ==================== */
-// Dikemaskini: 29 November 2026
-// Helper M(): M(masa "HH:MM", pasukan, channel, tarikh "YYYY-MM-DD", durasi = 120)
-// kickoffISO dijana automatik dalam MYT (+08:00).
-const M = (time, teams, channel, d, durationMinutes = 120) => ({
-  time, teams, channel,
-  kickoffISO: `${d}T${time}:00+08:00`,
-  durationMinutes
-});
+    /* ==================== TEST FULL SCHEDULES DATA (ALL PLATFORMS) ==================== */
+    const M = (time, teams, channel, d, durationMinutes = 120) => ({
+      time, teams, channel,
+      kickoffISO: `${d}T${time}:00+08:00`,
+      durationMinutes
+    });
 
-const platformSchedules = {
-  uefa: {
-    title: "HOME OF UEFA — FULL SCHEDULE",
-    subtitle: "Complete match listings, live countdowns & exciting matches.",
-    url: "https://home-of-uefa.vercel.app/",
-    leagues: [
-      {
-        name: "UEFA Champions League",
-        dates: [
-          { date: "Wednesday, 9 December 2026", matches: [
-            M("04:00", "Aston Villa vs PSG", "TNT Sports 1", "2026-12-09")
-          ]},
-          { date: "Thursday, 10 December 2026", matches: [
-            M("04:00", "Arsenal vs Real Madrid", "TNT Sports 1", "2026-12-10")
-          ]}
-        ]
-      },
-      {
-        name: "UEFA Europa League",
-        dates: [
-          { date: "Friday, 27 November 2026", matches: [
-            M("01:45", "Celta de Vigo vs AFC Bournemouth", "Prima Sport 2, beIN Sports Arabia 3, TNT Sports 1", "2026-11-27"),
-            M("01:45", "Dinamo Zagreb vs Bayer Leverkusen", "beIN Sports Arabia 6", "2026-11-27"),
-            M("01:45", "Olympiakos Piraeus vs Milan", "Sport TV Belarus, Prima Sport 3, beIN Sports Arabia 1", "2026-11-27"),
-            M("01:45", "Olympique Marseille vs Levski Sofia", "Canal+ Foot France, Prima Sport 5, beIN Sports Arabia 4", "2026-11-27"),
-            M("01:45", "Union Saint-Gilloise vs Lech Poznań", "Prima Sport 4", "2026-11-27"),
-            M("01:45", "Viktoria Plzeň vs Benfica", "beIN Sports Arabia 8", "2026-11-27"),
-            M("04:00", "Crystal Palace vs Real Sociedad", "Prima Sport 4, beIN Sports Arabia 3, TNT Sports 1", "2026-11-27"),
-            M("04:00", "Ferencváros vs Celje", "Prima Sport 3", "2026-11-27"),
-            M("04:00", "Juventus vs Omonia Nicosia", "Prima Sport 2, beIN Sports Arabia 2, IRIB Varzesh", "2026-11-27"),
-            M("04:00", "NEC vs Rennes", "Canal+ Foot France, beIN Sports Arabia 6", "2026-11-27"),
-            M("04:00", "Olympique Lyonnais vs Lillestrøm", "beIN Sports Arabia 5", "2026-11-27"),
-            M("04:00", "Sunderland vs Jagiellonia Białystok", "beIN Sports Arabia 4", "2026-11-27"),
-            M("04:00", "Torreense vs Celtic", "beIN Sports Arabia 9", "2026-11-27"),
-            M("21:00", "Hajduk Split vs Sint", "beIN Sports Arabia 4", "2026-11-27")
-          ]},
-          { date: "Friday, 11 December 2026", matches: [
-            M("01:45", "Jagiellonia Białystok vs Crystal Palace", "TNT Sports 1", "2026-12-11"),
-            M("04:00", "AFC Bournemouth vs Viktoria Plzeň", "TNT Sports 1", "2026-12-11")
-          ]}
-        ]
-      },
-      {
-        name: "UEFA Conference League",
-        dates: [
-          { date: "Thursday, 26 November 2026", matches: [
-            M("23:30", "Kairat vs Mjällby", "Sport TV Belarus, Prima Sport 2, beIN Sports Arabia 2", "2026-11-26")
-          ]},
-          { date: "Friday, 27 November 2026", matches: [
-            M("01:45", "Ajax vs Thun", "beIN Sports Arabia 9", "2026-11-27"),
-            M("01:45", "Brighton & Hove Albion vs CSU Craiova", "Prima Sport 1, beIN Sports Arabia 2", "2026-11-27"),
-            M("01:45", "Hearts vs Monaco", "Canal+ Sport France, beIN Sports Arabia 5", "2026-11-27"),
-            M("04:00", "Borac Banja Luka vs Atalanta", "beIN Sports Arabia 8", "2026-11-27"),
-            M("04:00", "CSKA Sofia vs Trabzonspor", "Sport TV Belarus, beIN Sports Arabia 1", "2026-11-27")
-          ]},
-          { date: "Friday, 18 December 2026", matches: [
-            M("04:00", "Panathinaikos vs Brighton & Hove Albion", "TNT Sports 1", "2026-12-18")
-          ]}
-        ]
-      },
-      {
-        name: "UEFA Nations League",
-        dates: [
-          { date: "Friday, 26 March 2027", matches: [
-            M("03:45", "Spain vs France", "TVE La 1", "2027-03-26")
-          ]},
-          { date: "Monday, 29 March 2027", matches: [
-            M("02:45", "France vs Spain", "TVE La 1", "2027-03-29")
-          ]}
-        ]
-      }
-    ]
-  },
+    const buildTestSchedule = (label, url) => ({
+      title: `${label} — FULL SCHEDULE`,
+      subtitle: "Complete broadcasting schedule & TV channels.",
+      url,
+      leagues: [
+        {
+          name: "LIGA YB MEDIA GROUP",
+          dates: [
+            {
+              date: "Monday, 30 November 2026",
+              matches: [
+                M("12:00 AM", "Hasbi FC vs Kamal Ataturk FC", "YB Media Group Live", "2026-11-30", 120)
+              ]
+            }
+          ]
+        }
+      ]
+    });
 
-  xtra: {
-    title: "FOOTBALL XTRA — FULL SCHEDULE",
-    subtitle: "Complete match listings, live countdowns & exciting matches.",
-    url: "https://football-xtra.vercel.app/",
-    leagues: [
-      {
-        name: "Bundesliga",
-        dates: [
-          { date: "Saturday, 28 November 2026", matches: [
-            M("03:30", "Werder Bremen vs Borussia M'gladbach", "beIN Sports MAX 4 France, Sport TV Belarus, Prima Sport 3", "2026-11-28"),
-            M("22:30", "Hamburger SV vs Bayern München", "Telemundo, beIN Sports MAX 4 France, Sport TV Belarus, Prima Sport 4", "2026-11-28"),
-            M("22:30", "Mainz 05 vs Union Berlin", "beIN Sports MAX 5 France", "2026-11-28")
-          ]},
-          { date: "Sunday, 29 November 2026", matches: [
-            M("01:30", "Stuttgart vs Eintracht Frankfurt", "Prima Sport 4", "2026-11-29"),
-            M("22:30", "Freiburg vs RB Leipzig", "Telemundo, Sport TV Belarus, Prima Sport 3", "2026-11-29")
-          ]},
-          { date: "Monday, 30 November 2026", matches: [
-            M("00:30", "Hoffenheim vs Augsburg", "beIN Sports MAX 5 France, Prima Sport 3", "2026-11-30"),
-            M("02:30", "Borussia Dortmund vs Bayer Leverkusen", "beIN Sports 2 France, Sport TV Belarus, Prima Sport 3, IRIB Varzesh", "2026-11-30")
-          ]},
-          { date: "Saturday, 5 December 2026", matches: [
-            M("03:30", "Bayern München vs Paderborn", "beIN Sports 2 France, IRIB Varzesh", "2026-12-05")
-          ]}
-        ]
-      },
-      {
-        name: "Bundesliga 2",
-        dates: [
-          { date: "Saturday, 28 November 2026", matches: [
-            M("01:30", "Heidenheim vs Nürnberg", "beIN Sports MAX 5 France, Prima Sport 3", "2026-11-28"),
-            M("20:00", "Hertha BSC vs Karlsruher SC", "beIN Sports MAX 4 France, Prima Sport 5", "2026-11-28")
-          ]},
-          { date: "Sunday, 29 November 2026", matches: [
-            M("20:30", "Eintracht Braunschweig vs Wolfsburg", "beIN Sports MAX 5 France", "2026-11-29")
-          ]},
-          { date: "Saturday, 5 December 2026", matches: [
-            M("20:00", "Nürnberg vs Bochum", "beIN Sports MAX 4 France", "2026-12-05")
-          ]}
-        ]
-      },
-      {
-        name: "Serie A",
-        dates: [
-          { date: "Saturday, 28 November 2026", matches: [
-            M("03:45", "Venezia vs Bologna", "Prima Sport 2", "2026-11-28"),
-            M("22:00", "Frosinone vs Parma", "Prima Sport 3", "2026-11-28")
-          ]},
-          { date: "Sunday, 29 November 2026", matches: [
-            M("01:00", "Torino vs Lazio", "Sport TV Belarus, Prima Sport 3", "2026-11-29"),
-            M("03:45", "Internazionale vs Genoa", "Telemundo, Sport TV Belarus, Prima Sport 3", "2026-11-29"),
-            M("19:30", "Udinese vs Fiorentina", "Sport TV Belarus, Prima Sport 2", "2026-11-29"),
-            M("22:00", "Sassuolo vs Napoli", "Prima Sport 2", "2026-11-29")
-          ]},
-          { date: "Monday, 30 November 2026", matches: [
-            M("01:00", "Roma vs Monza", "Sport TV Belarus, Prima Sport 5", "2026-11-30"),
-            M("03:45", "Como vs Juventus", "Telemundo, Sport TV Belarus, Prima Sport 2, TNT Sports 1", "2026-11-30")
-          ]},
-          { date: "Tuesday, 1 December 2026", matches: [
-            M("01:30", "Lecce vs Atalanta", "Sport TV Belarus, Prima Sport 2", "2026-12-01"),
-            M("03:45", "Cagliari vs Milan", "Sport TV Belarus, Prima Sport 2, IRIB Varzesh, TNT Sports 1", "2026-12-01")
-          ]},
-          { date: "Monday, 21 December 2026", matches: [
-            M("03:45", "Atalanta vs Napoli", "TNT Sports 1", "2026-12-21")
-          ]},
-          { date: "Monday, 4 January 2027", matches: [
-            M("03:45", "Bologna vs Juventus", "TNT Sports 1", "2027-01-04")
-          ]},
-          { date: "Wednesday, 6 January 2027", matches: [
-            M("19:30", "Juventus vs Torino", "TNT Sports 1", "2027-01-06")
-          ]},
-          { date: "Thursday, 7 January 2027", matches: [
-            M("01:00", "Atalanta vs Como", "TNT Sports 1", "2027-01-07")
-          ]}
-        ]
-      },
-      {
-        name: "Ligue 1",
-        dates: [
-          { date: "Saturday, 28 November 2026", matches: [
-            M("03:45", "Brest vs Paris", "beIN SPORTS USA, beIN Sports Arabia 2, 5Plus", "2026-11-28")
-          ]},
-          { date: "Sunday, 29 November 2026", matches: [
-            M("00:15", "Angers SCO vs Lens", "beIN SPORTS USA, 5Max", "2026-11-29"),
-            M("03:45", "Le Mans vs Lille", "beIN SPORTS XTRA en Español, beIN Sports Arabia 5", "2026-11-29"),
-            M("03:45", "Nice vs Troyes", "beIN SPORTS XTRA, beIN Sports Arabia 7, beIN Sports Arabia 9", "2026-11-29"),
-            M("03:45", "PSG vs Lorient", "5Plus", "2026-11-29"),
-            M("22:00", "Auxerre vs Olympique Marseille", "beIN SPORTS USA, beIN Sports Arabia 9, 5Max", "2026-11-29")
-          ]},
-          { date: "Monday, 30 November 2026", matches: [
-            M("00:15", "Toulouse vs Rennes", "beIN SPORTS USA, beIN Sports Arabia 4", "2026-11-30"),
-            M("03:45", "Olympique Lyonnais vs Monaco", "beIN SPORTS USA, beIN Sports Arabia 4, 5Max", "2026-11-30")
-          ]},
-          { date: "Saturday, 5 December 2026", matches: [
-            M("03:45", "Toulouse vs PSG", "beIN SPORTS USA, beIN Sports Arabia 2, 5Sport", "2026-12-05")
-          ]},
-          { date: "Sunday, 6 December 2026", matches: [
-            M("00:15", "Lille vs Auxerre", "beIN SPORTS USA", "2026-12-06"),
-            M("03:45", "Monaco vs Angers SCO", "beIN SPORTS USA", "2026-12-06"),
-            M("22:00", "Troyes vs Olympique Lyonnais", "beIN SPORTS USA", "2026-12-06")
-          ]},
-          { date: "Monday, 7 December 2026", matches: [
-            M("03:45", "Olympique Marseille vs Nice", "beIN SPORTS USA", "2026-12-07")
-          ]}
-        ]
-      },
-      {
-        name: "Ligue 2",
-        dates: [
-          { date: "Saturday, 5 December 2026", matches: [
-            M("03:00", "Dijon vs Sochaux", "beIN Sports MAX 4 France", "2026-12-05"),
-            M("03:00", "Grenoble Foot 38 vs Guingamp", "beIN Sports MAX 5 France", "2026-12-05"),
-            M("21:00", "Dunkerque vs Red Star", "beIN Sports 3 France", "2026-12-05")
-          ]}
-        ]
-      },
-      {
-        name: "Super Lig",
-        dates: [
-          { date: "Saturday, 28 November 2026", matches: [
-            M("01:00", "Alanyaspor vs Konyaspor", "beIN Sports MAX 4 France, Prima Sport 2, beIN Sports Arabia 2", "2026-11-28")
-          ]},
-          { date: "Tuesday, 1 December 2026", matches: [
-            M("00:00", "Göztepe vs Trabzonspor", "beIN SPORTS USA, beIN Sports 3 France, beIN Sports Arabia 2", "2026-12-01"),
-            M("02:00", "Beşiktaş vs Galatasaray", "beIN SPORTS USA, beIN Sports 2 France, Prima Sport 3, beIN Sports Arabia 1, IRIB Varzesh", "2026-12-01")
-          ]},
-          { date: "Saturday, 5 December 2026", matches: [
-            M("01:00", "Galatasaray vs Rizespor", "beIN SPORTS USA", "2026-12-05")
-          ]},
-          { date: "Monday, 7 December 2026", matches: [
-            M("00:00", "Trabzonspor vs Çorum Belediyespor", "beIN SPORTS USA", "2026-12-07")
-          ]}
-        ]
-      },
-      {
-        name: "Segunda Division",
-        dates: [
-          { date: "Monday, 30 November 2026", matches: [
-            M("04:00", "Almería vs Sporting Gijón", "beIN Sports Arabia 8", "2026-11-30")
-          ]}
-        ]
-      },
-      {
-        name: "Ekstraklasa",
-        dates: [
-          { date: "Saturday, 28 November 2026", matches: [
-            M("01:00", "Raków Częstochowa vs Piast Gliwice", "beIN SPORTS USA", "2026-11-28"),
-            M("03:30", "Górnik Zabrze vs Wisła Płock", "beIN SPORTS XTRA, beIN SPORTS XTRA en Español", "2026-11-28")
-          ]},
-          { date: "Sunday, 29 November 2026", matches: [
-            M("21:45", "Lech Poznań vs Pogoń Szczecin", "beIN SPORTS XTRA, beIN SPORTS XTRA en Español", "2026-11-29")
-          ]},
-          { date: "Monday, 30 November 2026", matches: [
-            M("00:30", "Legia Warszawa vs Wieczysta Kraków", "beIN SPORTS XTRA", "2026-11-30")
-          ]},
-          { date: "Tuesday, 1 December 2026", matches: [
-            M("02:00", "Korona Kielce vs Cracovia Kraków", "beIN SPORTS XTRA", "2026-12-01")
-          ]},
-          { date: "Saturday, 5 December 2026", matches: [
-            M("01:00", "Wieczysta Kraków vs Korona Kielce", "beIN SPORTS XTRA, beIN SPORTS XTRA en Español", "2026-12-05")
-          ]}
-        ]
-      },
-      {
-        name: "Primeira Liga",
-        dates: [
-          { date: "Monday, 30 November 2026", matches: [
-            M("04:30", "Porto vs Sporting CP", "beIN Sports 2 France", "2026-11-30")
-          ]},
-          { date: "Tuesday, 1 December 2026", matches: [
-            M("04:15", "Benfica vs Famalicão", "beIN SPORTS USA, beIN Sports 2 France", "2026-12-01"),
-            M("04:15", "Casa Pia vs Sporting Braga", "beIN Sports 3 France", "2026-12-01")
-          ]}
-        ]
-      },
-      {
-        name: "Eredivisie",
-        dates: [
-          { date: "Sunday, 29 November 2026", matches: [
-            M("01:45", "PSV vs Go Ahead Eagles", "Prima Sport 5", "2026-11-29"),
-            M("21:30", "Feyenoord vs Ajax", "Prima Sport 4", "2026-11-29")
-          ]}
-        ]
-      },
-      {
-        name: "Bundesliga (Austria)",
-        dates: [
-          { date: "Sunday, 29 November 2026", matches: [
-            M("02:30", "Austria Lustenau vs Rapid Wien", "5Max", "2026-11-29")
-          ]}
-        ]
-      },
-      {
-        name: "Ligat Ha'Al",
-        dates: [
-          { date: "Saturday, 28 November 2026", matches: [
-            M("23:30", "Hapoel Ramat Gan vs Ironi Kiryat Shmona", "5Live", "2026-11-28")
-          ]},
-          { date: "Sunday, 29 November 2026", matches: [
-            M("00:00", "Hapoel Haifa vs Ironi Tiberias", "5Stars", "2026-11-29"),
-            M("02:15", "Beitar Jerusalem vs Hapoel Katamon", "5Sport", "2026-11-29")
-          ]},
-          { date: "Wednesday, 2 December 2026", matches: [
-            M("01:30", "Ironi Tiberias vs Hapoel Ramat Gan", "5Live", "2026-12-02"),
-            M("01:45", "Hapoel Katamon vs Hapoel Haifa", "5Stars", "2026-12-02")
-          ]}
-        ]
-      },
-      {
-        name: "Liga Leumit",
-        dates: [
-          { date: "Friday, 27 November 2026", matches: [
-            M("21:00", "Hapoel Acre vs Maccabi Herzliya", "5Live", "2026-11-27"),
-            M("21:00", "Hapoel Kfar Shalem vs Hapoel Kfar Saba", "5Stars", "2026-11-27")
-          ]},
-          { date: "Tuesday, 1 December 2026", matches: [
-            M("01:00", "Hapoel Afula vs Bnei Yehuda", "5Plus", "2026-12-01"),
-            M("01:00", "Hapoel Ra'anana vs Ashdod", "5Live", "2026-12-01"),
-            M("01:00", "Hapoel Rishon LeZion vs Ironi Modi'in", "5Stars", "2026-12-01")
-          ]},
-          { date: "Friday, 4 December 2026", matches: [
-            M("21:00", "Ashdod vs Maccabi Ahi Nazareth", "5Live", "2026-12-04"),
-            M("21:00", "Kiryat Yam SC vs Hapoel Afula", "5Stars", "2026-12-04")
-          ]}
-        ]
-      },
-      {
-        name: "Russian Cup",
-        dates: [
-          { date: "Thursday, 26 November 2026", matches: [
-            M("22:00", "Orenburg vs Spartak Moskva", "Sport TV Belarus", "2026-11-26")
-          ]},
-          { date: "Friday, 27 November 2026", matches: [
-            M("00:30", "Dinamo Moskva vs Fakel", "Belarus 5", "2026-11-27")
-          ]}
-        ]
-      },
-      {
-        name: "FIFA U-17 World Cup",
-        dates: [
-          { date: "Thursday, 26 November 2026", matches: [
-            M("21:00", "New Zealand U17 vs Belgium U17", "Fox Sports 2 USA", "2026-11-26"),
-            M("23:00", "Morocco U17 vs Spain U17", "Fox Sports 2 USA", "2026-11-26")
-          ]},
-          { date: "Friday, 27 November 2026", matches: [
-            M("22:00", "Costa Rica U17 vs Brazil U17", "Fox Sports 2 USA", "2026-11-27")
-          ]},
-          { date: "Saturday, 28 November 2026", matches: [
-            M("00:00", "Venezuela U17 vs Mexico U17", "Fox Sports 2 USA", "2026-11-28")
-          ]},
-          { date: "Monday, 7 December 2026", matches: [
-            M("21:30", "FIFA U17 WC: Quarter Final 2", "Fox Sports 2 USA", "2026-12-07"),
-            M("23:30", "FIFA U17 WC: Quarter Final 4", "Fox Sports 2 USA", "2026-12-07")
-          ]},
-          { date: "Thursday, 10 December 2026", matches: [
-            M("21:30", "FIFA U17 WC: Semi Final 1", "Fox Sports 2 USA", "2026-12-10")
-          ]},
-          { date: "Sunday, 13 December 2026", matches: [
-            M("20:30", "FIFA U17 WC: Third Place Match", "Fox Sports 2 USA", "2026-12-13")
-          ]},
-          { date: "Monday, 14 December 2026", matches: [
-            M("00:00", "FIFA U17 WC: Final", "Fox Sports 1 USA", "2026-12-14")
-          ]}
-        ]
-      },
-      {
-        name: "Liga MX",
-        dates: [
-          { date: "Friday, 27 November 2026", matches: [
-            M("09:00", "Pachuca vs Guadalajara", "Telemundo", "2026-11-27")
-          ]},
-          { date: "Monday, 30 November 2026", matches: [
-            M("09:07", "Guadalajara vs Pachuca", "Telemundo", "2026-11-30")
-          ]}
-        ]
-      },
-      {
-        name: "Copa Libertadores",
-        dates: [
-          { date: "Sunday, 29 November 2026", matches: [
-            M("04:00", "Palmeiras vs Estudiantes", "beIN SPORTS USA, beIN Sports Arabia 6", "2026-11-29")
-          ]}
-        ]
-      },
-      {
-        name: "CAF Champions League",
-        dates: [
-          { date: "Saturday, 28 November 2026", matches: [
-            M("21:00", "Young Africans vs MC Alger", "beIN SPORTS XTRA, beIN Sports Arabia 2, 5Stars", "2026-11-28")
-          ]},
-          { date: "Sunday, 29 November 2026", matches: [
-            M("00:00", "ES Tunis vs Wiliete", "beIN Sports Arabia 4", "2026-11-29"),
-            M("00:00", "Pyramids FC vs Maghreb Fès", "5Plus", "2026-11-29"),
-            M("00:00", "Zamalek vs Club Africain", "beIN SPORTS XTRA, beIN SPORTS XTRA en Español, beIN Sports Arabia 2", "2026-11-29"),
-            M("02:55", "Renaissance De Berkane vs Colombe Sportive", "5Stars", "2026-11-29"),
-            M("03:00", "RSB Berkane vs Colombe", "beIN Sports Arabia 4, 5Stars", "2026-11-29")
-          ]},
-          { date: "Monday, 30 November 2026", matches: [
-            M("03:00", "Al Hilal Omdurman vs Horoya", "beIN Sports Arabia 5, 5Sport", "2026-11-30")
-          ]},
-          { date: "Saturday, 5 December 2026", matches: [
-            M("03:00", "MC Alger vs Zamalek", "beIN SPORTS XTRA, beIN SPORTS XTRA en Español, beIN Sports Arabia 1, 5Max", "2026-12-05"),
-            M("21:00", "Orlando Pirates vs RSB Berkane", "beIN SPORTS USA, beIN Sports Arabia 2", "2026-12-05")
-          ]},
-          { date: "Sunday, 6 December 2026", matches: [
-            M("00:00", "Club Africain vs Young Africans", "5Max", "2026-12-06")
-          ]}
-        ]
-      },
-      {
-        name: "CAF Confederation Cup",
-        dates: [
-          { date: "Friday, 27 November 2026", matches: [
-            M("21:00", "Azam vs Al Ahli Tripoli", "beIN Sports Arabia 1, 5Max", "2026-11-27")
-          ]},
-          { date: "Sunday, 29 November 2026", matches: [
-            M("03:00", "FAR Rabat vs Durban City", "beIN Sports Arabia 7", "2026-11-29"),
-            M("03:00", "Raja Casablanca vs Kara", "5Max", "2026-11-29")
-          ]},
-          { date: "Monday, 30 November 2026", matches: [
-            M("00:00", "Al Ahly vs 1º de Agosto", "beIN Sports Arabia 3", "2026-11-30"),
-            M("03:00", "USM Alger vs Réal Bamako", "beIN SPORTS XTRA, beIN Sports MAX 5 France, beIN Sports Arabia 3, 5Stars", "2026-11-30")
-          ]},
-          { date: "Saturday, 5 December 2026", matches: [
-            M("00:00", "Durban City vs Azam", "beIN Sports Arabia 1, 5Plus", "2026-12-05")
-          ]}
-        ]
-      },
-      {
-        name: "Serie B",
-        dates: [
-          { date: "Monday, 30 November 2026", matches: [
-            M("02:30", "Arezzo vs Pisa", "5Plus", "2026-11-30")
-          ]}
-        ]
-      },
-      {
-        name: "FIFA Women's World Cup Qualifying",
-        dates: [
-          { date: "Wednesday, 2 December 2026", matches: [
-            M("00:30", "Finland vs Italy", "RAI 2", "2026-12-02")
-          ]}
-        ]
-      },
-      {
-        name: "DFB Pokal",
-        dates: [
-          { date: "Wednesday, 2 December 2026", matches: [
-            M("01:00", "Holstein Kiel vs Köln", "beIN Sports 2 France", "2026-12-02"),
-            M("03:45", "Bayern München vs Hertha BSC", "L'Equipe, IRIB Varzesh", "2026-12-02"),
-            M("03:45", "Borussia M'gladbach vs Darmstadt 98", "beIN Sports 2 France", "2026-12-02")
-          ]},
-          { date: "Thursday, 3 December 2026", matches: [
-            M("01:00", "Bayer Leverkusen vs RB Leipzig", "Servus TV, ZDF", "2026-12-03"),
-            M("01:00", "Kaiserslautern vs Freiburg", "beIN Sports 2 France", "2026-12-03"),
-            M("03:45", "Bochum vs Augsburg", "beIN Sports 2 France", "2026-12-03"),
-            M("03:45", "Eintracht Frankfurt vs Borussia Dortmund", "Servus TV", "2026-12-03")
-          ]}
-        ]
-      },
-      {
-        name: "Liga I",
-        dates: [
-          { date: "Friday, 27 November 2026", matches: [
-            M("23:30", "Universitatea Cluj vs Sepsi", "Prima Sport 1", "2026-11-27")
-          ]},
-          { date: "Saturday, 28 November 2026", matches: [
-            M("02:30", "Petrolul 52 vs SCM Argeşul Piteşti", "Prima Sport 1", "2026-11-28"),
-            M("20:30", "Voluntari vs CFR Cluj", "Prima Sport 1", "2026-11-28"),
-            M("23:00", "Corvinul Hunedoara vs Farul Constanța", "Prima Sport 1", "2026-11-28")
-          ]},
-          { date: "Sunday, 29 November 2026", matches: [
-            M("02:00", "FCSB vs Csikszereda", "Prima Sport 1", "2026-11-29"),
-            M("21:00", "Oţelul vs UTA Arad", "Prima Sport 1", "2026-11-29")
-          ]},
-          { date: "Monday, 30 November 2026", matches: [
-            M("02:00", "Rapid Bucureşti vs Botoşani", "Prima Sport 1", "2026-11-30")
-          ]},
-          { date: "Tuesday, 1 December 2026", matches: [
-            M("02:00", "CSU Craiova vs Dinamo Bucureşti", "Prima Sport 1", "2026-12-01")
-          ]}
-        ]
-      },
-      {
-        name: "Liga II",
-        dates: [
-          { date: "Thursday, 26 November 2026", matches: [
-            M("22:45", "Gloria Bistriţa vs Slatina", "Prima Sport 1", "2026-11-26")
-          ]},
-          { date: "Saturday, 28 November 2026", matches: [
-            M("18:00", "ASU Poli Timişoara vs Bihor Oradea", "Prima Sport 1", "2026-11-28")
-          ]},
-          { date: "Monday, 30 November 2026", matches: [
-            M("20:30", "Metaloglobus vs Cetatea Suceava", "Prima Sport 1", "2026-11-30"),
-            M("23:00", "Chindia Târgovişte vs CSM Râmnicu Vâlcea", "Prima Sport 1", "2026-11-30")
-          ]}
-        ]
-      }
-    ]
-  }
-};
-    
+    // Override M for 12:00 AM (00:00) kickoffISO cleanly
+    const buildTestScheduleExact = (label, url) => ({
+      title: `${label} — FULL SCHEDULE`,
+      subtitle: "Complete broadcasting schedule & TV channels.",
+      url,
+      leagues: [
+        {
+          name: "LIGA YB MEDIA GROUP",
+          dates: [
+            {
+              date: "Monday, 30 November 2026",
+              matches: [
+                {
+                  time: "12:00 AM",
+                  teams: "Hasbi FC vs Kamal Ataturk FC",
+                  channel: "YB Media Group Live",
+                  kickoffISO: "2026-11-30T00:00:00+08:00",
+                  durationMinutes: 120
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    });
+
+    const platformSchedules = {
+      uefa: buildTestScheduleExact("HOME OF UEFA", "https://home-of-uefa.vercel.app/"),
+      xtra: buildTestScheduleExact("FOOTBALL XTRA", "https://football-xtra.vercel.app/"),
+      epl: buildTestScheduleExact("HOME OF PREMIER LEAGUE", "https://home-of-premier-league-website.vercel.app/"),
+      laliga: buildTestScheduleExact("HOME OF LA LIGA", "https://home-of-la-liga.vercel.app/"),
+      nowsports1: buildTestScheduleExact("NOW SPORTS LIVE EVENT 1", "https://now-sports-live-event-website.vercel.app/"),
+      nowsports2: buildTestScheduleExact("NOW SPORTS LIVE EVENT 2", "https://now-sports-live-event-2.vercel.app/"),
+      nowsports3: buildTestScheduleExact("NOW SPORTS LIVE EVENT 3", "https://now-sports-live-event-3-website.vercel.app/"),
+      nowsports4: buildTestScheduleExact("NOW SPORTS LIVE EVENT 4", "https://now-sports-live-event-4-website.vercel.app/"),
+      fifaplus: buildTestScheduleExact("FIFA+ LIVE STREAM HUB", "https://fifa-plus-live-stream-hub.vercel.app/"),
+      intlfriendlies: buildTestScheduleExact("INTERNATIONAL FRIENDLIES HUB", "https://example.com"),
+      aseanfootball: buildTestScheduleExact("ASEAN FOOTBALL HUB", "https://example.com"),
+      footballplus: buildTestScheduleExact("FOOTBALL+", "https://example.com"),
+      f1: buildTestScheduleExact("FORMULA 1 LIVE STREAMING HUB", "https://f1-live-streaming-hub.vercel.app/"),
+      motogp: buildTestScheduleExact("MOTOGP LIVE STREAMING HUB", "https://moto-gp-live-streaming-hub.vercel.app/"),
+      motorsportsplus: buildTestScheduleExact("HOME OF MOTORSPORTS ACTION+", "https://example.com"),
+      sportsplus: buildTestScheduleExact("SPORTS+", "https://example.com")
+    };
+
     let activePlatformKey = null;
     let activeFilterIdx = 'ALL';
 
@@ -1766,7 +1419,6 @@ const platformSchedules = {
       document.getElementById('schedule-view-subtitle').innerText = data.subtitle;
       document.getElementById('schedule-view-link').href = data.url;
 
-      // Render League Filter Chips
       const filterBar = document.getElementById('schedule-filter-bar');
       let chipsHtml = `<button type="button" class="filter-chip active" onclick="filterScheduleLeagues('ALL', this)">All Leagues (${data.leagues.length})</button>`;
       data.leagues.forEach((lg, idx) => {
@@ -1777,7 +1429,6 @@ const platformSchedules = {
       renderScheduleContent(data, 'ALL');
       updateSchedulePageTimers();
 
-      // Switch View (In-Page View, Not Popup)
       document.getElementById('dashboard-main-view').style.display = 'none';
       document.getElementById('schedule-page-view').style.display = 'flex';
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1869,7 +1520,6 @@ const platformSchedules = {
           const startMs = new Date(kickoffISO).getTime();
           const endMs = startMs + (durationMins * 60 * 1000);
 
-          // Jika masa sudah melepasi kickoff + tempoh (contoh 120 minit), auto display: none
           if (now >= endMs) {
             row.style.display = 'none';
             return;
@@ -1913,7 +1563,7 @@ const platformSchedules = {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* ==================== AUTOMATED MATCH SWITCHER ==================== */
+    /* ==================== AUTOMATED MATCH SWITCHER (FRONT CARDS) ==================== */
     function createMatch(week, matches, displayTime, startTimeISO, durationMinutes = 120) {
       const startMs = new Date(startTimeISO).getTime();
       const endMs = startMs + (durationMinutes * 60 * 1000);
@@ -1926,493 +1576,457 @@ const platformSchedules = {
       };
     }
 
-/* Formula 1 Live Streaming Hub */
-const f1Matches = [
-  createMatch("FORMULA 1 QATAR AIRWAYS QATAR GRAND PRIX 2026", [
-    { teams: "Race", channel: "TBD", hot: false }
-  ], "MON, NOV 30 • 12:00 AM MYT", "2026-11-30T00:00:00+08:00", 150),
-  createMatch("FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026", [
-    { teams: "Free Practice 1", channel: "TBD", hot: false }
-  ], "FRI, DEC 4 • 05:30 PM MYT", "2026-12-04T17:30:00+08:00", 75),
-  createMatch("FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026", [
-    { teams: "Free Practice 2", channel: "TBD", hot: false }
-  ], "FRI, DEC 4 • 09:00 PM MYT", "2026-12-04T21:00:00+08:00", 75),
-  createMatch("FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026", [
-    { teams: "Free Practice 3", channel: "TBD", hot: false }
-  ], "SAT, DEC 5 • 06:30 PM MYT", "2026-12-05T18:30:00+08:00", 75),
-  createMatch("FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026", [
-    { teams: "Qualifying", channel: "TBD", hot: false }
-  ], "SAT, DEC 5 • 10:00 PM MYT", "2026-12-05T22:00:00+08:00", 75),
-  createMatch("FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026", [
-    { teams: "Race", channel: "TBD", hot: false }
-  ], "SUN, DEC 6 • 09:00 PM MYT", "2026-12-06T21:00:00+08:00", 150)
-];
+    const f1Matches = [
+      createMatch("FORMULA 1 QATAR AIRWAYS QATAR GRAND PRIX 2026", [
+        { teams: "Race", channel: "TBD", hot: false }
+      ], "MON, NOV 30 • 12:00 AM MYT", "2026-11-30T00:00:00+08:00", 150),
+      createMatch("FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026", [
+        { teams: "Free Practice 1", channel: "TBD", hot: false }
+      ], "FRI, DEC 4 • 05:30 PM MYT", "2026-12-04T17:30:00+08:00", 75),
+      createMatch("FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026", [
+        { teams: "Free Practice 2", channel: "TBD", hot: false }
+      ], "FRI, DEC 4 • 09:00 PM MYT", "2026-12-04T21:00:00+08:00", 75),
+      createMatch("FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026", [
+        { teams: "Free Practice 3", channel: "TBD", hot: false }
+      ], "SAT, DEC 5 • 06:30 PM MYT", "2026-12-05T18:30:00+08:00", 75),
+      createMatch("FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026", [
+        { teams: "Qualifying", channel: "TBD", hot: false }
+      ], "SAT, DEC 5 • 10:00 PM MYT", "2026-12-05T22:00:00+08:00", 75),
+      createMatch("FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026", [
+        { teams: "Race", channel: "TBD", hot: false }
+      ], "SUN, DEC 6 • 09:00 PM MYT", "2026-12-06T21:00:00+08:00", 150)
+    ];
 
-function updateF1Card(now) {
-  renderGenericSection(now, f1Matches, 'f1-badge', 'f1-matches-body', 'f1-time', 'f1-countdown', 'FORMULA 1 LIVE STREAMING HUB');
-}
+    function updateF1Card(now) {
+      renderGenericSection(now, f1Matches, 'f1-badge', 'f1-matches-body', 'f1-time', 'f1-countdown', 'FORMULA 1 LIVE STREAMING HUB');
+    }
 
-/* MotoGP Live Streaming Hub */
-const motoGpMatches = [
-  createMatch("MOTOGP GRAN PREMIO MOTUL DE LA COMUNITAT VALENCIANA 2026", [
-    { teams: "Warm-up", channel: "TBD", hot: false }
-  ], "SUN, NOV 29 • 04:40 PM MYT", "2026-11-29T16:40:00+08:00", 30),
-  createMatch("MOTOGP GRAN PREMIO MOTUL DE LA COMUNITAT VALENCIANA 2026", [
-    { teams: "Race", channel: "TBD", hot: false }
-  ], "SUN, NOV 29 • 09:00 PM MYT", "2026-11-29T21:00:00+08:00", 75)
-];
+    const motoGpMatches = [
+      createMatch("MOTOGP GRAN PREMIO MOTUL DE LA COMUNITAT VALENCIANA 2026", [
+        { teams: "Warm-up", channel: "TBD", hot: false }
+      ], "SUN, NOV 29 • 04:40 PM MYT", "2026-11-29T16:40:00+08:00", 30),
+      createMatch("MOTOGP GRAN PREMIO MOTUL DE LA COMUNITAT VALENCIANA 2026", [
+        { teams: "Race", channel: "TBD", hot: false }
+      ], "SUN, NOV 29 • 09:00 PM MYT", "2026-11-29T21:00:00+08:00", 75)
+    ];
 
-function updateMotoGpCard(now) {
-  renderGenericSection(now, motoGpMatches, 'motogp-badge', 'motogp-matches-body', 'motogp-time', 'motogp-countdown', 'MOTOGP LIVE STREAMING HUB');
-}
+    function updateMotoGpCard(now) {
+      renderGenericSection(now, motoGpMatches, 'motogp-badge', 'motogp-matches-body', 'motogp-time', 'motogp-countdown', 'MOTOGP LIVE STREAMING HUB');
+    }
 
-/* Now Sports Live Event 1 Schedule */
-const nowSports1Matches = [];
+    const nowSports1Matches = [];
+    function updateNowSports1Card(now) {
+      renderGenericSection(now, nowSports1Matches, 'nowsports1-badge', 'nowsports1-matches-body', 'nowsports1-time', 'nowsports1-countdown', 'NOW SPORTS LIVE EVENT 1');
+    }
 
-function updateNowSports1Card(now) {
-  renderGenericSection(now, nowSports1Matches, 'nowsports1-badge', 'nowsports1-matches-body', 'nowsports1-time', 'nowsports1-countdown', 'NOW SPORTS LIVE EVENT 1');
-}
+    const nowSports2Matches = [];
+    function updateNowSports2Card(now) {
+      renderGenericSection(now, nowSports2Matches, 'nowsports2-badge', 'nowsports2-matches-body', 'nowsports2-time', 'nowsports2-countdown', 'NOW SPORTS LIVE EVENT 2');
+    }
 
-/* Now Sports Live Event 2 Schedule */
-const nowSports2Matches = [];
+    const nowSports3Matches = [];
+    function updateNowSports3Card(now) {
+      renderGenericSection(now, nowSports3Matches, 'nowsports3-badge', 'nowsports3-matches-body', 'nowsports3-time', 'nowsports3-countdown', 'NOW SPORTS LIVE EVENT 3');
+    }
 
-function updateNowSports2Card(now) {
-  renderGenericSection(now, nowSports2Matches, 'nowsports2-badge', 'nowsports2-matches-body', 'nowsports2-time', 'nowsports2-countdown', 'NOW SPORTS LIVE EVENT 2');
-}
+    const nowSports4Matches = [];
+    function updateNowSports4Card(now) {
+      renderGenericSection(now, nowSports4Matches, 'nowsports4-badge', 'nowsports4-matches-body', 'nowsports4-time', 'nowsports4-countdown', 'NOW SPORTS LIVE EVENT 4');
+    }
 
-/* Now Sports Live Event 3 Schedule */
-const nowSports3Matches = [];
+    const motorsportsPlusMatches = [];
+    function updateMotorSportsPlusCard(now) {
+      renderGenericSection(now, motorsportsPlusMatches, 'motorsportsplus-badge', 'motorsportsplus-matches-body', 'motorsportsplus-time', 'motorsportsplus-countdown', 'HOME OF MOTORSPORTS ACTION+');
+    }
 
-function updateNowSports3Card(now) {
-  renderGenericSection(now, nowSports3Matches, 'nowsports3-badge', 'nowsports3-matches-body', 'nowsports3-time', 'nowsports3-countdown', 'NOW SPORTS LIVE EVENT 3');
-}
+    const sportsPlusMatches = [];
+    function updateSportsPlusCard(now) {
+      renderGenericSection(now, sportsPlusMatches, 'sportsplus-badge', 'sportsplus-matches-body', 'sportsplus-time', 'sportsplus-countdown', 'SPORTS+');
+    }
 
-/* Now Sports Live Event 4 Schedule */
-const nowSports4Matches = [];
+    const eplMatches = [
+      createMatch("PREMIER LEAGUE", [
+        { teams: "NOTTINGHAM FOREST VS CHELSEA", channel: "Star Sports Select 1, Sky Sports Premier League, Canal+ Foot France, beIN Sports Arabia 1, Shabake 3", hot: false }
+      ], "SAT, NOV 28 • 04:00 AM MYT", "2026-11-28T04:00:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "LEEDS UNITED VS COVENTRY CITY", channel: "beIN Sports Arabia 6", hot: false },
+        { teams: "MANCHESTER UNITED VS BRENTFORD", channel: "beIN Sports Arabia 1", hot: false }
+      ], "SAT, NOV 28 • 11:00 PM MYT", "2026-11-28T23:00:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "IPSWICH TOWN VS ASTON VILLA", channel: "Star Sports Select 1, Sky Sports Premier League, Telemundo, beIN Sports Arabia 1", hot: false }
+      ], "SUN, NOV 29 • 01:30 AM MYT", "2026-11-29T01:30:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "EVERTON VS LIVERPOOL", channel: "Star Sports Select 1, beIN Sports Arabia 1, TNT Sports 1", hot: false }
+      ], "SUN, NOV 29 • 08:00 PM MYT", "2026-11-29T20:00:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "BRIGHTON & HOVE ALBION VS NEWCASTLE UNITED", channel: "Sky Sports Premier League, beIN Sports Arabia 5", hot: false },
+        { teams: "CRYSTAL PALACE VS HULL CITY", channel: "beIN Sports Arabia 4", hot: false },
+        { teams: "FULHAM VS AFC BOURNEMOUTH", channel: "beIN Sports Arabia 6", hot: false },
+        { teams: "SUNDERLAND VS TOTTENHAM HOTSPUR", channel: "beIN Sports Arabia 1", hot: false }
+      ], "SUN, NOV 29 • 10:05 PM MYT", "2026-11-29T22:05:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "ARSENAL VS MANCHESTER CITY", channel: "Star Sports Select 1, Sky Sports Premier League, Telemundo, beIN Sports Arabia 1", hot: false }
+      ], "MON, NOV 30 • 12:30 AM MYT", "2026-11-30T00:30:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "COVENTRY CITY VS IPSWICH TOWN", channel: "beIN Sports Arabia 1", hot: false }
+      ], "WED, DEC 2 • 04:00 AM MYT", "2026-12-02T04:00:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "CHELSEA VS CRYSTAL PALACE", channel: "beIN Sports Arabia 5", hot: false },
+        { teams: "HULL CITY VS NOTTINGHAM FOREST", channel: "beIN Sports Arabia 9", hot: false },
+        { teams: "LIVERPOOL VS SUNDERLAND", channel: "beIN Sports Arabia 4", hot: false },
+        { teams: "MANCHESTER CITY VS LEEDS UNITED", channel: "beIN Sports Arabia 6", hot: false }
+      ], "THU, DEC 3 • 03:30 AM MYT", "2026-12-03T03:30:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "CHELSEA VS LIVERPOOL", channel: "TNT Sports 1", hot: false }
+      ], "SAT, DEC 5 • 08:30 PM MYT", "2026-12-05T20:30:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "CRYSTAL PALACE VS MANCHESTER UNITED", channel: "TNT Sports 1", hot: false }
+      ], "MON, DEC 14 • 03:00 AM MYT", "2026-12-14T03:00:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "BRENTFORD VS NEWCASTLE UNITED", channel: "TNT Sports 1", hot: false }
+      ], "SAT, DEC 19 • 08:30 PM MYT", "2026-12-19T20:30:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "ASTON VILLA VS LEEDS UNITED", channel: "TNT Sports 1", hot: false }
+      ], "SAT, DEC 26 • 08:30 PM MYT", "2026-12-26T20:30:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "HULL CITY VS LIVERPOOL", channel: "Sky Sports Premier League", hot: false }
+      ], "SUN, DEC 27 • 01:30 AM MYT", "2026-12-27T01:30:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "NEWCASTLE UNITED VS MANCHESTER CITY", channel: "Sky Sports Premier League", hot: false }
+      ], "SUN, DEC 27 • 04:00 AM MYT", "2026-12-27T04:00:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "COVENTRY CITY VS CHELSEA", channel: "Sky Sports Premier League", hot: false }
+      ], "SUN, DEC 27 • 10:00 PM MYT", "2026-12-27T22:00:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "MANCHESTER UNITED VS NOTTINGHAM FOREST", channel: "Sky Sports Premier League", hot: false }
+      ], "MON, DEC 28 • 12:30 AM MYT", "2026-12-28T00:30:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "CRYSTAL PALACE VS ARSENAL", channel: "Sky Sports Premier League", hot: false }
+      ], "MON, DEC 28 • 03:00 AM MYT", "2026-12-28T03:00:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "BRIGHTON & HOVE ALBION VS MANCHESTER UNITED", channel: "TNT Sports 1", hot: false }
+      ], "SAT, JAN 2 • 08:30 PM MYT", "2027-01-02T20:30:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "COVENTRY CITY VS EVERTON", channel: "TNT Sports 1", hot: false }
+      ], "SAT, JAN 16 • 11:00 PM MYT", "2027-01-16T23:00:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "BRIGHTON & HOVE ALBION VS MANCHESTER CITY", channel: "TNT Sports 1", hot: false }
+      ], "SAT, JAN 23 • 11:00 PM MYT", "2027-01-23T23:00:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "LIVERPOOL VS EVERTON", channel: "TNT Sports 1", hot: false }
+      ], "SAT, JAN 30 • 11:00 PM MYT", "2027-01-30T23:00:00+08:00", 120)
+    ];
 
-function updateNowSports4Card(now) {
-  renderGenericSection(now, nowSports4Matches, 'nowsports4-badge', 'nowsports4-matches-body', 'nowsports4-time', 'nowsports4-countdown', 'NOW SPORTS LIVE EVENT 4');
-}
+    function updateEPLCard(now) {
+      renderGenericSection(now, eplMatches, 'epl-badge', 'epl-matches-body', 'epl-time', 'epl-countdown', 'HOME OF PREMIER LEAGUE');
+    }
 
-/* Home of Motorsports Action+ Schedule */
-const motorsportsPlusMatches = [];
+    const laLigaMatches = [
+      createMatch("LA LIGA", [
+        { teams: "LEVANTE VS RACING SANTANDER", channel: "Belarus 5, Prima Sport 4, beIN Sports Arabia 3", hot: false }
+      ], "SAT, NOV 28 • 04:00 AM MYT", "2026-11-28T04:00:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "REAL BETIS VS RAYO VALLECANO", channel: "Belarus 5, Prima Sport 2, beIN Sports Arabia 5", hot: false }
+      ], "SAT, NOV 28 • 09:00 PM MYT", "2026-11-28T21:00:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "MÁLAGA VS ATHLETIC CLUB", channel: "Prima Sport 2, beIN Sports Arabia 5", hot: false }
+      ], "SAT, NOV 28 • 11:15 PM MYT", "2026-11-28T23:15:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "ELCHE VS ATLÉTICO MADRID", channel: "Belarus 5, Prima Sport 2, beIN Sports Arabia 5", hot: false }
+      ], "SUN, NOV 29 • 01:30 AM MYT", "2026-11-29T01:30:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "REAL MADRID VS DEPORTIVO ALAVÉS", channel: "Zoʻr TV, Belarus 5, Prima Sport 2, beIN Sports Arabia 1", hot: false }
+      ], "SUN, NOV 29 • 04:00 AM MYT", "2026-11-29T04:00:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "VALENCIA VS OSASUNA", channel: "Belarus 5, Prima Sport 5", hot: false }
+      ], "SUN, NOV 29 • 09:00 PM MYT", "2026-11-29T21:00:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "DEPORTIVO LA CORUÑA VS BARCELONA", channel: "Zoʻr TV, Prima Sport 1, beIN Sports Arabia 2", hot: false }
+      ], "SUN, NOV 29 • 11:15 PM MYT", "2026-11-29T23:15:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "CELTA DE VIGO VS VILLARREAL", channel: "Belarus 5, Prima Sport 2, beIN Sports Arabia 6", hot: false }
+      ], "MON, NOV 30 • 01:30 AM MYT", "2026-11-30T01:30:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "REAL SOCIEDAD VS SEVILLA", channel: "Belarus 5, Prima Sport 4, beIN Sports Arabia 6", hot: false }
+      ], "MON, NOV 30 • 04:00 AM MYT", "2026-11-30T04:00:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "ESPANYOL VS GETAFE", channel: "Prima Sport 3, beIN Sports Arabia 2", hot: false }
+      ], "TUE, DEC 1 • 04:00 AM MYT", "2026-12-01T04:00:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "REAL SOCIEDAD VS REAL MADRID", channel: "ESPN2 USA, beIN Sports Arabia 1", hot: false }
+      ], "THU, DEC 3 • 02:00 AM MYT", "2026-12-03T02:00:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "BARCELONA VS ATLÉTICO MADRID", channel: "ESPN2 USA", hot: false }
+      ], "THU, DEC 3 • 04:30 AM MYT", "2026-12-03T04:30:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "BARCELONA VS CELTA DE VIGO", channel: "Zoʻr TV", hot: false }
+      ], "SUN, DEC 6 • 04:00 AM MYT", "2026-12-06T04:00:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "ATHLETIC CLUB VS REAL MADRID", channel: "Zoʻr TV", hot: false }
+      ], "SUN, DEC 6 • 11:15 PM MYT", "2026-12-06T23:15:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "MÁLAGA VS BARCELONA", channel: "Zoʻr TV", hot: false }
+      ], "SUN, DEC 13 • 01:30 AM MYT", "2026-12-13T01:30:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "REAL MADRID VS OSASUNA", channel: "Zoʻr TV", hot: false }
+      ], "MON, DEC 14 • 04:00 AM MYT", "2026-12-14T04:00:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "BARCELONA VS REAL SOCIEDAD", channel: "Zoʻr TV", hot: false },
+        { teams: "DEPORTIVO LA CORUÑA VS REAL MADRID", channel: "Zoʻr TV", hot: false }
+      ], "MON, DEC 21 • 12:00 AM MYT", "2026-12-21T00:00:00+08:00", 120)
+    ];
 
-function updateMotorSportsPlusCard(now) {
-  renderGenericSection(now, motorsportsPlusMatches, 'motorsportsplus-badge', 'motorsportsplus-matches-body', 'motorsportsplus-time', 'motorsportsplus-countdown', 'HOME OF MOTORSPORTS ACTION+');
-}
+    function updateLaLigaCard(now) {
+      renderGenericSection(now, laLigaMatches, 'laliga-badge', 'laliga-matches-body', 'laliga-time', 'laliga-countdown', 'HOME OF LA LIGA');
+    }
 
-/* Sports+ Schedule */
-const sportsPlusMatches = [];
+    const footballPlusMatches = [
+      createMatch("EFL CHAMPIONSHIP", [
+        { teams: "SOUTHAMPTON VS MIDDLESBROUGH", channel: "beIN Sports Arabia 4", hot: false }
+      ], "SAT, NOV 28 • 04:00 AM MYT", "2026-11-28T04:00:00+08:00", 120),
+      createMatch("EFL CHAMPIONSHIP", [
+        { teams: "PRESTON NORTH END VS NORWICH CITY", channel: "beIN Sports Arabia 6", hot: false }
+      ], "SAT, NOV 28 • 08:30 PM MYT", "2026-11-28T20:30:00+08:00", 120),
+      createMatch("EFL CHAMPIONSHIP", [
+        { teams: "SWANSEA CITY VS CARDIFF CITY", channel: "beIN Sports MAX 4 France", hot: false }
+      ], "SUN, NOV 29 • 08:00 PM MYT", "2026-11-29T20:00:00+08:00", 120),
+      createMatch("MAJOR LEAGUE SOCCER", [
+        { teams: "COLUMBUS CREW VS INTER MIAMI", channel: "Fox Sports 1 USA", hot: false }
+      ], "SAT, NOV 28 • 09:00 AM MYT", "2026-11-28T09:00:00+08:00", 120),
+      createMatch("MAJOR LEAGUE SOCCER", [
+        { teams: "REAL SALT LAKE VS VANCOUVER WHITECAPS", channel: "Fox Sports 1 USA", hot: false }
+      ], "SAT, NOV 28 • 11:00 AM MYT", "2026-11-28T11:00:00+08:00", 120),
+      createMatch("MAJOR LEAGUE SOCCER", [
+        { teams: "PORTLAND TIMBERS VS DALLAS", channel: "Fox Sports 1 USA", hot: false }
+      ], "SUN, NOV 29 • 11:30 AM MYT", "2026-11-29T11:30:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "WESTERN SYDNEY WANDERERS VS PERTH GLORY", channel: "TNT Sports 1", hot: false }
+      ], "SAT, DEC 5 • 04:40 PM MYT", "2026-12-05T16:40:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "SYDNEY FC VS MELBOURNE VICTORY", channel: "TNT Sports 1", hot: false }
+      ], "SUN, DEC 6 • 02:00 PM MYT", "2026-12-06T14:00:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "PERTH GLORY VS MELBOURNE CITY", channel: "TNT Sports 1", hot: false }
+      ], "FRI, DEC 11 • 06:45 PM MYT", "2026-12-11T18:45:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "WESTERN SYDNEY WANDERERS VS WELLINGTON PHOENIX", channel: "TNT Sports 1", hot: false }
+      ], "SUN, DEC 13 • 02:00 PM MYT", "2026-12-13T14:00:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "ADELAIDE UNITED VS BRISBANE ROAR", channel: "TNT Sports 1", hot: false }
+      ], "TUE, DEC 15 • 04:30 PM MYT", "2026-12-15T16:30:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "MELBOURNE CITY VS MELBOURNE VICTORY", channel: "TNT Sports 1", hot: false }
+      ], "SAT, DEC 19 • 04:40 PM MYT", "2026-12-19T16:40:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "WESTERN SYDNEY WANDERERS VS NEWCASTLE JETS", channel: "TNT Sports 1", hot: false }
+      ], "SAT, DEC 26 • 04:40 PM MYT", "2026-12-26T16:40:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "ADELAIDE UNITED VS CENTRAL COAST MARINERS", channel: "TNT Sports 1", hot: false }
+      ], "SUN, DEC 27 • 05:00 PM MYT", "2026-12-27T17:00:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "SYDNEY FC VS MACARTHUR", channel: "TNT Sports 1", hot: false }
+      ], "MON, DEC 28 • 04:00 PM MYT", "2026-12-28T16:00:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "MELBOURNE VICTORY VS WELLINGTON PHOENIX", channel: "TNT Sports 1", hot: false }
+      ], "TUE, DEC 29 • 04:00 PM MYT", "2026-12-29T16:00:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "BRISBANE ROAR VS PERTH GLORY", channel: "TNT Sports 1", hot: false }
+      ], "WED, DEC 30 • 04:40 PM MYT", "2026-12-30T16:40:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "CENTRAL COAST MARINERS VS MELBOURNE CITY", channel: "TNT Sports 1", hot: false }
+      ], "THU, DEC 31 • 04:00 PM MYT", "2026-12-31T16:00:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "AUCKLAND VS ADELAIDE UNITED", channel: "TNT Sports 1", hot: false }
+      ], "FRI, JAN 1 • 12:00 PM MYT", "2027-01-01T12:00:00+08:00", 120),
+      createMatch("A-LEAGUE WOMEN", [
+        { teams: "CENTRAL COAST MARINERS VS MELBOURNE CITY", channel: "TNT Sports 1", hot: false }
+      ], "THU, DEC 31 • 01:50 PM MYT", "2026-12-31T13:50:00+08:00", 120),
+      createMatch("SCOTTISH PREMIERSHIP", [
+        { teams: "MOTHERWELL VS HIBERNIAN", channel: "5Plus", hot: false }
+      ], "SUN, NOV 29 • 01:45 AM MYT", "2026-11-29T01:45:00+08:00", 120),
+      createMatch("FA CUP", [
+        { teams: "WIMBORNE TOWN VS BRADFORD CITY", channel: "TNT Sports 1", hot: false }
+      ], "SAT, DEC 5 • 03:30 AM MYT", "2026-12-05T03:30:00+08:00", 120),
+      createMatch("FA CUP", [
+        { teams: "DOVER ATHLETIC VS LEICESTER CITY", channel: "BBC Two", hot: false }
+      ], "SUN, DEC 6 • 01:15 AM MYT", "2026-12-06T01:15:00+08:00", 120),
+      createMatch("FA CUP", [
+        { teams: "BARROW VS KIDDERMINSTER HARRIERS", channel: "TNT Sports 1", hot: false }
+      ], "SUN, DEC 6 • 04:00 AM MYT", "2026-12-06T04:00:00+08:00", 120),
+      createMatch("FA CUP", [
+        { teams: "SALISBURY CITY VS BLACKPOOL", channel: "BBC Two", hot: false }
+      ], "SUN, DEC 6 • 08:15 PM MYT", "2026-12-06T20:15:00+08:00", 120),
+      createMatch("FA CUP", [
+        { teams: "FYLDE VS LUTON TOWN", channel: "TNT Sports 1", hot: false }
+      ], "SUN, DEC 6 • 10:30 PM MYT", "2026-12-06T22:30:00+08:00", 120),
+      createMatch("FA CUP", [
+        { teams: "PLYMOUTH PARKWAY VS BARNET", channel: "TNT Sports 1", hot: false }
+      ], "MON, DEC 7 • 01:30 AM MYT", "2026-12-07T01:30:00+08:00", 120),
+      createMatch("FA CUP", [
+        { teams: "GUISELEY VS NOTTS COUNTY", channel: "TNT Sports 1", hot: false }
+      ], "TUE, DEC 8 • 03:30 AM MYT", "2026-12-08T03:30:00+08:00", 120)
+    ];
 
-function updateSportsPlusCard(now) {
-  renderGenericSection(now, sportsPlusMatches, 'sportsplus-badge', 'sportsplus-matches-body', 'sportsplus-time', 'sportsplus-countdown', 'SPORTS+');
-}
+    function updateFootballPlusCard(now) {
+      renderGenericSection(now, footballPlusMatches, 'footballplus-badge', 'footballplus-matches-body', 'footballplus-time', 'footballplus-countdown', 'FOOTBALL+');
+    }
 
-/* Premier League Schedule */
-const eplMatches = [
-  createMatch("PREMIER LEAGUE", [
-    { teams: "NOTTINGHAM FOREST VS CHELSEA", channel: "Star Sports Select 1, Sky Sports Premier League, Canal+ Foot France, beIN Sports Arabia 1, Shabake 3", hot: false }
-  ], "SAT, NOV 28 • 04:00 AM MYT", "2026-11-28T04:00:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "LEEDS UNITED VS COVENTRY CITY", channel: "beIN Sports Arabia 6", hot: false },
-    { teams: "MANCHESTER UNITED VS BRENTFORD", channel: "beIN Sports Arabia 1", hot: false }
-  ], "SAT, NOV 28 • 11:00 PM MYT", "2026-11-28T23:00:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "IPSWICH TOWN VS ASTON VILLA", channel: "Star Sports Select 1, Sky Sports Premier League, Telemundo, beIN Sports Arabia 1", hot: false }
-  ], "SUN, NOV 29 • 01:30 AM MYT", "2026-11-29T01:30:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "EVERTON VS LIVERPOOL", channel: "Star Sports Select 1, beIN Sports Arabia 1, TNT Sports 1", hot: false }
-  ], "SUN, NOV 29 • 08:00 PM MYT", "2026-11-29T20:00:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "BRIGHTON & HOVE ALBION VS NEWCASTLE UNITED", channel: "Sky Sports Premier League, beIN Sports Arabia 5", hot: false },
-    { teams: "CRYSTAL PALACE VS HULL CITY", channel: "beIN Sports Arabia 4", hot: false },
-    { teams: "FULHAM VS AFC BOURNEMOUTH", channel: "beIN Sports Arabia 6", hot: false },
-    { teams: "SUNDERLAND VS TOTTENHAM HOTSPUR", channel: "beIN Sports Arabia 1", hot: false }
-  ], "SUN, NOV 29 • 10:05 PM MYT", "2026-11-29T22:05:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "ARSENAL VS MANCHESTER CITY", channel: "Star Sports Select 1, Sky Sports Premier League, Telemundo, beIN Sports Arabia 1", hot: false }
-  ], "MON, NOV 30 • 12:30 AM MYT", "2026-11-30T00:30:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "COVENTRY CITY VS IPSWICH TOWN", channel: "beIN Sports Arabia 1", hot: false }
-  ], "WED, DEC 2 • 04:00 AM MYT", "2026-12-02T04:00:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "CHELSEA VS CRYSTAL PALACE", channel: "beIN Sports Arabia 5", hot: false },
-    { teams: "HULL CITY VS NOTTINGHAM FOREST", channel: "beIN Sports Arabia 9", hot: false },
-    { teams: "LIVERPOOL VS SUNDERLAND", channel: "beIN Sports Arabia 4", hot: false },
-    { teams: "MANCHESTER CITY VS LEEDS UNITED", channel: "beIN Sports Arabia 6", hot: false }
-  ], "THU, DEC 3 • 03:30 AM MYT", "2026-12-03T03:30:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "CHELSEA VS LIVERPOOL", channel: "TNT Sports 1", hot: false }
-  ], "SAT, DEC 5 • 08:30 PM MYT", "2026-12-05T20:30:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "CRYSTAL PALACE VS MANCHESTER UNITED", channel: "TNT Sports 1", hot: false }
-  ], "MON, DEC 14 • 03:00 AM MYT", "2026-12-14T03:00:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "BRENTFORD VS NEWCASTLE UNITED", channel: "TNT Sports 1", hot: false }
-  ], "SAT, DEC 19 • 08:30 PM MYT", "2026-12-19T20:30:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "ASTON VILLA VS LEEDS UNITED", channel: "TNT Sports 1", hot: false }
-  ], "SAT, DEC 26 • 08:30 PM MYT", "2026-12-26T20:30:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "HULL CITY VS LIVERPOOL", channel: "Sky Sports Premier League", hot: false }
-  ], "SUN, DEC 27 • 01:30 AM MYT", "2026-12-27T01:30:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "NEWCASTLE UNITED VS MANCHESTER CITY", channel: "Sky Sports Premier League", hot: false }
-  ], "SUN, DEC 27 • 04:00 AM MYT", "2026-12-27T04:00:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "COVENTRY CITY VS CHELSEA", channel: "Sky Sports Premier League", hot: false }
-  ], "SUN, DEC 27 • 10:00 PM MYT", "2026-12-27T22:00:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "MANCHESTER UNITED VS NOTTINGHAM FOREST", channel: "Sky Sports Premier League", hot: false }
-  ], "MON, DEC 28 • 12:30 AM MYT", "2026-12-28T00:30:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "CRYSTAL PALACE VS ARSENAL", channel: "Sky Sports Premier League", hot: false }
-  ], "MON, DEC 28 • 03:00 AM MYT", "2026-12-28T03:00:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "BRIGHTON & HOVE ALBION VS MANCHESTER UNITED", channel: "TNT Sports 1", hot: false }
-  ], "SAT, JAN 2 • 08:30 PM MYT", "2027-01-02T20:30:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "COVENTRY CITY VS EVERTON", channel: "TNT Sports 1", hot: false }
-  ], "SAT, JAN 16 • 11:00 PM MYT", "2027-01-16T23:00:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "BRIGHTON & HOVE ALBION VS MANCHESTER CITY", channel: "TNT Sports 1", hot: false }
-  ], "SAT, JAN 23 • 11:00 PM MYT", "2027-01-23T23:00:00+08:00", 120),
-  createMatch("PREMIER LEAGUE", [
-    { teams: "LIVERPOOL VS EVERTON", channel: "TNT Sports 1", hot: false }
-  ], "SAT, JAN 30 • 11:00 PM MYT", "2027-01-30T23:00:00+08:00", 120)
-];
+    const aseanFootballMatches = [
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL BUQA'A VS AL JAZEERA", channel: "Jordan TV Sport", hot: false }
+      ], "THU, NOV 26 • 11:00 PM MYT", "2026-11-26T23:00:00+08:00", 120),
+      createMatch("PERSIAN GULF PRO LEAGUE", [
+        { teams: "ALUMINIUM ARAK VS PERSEPOLIS", channel: "Shabake 3", hot: false }
+      ], "FRI, NOV 27 • 08:45 PM MYT", "2026-11-27T20:45:00+08:00", 120),
+      createMatch("PERSIAN GULF PRO LEAGUE", [
+        { teams: "ESTEGHLAL KHUZESTAN VS MALAVAN", channel: "IRIB Baran", hot: false }
+      ], "FRI, NOV 27 • 09:00 PM MYT", "2026-11-27T21:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "SHABAB AL ORDON VS AL SALT", channel: "Jordan TV Sport", hot: false }
+      ], "FRI, NOV 27 • 10:00 PM MYT", "2026-11-27T22:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL WIHDAT VS DOQARAH", channel: "Jordan TV Sport", hot: false }
+      ], "SAT, NOV 28 • 12:30 AM MYT", "2026-11-28T00:30:00+08:00", 120),
+      createMatch("PERSIAN GULF PRO LEAGUE", [
+        { teams: "TRACTOR SAZI VS ZOB AHAN", channel: "IRIB Varzesh", hot: false }
+      ], "SAT, NOV 28 • 07:45 PM MYT", "2026-11-28T19:45:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL HAZM VS AL NASSR", channel: "Fox Sports 2 USA, Prima Sport 4", hot: false }
+      ], "SAT, NOV 28 • 08:15 PM MYT", "2026-11-28T20:15:00+08:00", 120),
+      createMatch("PERSIAN GULF PRO LEAGUE", [
+        { teams: "ESTEGHLAL VS SANAT NAFT", channel: "Shabake 3", hot: false }
+      ], "SAT, NOV 28 • 08:45 PM MYT", "2026-11-28T20:45:00+08:00", 120),
+      createMatch("PERSIAN GULF PRO LEAGUE", [
+        { teams: "SEPAHAN VS NASSAJI MAZANDARAN", channel: "IRIB Tabarestan TV", hot: false }
+      ], "SAT, NOV 28 • 10:00 PM MYT", "2026-11-28T22:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL ARABI VS AL FAISALY", channel: "Jordan TV Sport", hot: false }
+      ], "SAT, NOV 28 • 10:00 PM MYT", "2026-11-28T22:00:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL ITTIFAQ VS AL HILAL", channel: "Fox Sports 2 USA", hot: false }
+      ], "SAT, NOV 28 • 10:20 PM MYT", "2026-11-28T22:20:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL RAMTHA VS AL HUSSEIN", channel: "Jordan TV Sport", hot: false }
+      ], "SUN, NOV 29 • 12:30 AM MYT", "2026-11-29T00:30:00+08:00", 120),
+      createMatch("PERSIAN GULF PRO LEAGUE", [
+        { teams: "FOOLAD VS TRACTOR SAZI", channel: "IRIB Varzesh", hot: false }
+      ], "WED, DEC 2 • 09:00 PM MYT", "2026-12-02T21:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "DOQARAH VS AL BUQA'A", channel: "Jordan TV Sport", hot: false }
+      ], "WED, DEC 2 • 11:00 PM MYT", "2026-12-02T23:00:00+08:00", 120),
+      createMatch("PERSIAN GULF PRO LEAGUE", [
+        { teams: "ZOB AHAN VS ESTEGHLAL", channel: "Shabake 3", hot: false }
+      ], "THU, DEC 3 • 08:45 PM MYT", "2026-12-03T20:45:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL SALT VS AL ARABI", channel: "Jordan TV Sport", hot: false }
+      ], "THU, DEC 3 • 09:00 PM MYT", "2026-12-03T21:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL JAZEERA VS AL HUSSEIN", channel: "Jordan TV Sport", hot: false }
+      ], "FRI, DEC 4 • 12:00 AM MYT", "2026-12-04T00:00:00+08:00", 120),
+      createMatch("PERSIAN GULF PRO LEAGUE", [
+        { teams: "NASSAJI MAZANDARAN VS CHADORMALU SC", channel: "IRIB Tabarestan TV", hot: false }
+      ], "FRI, DEC 4 • 08:30 PM MYT", "2026-12-04T20:30:00+08:00", 120),
+      createMatch("PERSIAN GULF PRO LEAGUE", [
+        { teams: "PERSEPOLIS VS SEPAHAN", channel: "Shabake 3", hot: false }
+      ], "FRI, DEC 4 • 08:45 PM MYT", "2026-12-04T20:45:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL RAMTHA VS SHABAB AL ORDON", channel: "Jordan TV Sport", hot: false }
+      ], "FRI, DEC 4 • 09:00 PM MYT", "2026-12-04T21:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL FAISALY VS AL WIHDAT", channel: "Jordan TV Sport", hot: false }
+      ], "SAT, DEC 5 • 12:00 AM MYT", "2026-12-05T00:00:00+08:00", 120),
+      createMatch("PERSIAN GULF PRO LEAGUE", [
+        { teams: "MALAVAN VS SHAMS AZAR QAZVIN", channel: "IRIB Baran", hot: false }
+      ], "SAT, DEC 5 • 08:45 PM MYT", "2026-12-05T20:45:00+08:00", 120),
+      createMatch("AFC CHAMPIONS LEAGUE ELITE", [
+        { teams: "ESTEGHLAL VS NEFTCHI", channel: "Futbol TV", hot: false }
+      ], "TUE, DEC 8 • 02:15 AM MYT", "2026-12-08T02:15:00+08:00", 120),
+      createMatch("AFC CHAMPIONS LEAGUE TWO", [
+        { teams: "GOL GOHAR VS MUHARRAQ", channel: "IRIB Varzesh", hot: false }
+      ], "WED, DEC 9 • 09:45 PM MYT", "2026-12-09T21:45:00+08:00", 120),
+      createMatch("AFC CHAMPIONS LEAGUE TWO", [
+        { teams: "AL WAHDA VS NASAF", channel: "Futbol TV", hot: false }
+      ], "THU, DEC 10 • 12:00 AM MYT", "2026-12-10T00:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL BUQA'A VS AL HUSSEIN", channel: "Jordan TV Sport", hot: false }
+      ], "FRI, DEC 11 • 09:00 PM MYT", "2026-12-11T21:00:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL KHOLOOD VS AL HILAL", channel: "Fox Sports 2 USA", hot: false }
+      ], "FRI, DEC 11 • 10:50 PM MYT", "2026-12-11T22:50:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL WIHDAT VS AL SALT", channel: "Jordan TV Sport", hot: false }
+      ], "SAT, DEC 12 • 12:00 AM MYT", "2026-12-12T00:00:00+08:00", 120),
+      createMatch("PERSIAN GULF PRO LEAGUE", [
+        { teams: "ESTEGHLAL VS SHAMS AZAR QAZVIN", channel: "Shabake 3", hot: false }
+      ], "SAT, DEC 12 • 08:45 PM MYT", "2026-12-12T20:45:00+08:00", 120),
+      createMatch("PERSIAN GULF PRO LEAGUE", [
+        { teams: "FAJR SEPASI VS TRACTOR SAZI", channel: "IRIB Varzesh", hot: false }
+      ], "SAT, DEC 12 • 09:00 PM MYT", "2026-12-12T21:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL ARABI VS AL RAMTHA", channel: "Jordan TV Sport", hot: false }
+      ], "SAT, DEC 12 • 09:00 PM MYT", "2026-12-12T21:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "SHABAB AL ORDON VS AL JAZEERA", channel: "Jordan TV Sport", hot: false }
+      ], "SUN, DEC 13 • 12:00 AM MYT", "2026-12-13T00:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "DOQARAH VS AL FAISALY", channel: "Jordan TV Sport", hot: false }
+      ], "SUN, DEC 13 • 11:00 PM MYT", "2026-12-13T23:00:00+08:00", 120),
+      createMatch("JORDAN CUP", [
+        { teams: "AL HUSSEIN VS DOQARAH", channel: "Jordan TV Sport", hot: false }
+      ], "WED, DEC 16 • 11:00 PM MYT", "2026-12-16T23:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL SALT VS DOQARAH", channel: "Jordan TV Sport", hot: false }
+      ], "WED, DEC 23 • 09:00 PM MYT", "2026-12-23T21:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL HUSSEIN VS SHABAB AL ORDON", channel: "Jordan TV Sport", hot: false }
+      ], "THU, DEC 24 • 12:00 AM MYT", "2026-12-24T00:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL JAZEERA VS AL ARABI", channel: "Jordan TV Sport", hot: false }
+      ], "THU, DEC 24 • 09:00 PM MYT", "2026-12-24T21:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL RAMTHA VS AL WIHDAT", channel: "Jordan TV Sport", hot: false }
+      ], "FRI, DEC 25 • 12:00 AM MYT", "2026-12-25T00:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL FAISALY VS AL BUQA'A", channel: "Jordan TV Sport", hot: false }
+      ], "SAT, DEC 26 • 11:00 PM MYT", "2026-12-26T23:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL WIHDAT VS AL JAZEERA", channel: "Jordan TV Sport", hot: false }
+      ], "TUE, DEC 29 • 11:00 PM MYT", "2026-12-29T23:00:00+08:00", 120),
+      createMatch("ASIAN CUP QUALIFICATION", [
+        { teams: "UZBEKISTAN VS JORDAN", channel: "Jordan TV Sport", hot: false }
+      ], "FRI, JAN 8 • 10:00 PM MYT", "2027-01-08T22:00:00+08:00", 120),
+      createMatch("ASIAN CUP QUALIFICATION", [
+        { teams: "JORDAN VS BAHRAIN", channel: "Jordan TV Sport, Bahrain Sport 1", hot: false }
+      ], "WED, JAN 13 • 10:00 PM MYT", "2027-01-13T22:00:00+08:00", 120),
+      createMatch("ASIAN CUP QUALIFICATION", [
+        { teams: "IRAQ VS AUSTRALIA", channel: "Al Iraqiya Sports", hot: false }
+      ], "THU, JAN 14 • 10:00 PM MYT", "2027-01-14T22:00:00+08:00", 120),
+      createMatch("ASIAN CUP QUALIFICATION", [
+        { teams: "KOREA DPR VS JORDAN", channel: "Jordan TV Sport", hot: false },
+        { teams: "UZBEKISTAN VS BAHRAIN", channel: "Bahrain Sport 1", hot: false }
+      ], "MON, JAN 18 • 10:00 PM MYT", "2027-01-18T22:00:00+08:00", 120)
+    ];
 
-function updateEPLCard(now) {
-  renderGenericSection(now, eplMatches, 'epl-badge', 'epl-matches-body', 'epl-time', 'epl-countdown', 'HOME OF PREMIER LEAGUE');
-}
+    function updateAseanFootballCard(now) {
+      renderGenericSection(now, aseanFootballMatches, 'aseanfootball-badge', 'aseanfootball-matches-body', 'aseanfootball-time', 'aseanfootball-countdown', 'ASEAN FOOTBALL HUB');
+    }
 
-/* La Liga Schedule */
-const laLigaMatches = [
-  createMatch("LA LIGA", [
-    { teams: "LEVANTE VS RACING SANTANDER", channel: "Belarus 5, Prima Sport 4, beIN Sports Arabia 3", hot: false }
-  ], "SAT, NOV 28 • 04:00 AM MYT", "2026-11-28T04:00:00+08:00", 120),
-  createMatch("LA LIGA", [
-    { teams: "REAL BETIS VS RAYO VALLECANO", channel: "Belarus 5, Prima Sport 2, beIN Sports Arabia 5", hot: false }
-  ], "SAT, NOV 28 • 09:00 PM MYT", "2026-11-28T21:00:00+08:00", 120),
-  createMatch("LA LIGA", [
-    { teams: "MÁLAGA VS ATHLETIC CLUB", channel: "Prima Sport 2, beIN Sports Arabia 5", hot: false }
-  ], "SAT, NOV 28 • 11:15 PM MYT", "2026-11-28T23:15:00+08:00", 120),
-  createMatch("LA LIGA", [
-    { teams: "ELCHE VS ATLÉTICO MADRID", channel: "Belarus 5, Prima Sport 2, beIN Sports Arabia 5", hot: false }
-  ], "SUN, NOV 29 • 01:30 AM MYT", "2026-11-29T01:30:00+08:00", 120),
-  createMatch("LA LIGA", [
-    { teams: "REAL MADRID VS DEPORTIVO ALAVÉS", channel: "Zoʻr TV, Belarus 5, Prima Sport 2, beIN Sports Arabia 1", hot: false }
-  ], "SUN, NOV 29 • 04:00 AM MYT", "2026-11-29T04:00:00+08:00", 120),
-  createMatch("LA LIGA", [
-    { teams: "VALENCIA VS OSASUNA", channel: "Belarus 5, Prima Sport 5", hot: false }
-  ], "SUN, NOV 29 • 09:00 PM MYT", "2026-11-29T21:00:00+08:00", 120),
-  createMatch("LA LIGA", [
-    { teams: "DEPORTIVO LA CORUÑA VS BARCELONA", channel: "Zoʻr TV, Prima Sport 1, beIN Sports Arabia 2", hot: false }
-  ], "SUN, NOV 29 • 11:15 PM MYT", "2026-11-29T23:15:00+08:00", 120),
-  createMatch("LA LIGA", [
-    { teams: "CELTA DE VIGO VS VILLARREAL", channel: "Belarus 5, Prima Sport 2, beIN Sports Arabia 6", hot: false }
-  ], "MON, NOV 30 • 01:30 AM MYT", "2026-11-30T01:30:00+08:00", 120),
-  createMatch("LA LIGA", [
-    { teams: "REAL SOCIEDAD VS SEVILLA", channel: "Belarus 5, Prima Sport 4, beIN Sports Arabia 6", hot: false }
-  ], "MON, NOV 30 • 04:00 AM MYT", "2026-11-30T04:00:00+08:00", 120),
-  createMatch("LA LIGA", [
-    { teams: "ESPANYOL VS GETAFE", channel: "Prima Sport 3, beIN Sports Arabia 2", hot: false }
-  ], "TUE, DEC 1 • 04:00 AM MYT", "2026-12-01T04:00:00+08:00", 120),
-  createMatch("LA LIGA", [
-    { teams: "REAL SOCIEDAD VS REAL MADRID", channel: "ESPN2 USA, beIN Sports Arabia 1", hot: false }
-  ], "THU, DEC 3 • 02:00 AM MYT", "2026-12-03T02:00:00+08:00", 120),
-  createMatch("LA LIGA", [
-    { teams: "BARCELONA VS ATLÉTICO MADRID", channel: "ESPN2 USA", hot: false }
-  ], "THU, DEC 3 • 04:30 AM MYT", "2026-12-03T04:30:00+08:00", 120),
-  createMatch("LA LIGA", [
-    { teams: "BARCELONA VS CELTA DE VIGO", channel: "Zoʻr TV", hot: false }
-  ], "SUN, DEC 6 • 04:00 AM MYT", "2026-12-06T04:00:00+08:00", 120),
-  createMatch("LA LIGA", [
-    { teams: "ATHLETIC CLUB VS REAL MADRID", channel: "Zoʻr TV", hot: false }
-  ], "SUN, DEC 6 • 11:15 PM MYT", "2026-12-06T23:15:00+08:00", 120),
-  createMatch("LA LIGA", [
-    { teams: "MÁLAGA VS BARCELONA", channel: "Zoʻr TV", hot: false }
-  ], "SUN, DEC 13 • 01:30 AM MYT", "2026-12-13T01:30:00+08:00", 120),
-  createMatch("LA LIGA", [
-    { teams: "REAL MADRID VS OSASUNA", channel: "Zoʻr TV", hot: false }
-  ], "MON, DEC 14 • 04:00 AM MYT", "2026-12-14T04:00:00+08:00", 120),
-  createMatch("LA LIGA", [
-    { teams: "BARCELONA VS REAL SOCIEDAD", channel: "Zoʻr TV", hot: false },
-    { teams: "DEPORTIVO LA CORUÑA VS REAL MADRID", channel: "Zoʻr TV", hot: false }
-  ], "MON, DEC 21 • 12:00 AM MYT", "2026-12-21T00:00:00+08:00", 120)
-];
+    const intlFriendliesMatches = [
+      createMatch("WOMEN'S INTERNATIONAL FRIENDLY", [
+        { teams: "FRANCE VS VENEZUELA", channel: "France 4", hot: false }
+      ], "SAT, NOV 28 • 04:00 AM MYT", "2026-11-28T04:00:00+08:00", 120),
+      createMatch("WOMEN'S INTERNATIONAL FRIENDLY", [
+        { teams: "ARGENTINA VS GERMANY", channel: "ZDF", hot: false }
+      ], "MON, NOV 30 • 07:15 AM MYT", "2026-11-30T07:15:00+08:00", 120),
+      createMatch("INTERNATIONAL FRIENDLY", [
+        { teams: "USA VS JAMAICA", channel: "Telemundo", hot: false }
+      ], "MON, DEC 14 • 04:30 AM MYT", "2026-12-14T04:30:00+08:00", 120)
+    ];
 
-function updateLaLigaCard(now) {
-  renderGenericSection(now, laLigaMatches, 'laliga-badge', 'laliga-matches-body', 'laliga-time', 'laliga-countdown', 'HOME OF LA LIGA');
-}
+    function updateIntlFriendliesCard(now) {
+      renderGenericSection(now, intlFriendliesMatches, 'intlfriendlies-badge', 'intlfriendlies-matches-body', 'intlfriendlies-time', 'intlfriendlies-countdown', 'INTERNATIONAL FRIENDLIES HUB');
+    }
 
-/* Football+ Schedule */
-const footballPlusMatches = [
-  /* EFL Championship */
-  createMatch("EFL CHAMPIONSHIP", [
-    { teams: "SOUTHAMPTON VS MIDDLESBROUGH", channel: "beIN Sports Arabia 4", hot: false }
-  ], "SAT, NOV 28 • 04:00 AM MYT", "2026-11-28T04:00:00+08:00", 120),
-  createMatch("EFL CHAMPIONSHIP", [
-    { teams: "PRESTON NORTH END VS NORWICH CITY", channel: "beIN Sports Arabia 6", hot: false }
-  ], "SAT, NOV 28 • 08:30 PM MYT", "2026-11-28T20:30:00+08:00", 120),
-  createMatch("EFL CHAMPIONSHIP", [
-    { teams: "SWANSEA CITY VS CARDIFF CITY", channel: "beIN Sports MAX 4 France", hot: false }
-  ], "SUN, NOV 29 • 08:00 PM MYT", "2026-11-29T20:00:00+08:00", 120),
-
-  /* Major League Soccer */
-  createMatch("MAJOR LEAGUE SOCCER", [
-    { teams: "COLUMBUS CREW VS INTER MIAMI", channel: "Fox Sports 1 USA", hot: false }
-  ], "SAT, NOV 28 • 09:00 AM MYT", "2026-11-28T09:00:00+08:00", 120),
-  createMatch("MAJOR LEAGUE SOCCER", [
-    { teams: "REAL SALT LAKE VS VANCOUVER WHITECAPS", channel: "Fox Sports 1 USA", hot: false }
-  ], "SAT, NOV 28 • 11:00 AM MYT", "2026-11-28T11:00:00+08:00", 120),
-  createMatch("MAJOR LEAGUE SOCCER", [
-    { teams: "PORTLAND TIMBERS VS DALLAS", channel: "Fox Sports 1 USA", hot: false }
-  ], "SUN, NOV 29 • 11:30 AM MYT", "2026-11-29T11:30:00+08:00", 120),
-
-  /* A-League */
-  createMatch("A-LEAGUE", [
-    { teams: "WESTERN SYDNEY WANDERERS VS PERTH GLORY", channel: "TNT Sports 1", hot: false }
-  ], "SAT, DEC 5 • 04:40 PM MYT", "2026-12-05T16:40:00+08:00", 120),
-  createMatch("A-LEAGUE", [
-    { teams: "SYDNEY FC VS MELBOURNE VICTORY", channel: "TNT Sports 1", hot: false }
-  ], "SUN, DEC 6 • 02:00 PM MYT", "2026-12-06T14:00:00+08:00", 120),
-  createMatch("A-LEAGUE", [
-    { teams: "PERTH GLORY VS MELBOURNE CITY", channel: "TNT Sports 1", hot: false }
-  ], "FRI, DEC 11 • 06:45 PM MYT", "2026-12-11T18:45:00+08:00", 120),
-  createMatch("A-LEAGUE", [
-    { teams: "WESTERN SYDNEY WANDERERS VS WELLINGTON PHOENIX", channel: "TNT Sports 1", hot: false }
-  ], "SUN, DEC 13 • 02:00 PM MYT", "2026-12-13T14:00:00+08:00", 120),
-  createMatch("A-LEAGUE", [
-    { teams: "ADELAIDE UNITED VS BRISBANE ROAR", channel: "TNT Sports 1", hot: false }
-  ], "TUE, DEC 15 • 04:30 PM MYT", "2026-12-15T16:30:00+08:00", 120),
-  createMatch("A-LEAGUE", [
-    { teams: "MELBOURNE CITY VS MELBOURNE VICTORY", channel: "TNT Sports 1", hot: false }
-  ], "SAT, DEC 19 • 04:40 PM MYT", "2026-12-19T16:40:00+08:00", 120),
-  createMatch("A-LEAGUE", [
-    { teams: "WESTERN SYDNEY WANDERERS VS NEWCASTLE JETS", channel: "TNT Sports 1", hot: false }
-  ], "SAT, DEC 26 • 04:40 PM MYT", "2026-12-26T16:40:00+08:00", 120),
-  createMatch("A-LEAGUE", [
-    { teams: "ADELAIDE UNITED VS CENTRAL COAST MARINERS", channel: "TNT Sports 1", hot: false }
-  ], "SUN, DEC 27 • 05:00 PM MYT", "2026-12-27T17:00:00+08:00", 120),
-  createMatch("A-LEAGUE", [
-    { teams: "SYDNEY FC VS MACARTHUR", channel: "TNT Sports 1", hot: false }
-  ], "MON, DEC 28 • 04:00 PM MYT", "2026-12-28T16:00:00+08:00", 120),
-  createMatch("A-LEAGUE", [
-    { teams: "MELBOURNE VICTORY VS WELLINGTON PHOENIX", channel: "TNT Sports 1", hot: false }
-  ], "TUE, DEC 29 • 04:00 PM MYT", "2026-12-29T16:00:00+08:00", 120),
-  createMatch("A-LEAGUE", [
-    { teams: "BRISBANE ROAR VS PERTH GLORY", channel: "TNT Sports 1", hot: false }
-  ], "WED, DEC 30 • 04:40 PM MYT", "2026-12-30T16:40:00+08:00", 120),
-  createMatch("A-LEAGUE", [
-    { teams: "CENTRAL COAST MARINERS VS MELBOURNE CITY", channel: "TNT Sports 1", hot: false }
-  ], "THU, DEC 31 • 04:00 PM MYT", "2026-12-31T16:00:00+08:00", 120),
-  createMatch("A-LEAGUE", [
-    { teams: "AUCKLAND VS ADELAIDE UNITED", channel: "TNT Sports 1", hot: false }
-  ], "FRI, JAN 1 • 12:00 PM MYT", "2027-01-01T12:00:00+08:00", 120),
-
-  /* A-League Women */
-  createMatch("A-LEAGUE WOMEN", [
-    { teams: "CENTRAL COAST MARINERS VS MELBOURNE CITY", channel: "TNT Sports 1", hot: false }
-  ], "THU, DEC 31 • 01:50 PM MYT", "2026-12-31T13:50:00+08:00", 120),
-
-  /* Scottish Premiership */
-  createMatch("SCOTTISH PREMIERSHIP", [
-    { teams: "MOTHERWELL VS HIBERNIAN", channel: "5Plus", hot: false }
-  ], "SUN, NOV 29 • 01:45 AM MYT", "2026-11-29T01:45:00+08:00", 120),
-
-  /* FA Cup */
-  createMatch("FA CUP", [
-    { teams: "WIMBORNE TOWN VS BRADFORD CITY", channel: "TNT Sports 1", hot: false }
-  ], "SAT, DEC 5 • 03:30 AM MYT", "2026-12-05T03:30:00+08:00", 120),
-  createMatch("FA CUP", [
-    { teams: "DOVER ATHLETIC VS LEICESTER CITY", channel: "BBC Two", hot: false }
-  ], "SUN, DEC 6 • 01:15 AM MYT", "2026-12-06T01:15:00+08:00", 120),
-  createMatch("FA CUP", [
-    { teams: "BARROW VS KIDDERMINSTER HARRIERS", channel: "TNT Sports 1", hot: false }
-  ], "SUN, DEC 6 • 04:00 AM MYT", "2026-12-06T04:00:00+08:00", 120),
-  createMatch("FA CUP", [
-    { teams: "SALISBURY CITY VS BLACKPOOL", channel: "BBC Two", hot: false }
-  ], "SUN, DEC 6 • 08:15 PM MYT", "2026-12-06T20:15:00+08:00", 120),
-  createMatch("FA CUP", [
-    { teams: "FYLDE VS LUTON TOWN", channel: "TNT Sports 1", hot: false }
-  ], "SUN, DEC 6 • 10:30 PM MYT", "2026-12-06T22:30:00+08:00", 120),
-  createMatch("FA CUP", [
-    { teams: "PLYMOUTH PARKWAY VS BARNET", channel: "TNT Sports 1", hot: false }
-  ], "MON, DEC 7 • 01:30 AM MYT", "2026-12-07T01:30:00+08:00", 120),
-  createMatch("FA CUP", [
-    { teams: "GUISELEY VS NOTTS COUNTY", channel: "TNT Sports 1", hot: false }
-  ], "TUE, DEC 8 • 03:30 AM MYT", "2026-12-08T03:30:00+08:00", 120)
-];
-
-function updateFootballPlusCard(now) {
-  renderGenericSection(now, footballPlusMatches, 'footballplus-badge', 'footballplus-matches-body', 'footballplus-time', 'footballplus-countdown', 'FOOTBALL+');
-}
-
-/* ASEAN Football Hub Schedule */
-const aseanFootballMatches = [
-  /* November 2026 */
-  createMatch("JORDAN LEAGUE", [
-    { teams: "AL BUQA'A VS AL JAZEERA", channel: "Jordan TV Sport", hot: false }
-  ], "THU, NOV 26 • 11:00 PM MYT", "2026-11-26T23:00:00+08:00", 120),
-  createMatch("PERSIAN GULF PRO LEAGUE", [
-    { teams: "ALUMINIUM ARAK VS PERSEPOLIS", channel: "Shabake 3", hot: false }
-  ], "FRI, NOV 27 • 08:45 PM MYT", "2026-11-27T20:45:00+08:00", 120),
-  createMatch("PERSIAN GULF PRO LEAGUE", [
-    { teams: "ESTEGHLAL KHUZESTAN VS MALAVAN", channel: "IRIB Baran", hot: false }
-  ], "FRI, NOV 27 • 09:00 PM MYT", "2026-11-27T21:00:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "SHABAB AL ORDON VS AL SALT", channel: "Jordan TV Sport", hot: false }
-  ], "FRI, NOV 27 • 10:00 PM MYT", "2026-11-27T22:00:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "AL WIHDAT VS DOQARAH", channel: "Jordan TV Sport", hot: false }
-  ], "SAT, NOV 28 • 12:30 AM MYT", "2026-11-28T00:30:00+08:00", 120),
-  createMatch("PERSIAN GULF PRO LEAGUE", [
-    { teams: "TRACTOR SAZI VS ZOB AHAN", channel: "IRIB Varzesh", hot: false }
-  ], "SAT, NOV 28 • 07:45 PM MYT", "2026-11-28T19:45:00+08:00", 120),
-  createMatch("SAUDI PRO LEAGUE", [
-    { teams: "AL HAZM VS AL NASSR", channel: "Fox Sports 2 USA, Prima Sport 4", hot: false }
-  ], "SAT, NOV 28 • 08:15 PM MYT", "2026-11-28T20:15:00+08:00", 120),
-  createMatch("PERSIAN GULF PRO LEAGUE", [
-    { teams: "ESTEGHLAL VS SANAT NAFT", channel: "Shabake 3", hot: false }
-  ], "SAT, NOV 28 • 08:45 PM MYT", "2026-11-28T20:45:00+08:00", 120),
-  createMatch("PERSIAN GULF PRO LEAGUE", [
-    { teams: "SEPAHAN VS NASSAJI MAZANDARAN", channel: "IRIB Tabarestan TV", hot: false }
-  ], "SAT, NOV 28 • 10:00 PM MYT", "2026-11-28T22:00:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "AL ARABI VS AL FAISALY", channel: "Jordan TV Sport", hot: false }
-  ], "SAT, NOV 28 • 10:00 PM MYT", "2026-11-28T22:00:00+08:00", 120),
-  createMatch("SAUDI PRO LEAGUE", [
-    { teams: "AL ITTIFAQ VS AL HILAL", channel: "Fox Sports 2 USA", hot: false }
-  ], "SAT, NOV 28 • 10:20 PM MYT", "2026-11-28T22:20:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "AL RAMTHA VS AL HUSSEIN", channel: "Jordan TV Sport", hot: false }
-  ], "SUN, NOV 29 • 12:30 AM MYT", "2026-11-29T00:30:00+08:00", 120),
-
-  /* December 2026 */
-  createMatch("PERSIAN GULF PRO LEAGUE", [
-    { teams: "FOOLAD VS TRACTOR SAZI", channel: "IRIB Varzesh", hot: false }
-  ], "WED, DEC 2 • 09:00 PM MYT", "2026-12-02T21:00:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "DOQARAH VS AL BUQA'A", channel: "Jordan TV Sport", hot: false }
-  ], "WED, DEC 2 • 11:00 PM MYT", "2026-12-02T23:00:00+08:00", 120),
-  createMatch("PERSIAN GULF PRO LEAGUE", [
-    { teams: "ZOB AHAN VS ESTEGHLAL", channel: "Shabake 3", hot: false }
-  ], "THU, DEC 3 • 08:45 PM MYT", "2026-12-03T20:45:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "AL SALT VS AL ARABI", channel: "Jordan TV Sport", hot: false }
-  ], "THU, DEC 3 • 09:00 PM MYT", "2026-12-03T21:00:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "AL JAZEERA VS AL HUSSEIN", channel: "Jordan TV Sport", hot: false }
-  ], "FRI, DEC 4 • 12:00 AM MYT", "2026-12-04T00:00:00+08:00", 120),
-  createMatch("PERSIAN GULF PRO LEAGUE", [
-    { teams: "NASSAJI MAZANDARAN VS CHADORMALU SC", channel: "IRIB Tabarestan TV", hot: false }
-  ], "FRI, DEC 4 • 08:30 PM MYT", "2026-12-04T20:30:00+08:00", 120),
-  createMatch("PERSIAN GULF PRO LEAGUE", [
-    { teams: "PERSEPOLIS VS SEPAHAN", channel: "Shabake 3", hot: false }
-  ], "FRI, DEC 4 • 08:45 PM MYT", "2026-12-04T20:45:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "AL RAMTHA VS SHABAB AL ORDON", channel: "Jordan TV Sport", hot: false }
-  ], "FRI, DEC 4 • 09:00 PM MYT", "2026-12-04T21:00:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "AL FAISALY VS AL WIHDAT", channel: "Jordan TV Sport", hot: false }
-  ], "SAT, DEC 5 • 12:00 AM MYT", "2026-12-05T00:00:00+08:00", 120),
-  createMatch("PERSIAN GULF PRO LEAGUE", [
-    { teams: "MALAVAN VS SHAMS AZAR QAZVIN", channel: "IRIB Baran", hot: false }
-  ], "SAT, DEC 5 • 08:45 PM MYT", "2026-12-05T20:45:00+08:00", 120),
-  createMatch("AFC CHAMPIONS LEAGUE ELITE", [
-    { teams: "ESTEGHLAL VS NEFTCHI", channel: "Futbol TV", hot: false }
-  ], "TUE, DEC 8 • 02:15 AM MYT", "2026-12-08T02:15:00+08:00", 120),
-  createMatch("AFC CHAMPIONS LEAGUE TWO", [
-    { teams: "GOL GOHAR VS MUHARRAQ", channel: "IRIB Varzesh", hot: false }
-  ], "WED, DEC 9 • 09:45 PM MYT", "2026-12-09T21:45:00+08:00", 120),
-  createMatch("AFC CHAMPIONS LEAGUE TWO", [
-    { teams: "AL WAHDA VS NASAF", channel: "Futbol TV", hot: false }
-  ], "THU, DEC 10 • 12:00 AM MYT", "2026-12-10T00:00:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "AL BUQA'A VS AL HUSSEIN", channel: "Jordan TV Sport", hot: false }
-  ], "FRI, DEC 11 • 09:00 PM MYT", "2026-12-11T21:00:00+08:00", 120),
-  createMatch("SAUDI PRO LEAGUE", [
-    { teams: "AL KHOLOOD VS AL HILAL", channel: "Fox Sports 2 USA", hot: false }
-  ], "FRI, DEC 11 • 10:50 PM MYT", "2026-12-11T22:50:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "AL WIHDAT VS AL SALT", channel: "Jordan TV Sport", hot: false }
-  ], "SAT, DEC 12 • 12:00 AM MYT", "2026-12-12T00:00:00+08:00", 120),
-  createMatch("PERSIAN GULF PRO LEAGUE", [
-    { teams: "ESTEGHLAL VS SHAMS AZAR QAZVIN", channel: "Shabake 3", hot: false }
-  ], "SAT, DEC 12 • 08:45 PM MYT", "2026-12-12T20:45:00+08:00", 120),
-  createMatch("PERSIAN GULF PRO LEAGUE", [
-    { teams: "FAJR SEPASI VS TRACTOR SAZI", channel: "IRIB Varzesh", hot: false }
-  ], "SAT, DEC 12 • 09:00 PM MYT", "2026-12-12T21:00:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "AL ARABI VS AL RAMTHA", channel: "Jordan TV Sport", hot: false }
-  ], "SAT, DEC 12 • 09:00 PM MYT", "2026-12-12T21:00:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "SHABAB AL ORDON VS AL JAZEERA", channel: "Jordan TV Sport", hot: false }
-  ], "SUN, DEC 13 • 12:00 AM MYT", "2026-12-13T00:00:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "DOQARAH VS AL FAISALY", channel: "Jordan TV Sport", hot: false }
-  ], "SUN, DEC 13 • 11:00 PM MYT", "2026-12-13T23:00:00+08:00", 120),
-  createMatch("JORDAN CUP", [
-    { teams: "AL HUSSEIN VS DOQARAH", channel: "Jordan TV Sport", hot: false }
-  ], "WED, DEC 16 • 11:00 PM MYT", "2026-12-16T23:00:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "AL SALT VS DOQARAH", channel: "Jordan TV Sport", hot: false }
-  ], "WED, DEC 23 • 09:00 PM MYT", "2026-12-23T21:00:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "AL HUSSEIN VS SHABAB AL ORDON", channel: "Jordan TV Sport", hot: false }
-  ], "THU, DEC 24 • 12:00 AM MYT", "2026-12-24T00:00:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "AL JAZEERA VS AL ARABI", channel: "Jordan TV Sport", hot: false }
-  ], "THU, DEC 24 • 09:00 PM MYT", "2026-12-24T21:00:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "AL RAMTHA VS AL WIHDAT", channel: "Jordan TV Sport", hot: false }
-  ], "FRI, DEC 25 • 12:00 AM MYT", "2026-12-25T00:00:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "AL FAISALY VS AL BUQA'A", channel: "Jordan TV Sport", hot: false }
-  ], "SAT, DEC 26 • 11:00 PM MYT", "2026-12-26T23:00:00+08:00", 120),
-  createMatch("JORDAN LEAGUE", [
-    { teams: "AL WIHDAT VS AL JAZEERA", channel: "Jordan TV Sport", hot: false }
-  ], "TUE, DEC 29 • 11:00 PM MYT", "2026-12-29T23:00:00+08:00", 120),
-
-  /* January 2027 */
-  createMatch("ASIAN CUP QUALIFICATION", [
-    { teams: "UZBEKISTAN VS JORDAN", channel: "Jordan TV Sport", hot: false }
-  ], "FRI, JAN 8 • 10:00 PM MYT", "2027-01-08T22:00:00+08:00", 120),
-  createMatch("ASIAN CUP QUALIFICATION", [
-    { teams: "JORDAN VS BAHRAIN", channel: "Jordan TV Sport, Bahrain Sport 1", hot: false }
-  ], "WED, JAN 13 • 10:00 PM MYT", "2027-01-13T22:00:00+08:00", 120),
-  createMatch("ASIAN CUP QUALIFICATION", [
-    { teams: "IRAQ VS AUSTRALIA", channel: "Al Iraqiya Sports", hot: false }
-  ], "THU, JAN 14 • 10:00 PM MYT", "2027-01-14T22:00:00+08:00", 120),
-  createMatch("ASIAN CUP QUALIFICATION", [
-    { teams: "KOREA DPR VS JORDAN", channel: "Jordan TV Sport", hot: false },
-    { teams: "UZBEKISTAN VS BAHRAIN", channel: "Bahrain Sport 1", hot: false }
-  ], "MON, JAN 18 • 10:00 PM MYT", "2027-01-18T22:00:00+08:00", 120)
-];
-
-function updateAseanFootballCard(now) {
-  renderGenericSection(now, aseanFootballMatches, 'aseanfootball-badge', 'aseanfootball-matches-body', 'aseanfootball-time', 'aseanfootball-countdown', 'ASEAN FOOTBALL HUB');
-}
-
-/* International Friendlies Hub Schedule */
-const intlFriendliesMatches = [
-  createMatch("WOMEN'S INTERNATIONAL FRIENDLY", [
-    { teams: "FRANCE VS VENEZUELA", channel: "France 4", hot: false }
-  ], "SAT, NOV 28 • 04:00 AM MYT", "2026-11-28T04:00:00+08:00", 120),
-  createMatch("WOMEN'S INTERNATIONAL FRIENDLY", [
-    { teams: "ARGENTINA VS GERMANY", channel: "ZDF", hot: false }
-  ], "MON, NOV 30 • 07:15 AM MYT", "2026-11-30T07:15:00+08:00", 120),
-  createMatch("INTERNATIONAL FRIENDLY", [
-    { teams: "USA VS JAMAICA", channel: "Telemundo", hot: false }
-  ], "MON, DEC 14 • 04:30 AM MYT", "2026-12-14T04:30:00+08:00", 120)
-];
-
-function updateIntlFriendliesCard(now) {
-  renderGenericSection(now, intlFriendliesMatches, 'intlfriendlies-badge', 'intlfriendlies-matches-body', 'intlfriendlies-time', 'intlfriendlies-countdown', 'INTERNATIONAL FRIENDLIES HUB');
-}
-
-    /* Dynamic Multi-Match Renderer Engine */
     function renderGenericSection(now, schedule, badgeId, bodyId, timeId, timerId, defaultCategoryName) {
       const badgeEl = document.getElementById(badgeId);
       const bodyEl = document.getElementById(bodyId);
