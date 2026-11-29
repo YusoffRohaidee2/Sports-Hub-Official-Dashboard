@@ -1268,7 +1268,7 @@
     }
 
 /* ==================== FULL SCHEDULES DATA (HOME OF UEFA & FOOTBALL XTRA) ==================== */
-// Dikemaskini: 26 November 2026
+// Dikemaskini: 29 November 2026
 // Helper M(): M(masa "HH:MM", pasukan, channel, tarikh "YYYY-MM-DD", durasi = 120)
 // kickoffISO dijana automatik dalam MYT (+08:00).
 const M = (time, teams, channel, d, durationMinutes = 120) => ({
@@ -1370,7 +1370,10 @@ const platformSchedules = {
           ]},
           { date: "Monday, 30 November 2026", matches: [
             M("00:30", "Hoffenheim vs Augsburg", "beIN Sports MAX 5 France, Prima Sport 3", "2026-11-30"),
-            M("02:30", "Borussia Dortmund vs Bayer Leverkusen", "beIN Sports 2 France, Sport TV Belarus, Prima Sport 3", "2026-11-30")
+            M("02:30", "Borussia Dortmund vs Bayer Leverkusen", "beIN Sports 2 France, Sport TV Belarus, Prima Sport 3, IRIB Varzesh", "2026-11-30")
+          ]},
+          { date: "Saturday, 5 December 2026", matches: [
+            M("03:30", "Bayern München vs Paderborn", "beIN Sports 2 France, IRIB Varzesh", "2026-12-05")
           ]}
         ]
       },
@@ -1383,6 +1386,9 @@ const platformSchedules = {
           ]},
           { date: "Sunday, 29 November 2026", matches: [
             M("20:30", "Eintracht Braunschweig vs Wolfsburg", "beIN Sports MAX 5 France", "2026-11-29")
+          ]},
+          { date: "Saturday, 5 December 2026", matches: [
+            M("20:00", "Nürnberg vs Bochum", "beIN Sports MAX 4 France", "2026-12-05")
           ]}
         ]
       },
@@ -1404,8 +1410,8 @@ const platformSchedules = {
             M("03:45", "Como vs Juventus", "Telemundo, Sport TV Belarus, Prima Sport 2, TNT Sports 1", "2026-11-30")
           ]},
           { date: "Tuesday, 1 December 2026", matches: [
-            M("01:30", "Lecce vs Atalanta", "Prima Sport 2", "2026-12-01"),
-            M("03:45", "Cagliari vs Milan", "Prima Sport 2, TNT Sports 1", "2026-12-01")
+            M("01:30", "Lecce vs Atalanta", "Sport TV Belarus, Prima Sport 2", "2026-12-01"),
+            M("03:45", "Cagliari vs Milan", "Sport TV Belarus, Prima Sport 2, IRIB Varzesh, TNT Sports 1", "2026-12-01")
           ]},
           { date: "Monday, 21 December 2026", matches: [
             M("03:45", "Atalanta vs Napoli", "TNT Sports 1", "2026-12-21")
@@ -1432,14 +1438,14 @@ const platformSchedules = {
             M("03:45", "Le Mans vs Lille", "beIN SPORTS XTRA en Español, beIN Sports Arabia 5", "2026-11-29"),
             M("03:45", "Nice vs Troyes", "beIN SPORTS XTRA, beIN Sports Arabia 7, beIN Sports Arabia 9", "2026-11-29"),
             M("03:45", "PSG vs Lorient", "5Plus", "2026-11-29"),
-            M("22:00", "Auxerre vs Olympique Marseille", "beIN SPORTS USA, beIN Sports Arabia 9", "2026-11-29")
+            M("22:00", "Auxerre vs Olympique Marseille", "beIN SPORTS USA, beIN Sports Arabia 9, 5Max", "2026-11-29")
           ]},
           { date: "Monday, 30 November 2026", matches: [
             M("00:15", "Toulouse vs Rennes", "beIN SPORTS USA, beIN Sports Arabia 4", "2026-11-30"),
-            M("03:45", "Olympique Lyonnais vs Monaco", "beIN SPORTS USA, beIN Sports Arabia 4", "2026-11-30")
+            M("03:45", "Olympique Lyonnais vs Monaco", "beIN SPORTS USA, beIN Sports Arabia 4, 5Max", "2026-11-30")
           ]},
           { date: "Saturday, 5 December 2026", matches: [
-            M("03:45", "Toulouse vs PSG", "beIN SPORTS USA", "2026-12-05")
+            M("03:45", "Toulouse vs PSG", "beIN SPORTS USA, beIN Sports Arabia 2, 5Sport", "2026-12-05")
           ]},
           { date: "Sunday, 6 December 2026", matches: [
             M("00:15", "Lille vs Auxerre", "beIN SPORTS USA", "2026-12-06"),
@@ -1452,20 +1458,38 @@ const platformSchedules = {
         ]
       },
       {
+        name: "Ligue 2",
+        dates: [
+          { date: "Saturday, 5 December 2026", matches: [
+            M("03:00", "Dijon vs Sochaux", "beIN Sports MAX 4 France", "2026-12-05"),
+            M("03:00", "Grenoble Foot 38 vs Guingamp", "beIN Sports MAX 5 France", "2026-12-05"),
+            M("21:00", "Dunkerque vs Red Star", "beIN Sports 3 France", "2026-12-05")
+          ]}
+        ]
+      },
+      {
         name: "Super Lig",
         dates: [
           { date: "Saturday, 28 November 2026", matches: [
             M("01:00", "Alanyaspor vs Konyaspor", "beIN Sports MAX 4 France, Prima Sport 2, beIN Sports Arabia 2", "2026-11-28")
           ]},
           { date: "Tuesday, 1 December 2026", matches: [
-            M("00:00", "Göztepe vs Trabzonspor", "beIN SPORTS USA, beIN Sports MAX 4 France", "2026-12-01"),
-            M("02:00", "Beşiktaş vs Galatasaray", "beIN SPORTS USA, beIN Sports 2 France, Prima Sport 3", "2026-12-01")
+            M("00:00", "Göztepe vs Trabzonspor", "beIN SPORTS USA, beIN Sports 3 France, beIN Sports Arabia 2", "2026-12-01"),
+            M("02:00", "Beşiktaş vs Galatasaray", "beIN SPORTS USA, beIN Sports 2 France, Prima Sport 3, beIN Sports Arabia 1, IRIB Varzesh", "2026-12-01")
           ]},
           { date: "Saturday, 5 December 2026", matches: [
             M("01:00", "Galatasaray vs Rizespor", "beIN SPORTS USA", "2026-12-05")
           ]},
           { date: "Monday, 7 December 2026", matches: [
             M("00:00", "Trabzonspor vs Çorum Belediyespor", "beIN SPORTS USA", "2026-12-07")
+          ]}
+        ]
+      },
+      {
+        name: "Segunda Division",
+        dates: [
+          { date: "Monday, 30 November 2026", matches: [
+            M("04:00", "Almería vs Sporting Gijón", "beIN Sports Arabia 8", "2026-11-30")
           ]}
         ]
       },
@@ -1484,6 +1508,9 @@ const platformSchedules = {
           ]},
           { date: "Tuesday, 1 December 2026", matches: [
             M("02:00", "Korona Kielce vs Cracovia Kraków", "beIN SPORTS XTRA", "2026-12-01")
+          ]},
+          { date: "Saturday, 5 December 2026", matches: [
+            M("01:00", "Wieczysta Kraków vs Korona Kielce", "beIN SPORTS XTRA, beIN SPORTS XTRA en Español", "2026-12-05")
           ]}
         ]
       },
@@ -1495,7 +1522,7 @@ const platformSchedules = {
           ]},
           { date: "Tuesday, 1 December 2026", matches: [
             M("04:15", "Benfica vs Famalicão", "beIN SPORTS USA, beIN Sports 2 France", "2026-12-01"),
-            M("04:15", "Casa Pia vs Sporting Braga", "beIN Sports MAX 4 France", "2026-12-01")
+            M("04:15", "Casa Pia vs Sporting Braga", "beIN Sports 3 France", "2026-12-01")
           ]}
         ]
       },
@@ -1525,6 +1552,10 @@ const platformSchedules = {
           { date: "Sunday, 29 November 2026", matches: [
             M("00:00", "Hapoel Haifa vs Ironi Tiberias", "5Stars", "2026-11-29"),
             M("02:15", "Beitar Jerusalem vs Hapoel Katamon", "5Sport", "2026-11-29")
+          ]},
+          { date: "Wednesday, 2 December 2026", matches: [
+            M("01:30", "Ironi Tiberias vs Hapoel Ramat Gan", "5Live", "2026-12-02"),
+            M("01:45", "Hapoel Katamon vs Hapoel Haifa", "5Stars", "2026-12-02")
           ]}
         ]
       },
@@ -1534,6 +1565,15 @@ const platformSchedules = {
           { date: "Friday, 27 November 2026", matches: [
             M("21:00", "Hapoel Acre vs Maccabi Herzliya", "5Live", "2026-11-27"),
             M("21:00", "Hapoel Kfar Shalem vs Hapoel Kfar Saba", "5Stars", "2026-11-27")
+          ]},
+          { date: "Tuesday, 1 December 2026", matches: [
+            M("01:00", "Hapoel Afula vs Bnei Yehuda", "5Plus", "2026-12-01"),
+            M("01:00", "Hapoel Ra'anana vs Ashdod", "5Live", "2026-12-01"),
+            M("01:00", "Hapoel Rishon LeZion vs Ironi Modi'in", "5Stars", "2026-12-01")
+          ]},
+          { date: "Friday, 4 December 2026", matches: [
+            M("21:00", "Ashdod vs Maccabi Ahi Nazareth", "5Live", "2026-12-04"),
+            M("21:00", "Kiryat Yam SC vs Hapoel Afula", "5Stars", "2026-12-04")
           ]}
         ]
       },
@@ -1609,10 +1649,14 @@ const platformSchedules = {
             M("03:00", "RSB Berkane vs Colombe", "beIN Sports Arabia 4, 5Stars", "2026-11-29")
           ]},
           { date: "Monday, 30 November 2026", matches: [
-            M("03:00", "Al Hilal Omdurman vs Horoya", "beIN Sports Arabia 5", "2026-11-30")
+            M("03:00", "Al Hilal Omdurman vs Horoya", "beIN Sports Arabia 5, 5Sport", "2026-11-30")
           ]},
           { date: "Saturday, 5 December 2026", matches: [
-            M("21:00", "Orlando Pirates vs RSB Berkane", "beIN SPORTS USA", "2026-12-05")
+            M("03:00", "MC Alger vs Zamalek", "beIN SPORTS XTRA, beIN SPORTS XTRA en Español, beIN Sports Arabia 1, 5Max", "2026-12-05"),
+            M("21:00", "Orlando Pirates vs RSB Berkane", "beIN SPORTS USA, beIN Sports Arabia 2", "2026-12-05")
+          ]},
+          { date: "Sunday, 6 December 2026", matches: [
+            M("00:00", "Club Africain vs Young Africans", "5Max", "2026-12-06")
           ]}
         ]
       },
@@ -1627,7 +1671,27 @@ const platformSchedules = {
             M("03:00", "Raja Casablanca vs Kara", "5Max", "2026-11-29")
           ]},
           { date: "Monday, 30 November 2026", matches: [
-            M("03:00", "USM Alger vs Réal Bamako", "beIN SPORTS XTRA, beIN Sports MAX 5 France", "2026-11-30")
+            M("00:00", "Al Ahly vs 1º de Agosto", "beIN Sports Arabia 3", "2026-11-30"),
+            M("03:00", "USM Alger vs Réal Bamako", "beIN SPORTS XTRA, beIN Sports MAX 5 France, beIN Sports Arabia 3, 5Stars", "2026-11-30")
+          ]},
+          { date: "Saturday, 5 December 2026", matches: [
+            M("00:00", "Durban City vs Azam", "beIN Sports Arabia 1, 5Plus", "2026-12-05")
+          ]}
+        ]
+      },
+      {
+        name: "Serie B",
+        dates: [
+          { date: "Monday, 30 November 2026", matches: [
+            M("02:30", "Arezzo vs Pisa", "5Plus", "2026-11-30")
+          ]}
+        ]
+      },
+      {
+        name: "FIFA Women's World Cup Qualifying",
+        dates: [
+          { date: "Wednesday, 2 December 2026", matches: [
+            M("00:30", "Finland vs Italy", "RAI 2", "2026-12-02")
           ]}
         ]
       },
@@ -1636,12 +1700,14 @@ const platformSchedules = {
         dates: [
           { date: "Wednesday, 2 December 2026", matches: [
             M("01:00", "Holstein Kiel vs Köln", "beIN Sports 2 France", "2026-12-02"),
+            M("03:45", "Bayern München vs Hertha BSC", "L'Equipe, IRIB Varzesh", "2026-12-02"),
             M("03:45", "Borussia M'gladbach vs Darmstadt 98", "beIN Sports 2 France", "2026-12-02")
           ]},
           { date: "Thursday, 3 December 2026", matches: [
-            M("01:00", "Bayer Leverkusen vs RB Leipzig", "ZDF", "2026-12-03"),
+            M("01:00", "Bayer Leverkusen vs RB Leipzig", "Servus TV, ZDF", "2026-12-03"),
             M("01:00", "Kaiserslautern vs Freiburg", "beIN Sports 2 France", "2026-12-03"),
-            M("03:45", "Bochum vs Augsburg", "beIN Sports 2 France", "2026-12-03")
+            M("03:45", "Bochum vs Augsburg", "beIN Sports 2 France", "2026-12-03"),
+            M("03:45", "Eintracht Frankfurt vs Borussia Dortmund", "Servus TV", "2026-12-03")
           ]}
         ]
       },
@@ -1863,18 +1929,6 @@ const platformSchedules = {
 /* Formula 1 Live Streaming Hub */
 const f1Matches = [
   createMatch("FORMULA 1 QATAR AIRWAYS QATAR GRAND PRIX 2026", [
-    { teams: "Free Practice 1", channel: "TBD", hot: false }
-  ], "FRI, NOV 27 • 09:30 PM MYT", "2026-11-27T21:30:00+08:00", 75),
-  createMatch("FORMULA 1 QATAR AIRWAYS QATAR GRAND PRIX 2026", [
-    { teams: "Free Practice 2", channel: "TBD", hot: false }
-  ], "SAT, NOV 28 • 01:00 AM MYT", "2026-11-28T01:00:00+08:00", 75),
-  createMatch("FORMULA 1 QATAR AIRWAYS QATAR GRAND PRIX 2026", [
-    { teams: "Free Practice 3", channel: "TBD", hot: false }
-  ], "SAT, NOV 28 • 10:30 PM MYT", "2026-11-28T22:30:00+08:00", 75),
-  createMatch("FORMULA 1 QATAR AIRWAYS QATAR GRAND PRIX 2026", [
-    { teams: "Qualifying", channel: "TBD", hot: false }
-  ], "SUN, NOV 29 • 02:00 AM MYT", "2026-11-29T02:00:00+08:00", 75),
-  createMatch("FORMULA 1 QATAR AIRWAYS QATAR GRAND PRIX 2026", [
     { teams: "Race", channel: "TBD", hot: false }
   ], "MON, NOV 30 • 12:00 AM MYT", "2026-11-30T00:00:00+08:00", 150),
   createMatch("FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026", [
@@ -1900,21 +1954,6 @@ function updateF1Card(now) {
 
 /* MotoGP Live Streaming Hub */
 const motoGpMatches = [
-  createMatch("MOTOGP GRAN PREMIO MOTUL DE LA COMUNITAT VALENCIANA 2026", [
-    { teams: "Free Practice 1", channel: "TBD", hot: false }
-  ], "FRI, NOV 27 • 05:45 PM MYT", "2026-11-27T17:45:00+08:00", 60),
-  createMatch("MOTOGP GRAN PREMIO MOTUL DE LA COMUNITAT VALENCIANA 2026", [
-    { teams: "Practice", channel: "TBD", hot: false }
-  ], "FRI, NOV 27 • 10:00 PM MYT", "2026-11-27T22:00:00+08:00", 75),
-  createMatch("MOTOGP GRAN PREMIO MOTUL DE LA COMUNITAT VALENCIANA 2026", [
-    { teams: "Free Practice 2", channel: "TBD", hot: false }
-  ], "SAT, NOV 28 • 05:10 PM MYT", "2026-11-28T17:10:00+08:00", 60),
-  createMatch("MOTOGP GRAN PREMIO MOTUL DE LA COMUNITAT VALENCIANA 2026", [
-    { teams: "Qualifying", channel: "TBD", hot: false }
-  ], "SAT, NOV 28 • 05:50 PM MYT", "2026-11-28T17:50:00+08:00", 60),
-  createMatch("MOTOGP GRAN PREMIO MOTUL DE LA COMUNITAT VALENCIANA 2026", [
-    { teams: "Sprint", channel: "TBD", hot: false }
-  ], "SAT, NOV 28 • 10:00 PM MYT", "2026-11-28T22:00:00+08:00", 60),
   createMatch("MOTOGP GRAN PREMIO MOTUL DE LA COMUNITAT VALENCIANA 2026", [
     { teams: "Warm-up", channel: "TBD", hot: false }
   ], "SUN, NOV 29 • 04:40 PM MYT", "2026-11-29T16:40:00+08:00", 30),
