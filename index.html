@@ -380,6 +380,37 @@
       gap: 6px;
     }
 
+    .triple-match-container {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .sub-match-row {
+      background: rgba(2, 6, 23, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 6px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sub-match-teams {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .sub-match-channel {
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .hot-badge-tag {
       font-size: 0.68rem;
       background: linear-gradient(45deg, #ff007f, #ff4757);
@@ -1305,7 +1336,7 @@
     });
   </script>
 
-  <!-- Script UI Dashboard, Full Schedules & Automated Match Switcher -->
+  <!-- Script UI Dashboard, Individual Full Schedules & Automated Match Switcher -->
   <script>
     function toggleFav(event, id) {
       event.preventDefault();
@@ -1335,75 +1366,749 @@
       });
     }
 
-    /* ==================== TEST FULL SCHEDULES DATA (ALL PLATFORMS) ==================== */
-    const M = (time, teams, channel, d, durationMinutes = 120) => ({
-      time, teams, channel,
-      kickoffISO: `${d}T${time}:00+08:00`,
-      durationMinutes
-    });
-
-    const buildTestSchedule = (label, url) => ({
-      title: `${label} — FULL SCHEDULE`,
-      subtitle: "Complete broadcasting schedule & TV channels.",
-      url,
-      leagues: [
-        {
-          name: "LIGA YB MEDIA GROUP",
-          dates: [
-            {
-              date: "Monday, 30 November 2026",
-              matches: [
-                M("12:00 AM", "Hasbi FC vs Kamal Ataturk FC", "YB Media Group Live", "2026-11-30", 120)
-              ]
-            }
-          ]
-        }
-      ]
-    });
-
-    // Override M for 12:00 AM (00:00) kickoffISO cleanly
-    const buildTestScheduleExact = (label, url) => ({
-      title: `${label} — FULL SCHEDULE`,
-      subtitle: "Complete broadcasting schedule & TV channels.",
-      url,
-      leagues: [
-        {
-          name: "LIGA YB MEDIA GROUP",
-          dates: [
-            {
-              date: "Monday, 30 November 2026",
-              matches: [
-                {
-                  time: "12:00 AM",
-                  teams: "Hasbi FC vs Kamal Ataturk FC",
-                  channel: "YB Media Group Live",
-                  kickoffISO: "2026-11-30T00:00:00+08:00",
-                  durationMinutes: 120
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    });
-
+    /* ==================== INDIVIDUAL FULL SCHEDULES DATA (UNIQUE PER PLATFORM) ==================== */
     const platformSchedules = {
-      uefa: buildTestScheduleExact("HOME OF UEFA", "https://home-of-uefa.vercel.app/"),
-      xtra: buildTestScheduleExact("FOOTBALL XTRA", "https://football-xtra.vercel.app/"),
-      epl: buildTestScheduleExact("HOME OF PREMIER LEAGUE", "https://home-of-premier-league-website.vercel.app/"),
-      laliga: buildTestScheduleExact("HOME OF LA LIGA", "https://home-of-la-liga.vercel.app/"),
-      nowsports1: buildTestScheduleExact("NOW SPORTS LIVE EVENT 1", "https://now-sports-live-event-website.vercel.app/"),
-      nowsports2: buildTestScheduleExact("NOW SPORTS LIVE EVENT 2", "https://now-sports-live-event-2.vercel.app/"),
-      nowsports3: buildTestScheduleExact("NOW SPORTS LIVE EVENT 3", "https://now-sports-live-event-3-website.vercel.app/"),
-      nowsports4: buildTestScheduleExact("NOW SPORTS LIVE EVENT 4", "https://now-sports-live-event-4-website.vercel.app/"),
-      fifaplus: buildTestScheduleExact("FIFA+ LIVE STREAM HUB", "https://fifa-plus-live-stream-hub.vercel.app/"),
-      intlfriendlies: buildTestScheduleExact("INTERNATIONAL FRIENDLIES HUB", "https://example.com"),
-      aseanfootball: buildTestScheduleExact("ASEAN FOOTBALL HUB", "https://example.com"),
-      footballplus: buildTestScheduleExact("FOOTBALL+", "https://example.com"),
-      f1: buildTestScheduleExact("FORMULA 1 LIVE STREAMING HUB", "https://f1-live-streaming-hub.vercel.app/"),
-      motogp: buildTestScheduleExact("MOTOGP LIVE STREAMING HUB", "https://moto-gp-live-streaming-hub.vercel.app/"),
-      motorsportsplus: buildTestScheduleExact("HOME OF MOTORSPORTS ACTION+", "https://example.com"),
-      sportsplus: buildTestScheduleExact("SPORTS+", "https://example.com")
+      epl: {
+        title: "HOME OF PREMIER LEAGUE — FULL SCHEDULE",
+        subtitle: "Complete English Premier League fixtures & live broadcast channels (MYT).",
+        url: "https://home-of-premier-league-website.vercel.app/",
+        leagues: [
+          {
+            name: "PREMIER LEAGUE",
+            dates: [
+              {
+                date: "Wednesday, 2 December 2026",
+                matches: [
+                  { time: "04:00 AM", teams: "Coventry City vs Ipswich Town", channel: "beIN Sports Arabia 1", kickoffISO: "2026-12-02T04:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Thursday, 3 December 2026",
+                matches: [
+                  { time: "03:30 AM", teams: "Chelsea vs Crystal Palace", channel: "beIN Sports Arabia 5", kickoffISO: "2026-12-03T03:30:00+08:00", durationMinutes: 120 },
+                  { time: "03:30 AM", teams: "Hull City vs Nottingham Forest", channel: "beIN Sports Arabia 9", kickoffISO: "2026-12-03T03:30:00+08:00", durationMinutes: 120 },
+                  { time: "03:30 AM", teams: "Liverpool vs Sunderland", channel: "beIN Sports Arabia 4", kickoffISO: "2026-12-03T03:30:00+08:00", durationMinutes: 120 },
+                  { time: "03:30 AM", teams: "Manchester City vs Leeds United", channel: "beIN Sports Arabia 6", kickoffISO: "2026-12-03T03:30:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Saturday, 5 December 2026",
+                matches: [
+                  { time: "08:30 PM", teams: "Chelsea vs Liverpool", channel: "TNT Sports 1", kickoffISO: "2026-12-05T20:30:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Monday, 14 December 2026",
+                matches: [
+                  { time: "03:00 AM", teams: "Crystal Palace vs Manchester United", channel: "TNT Sports 1", kickoffISO: "2026-12-14T03:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Saturday, 19 December 2026",
+                matches: [
+                  { time: "08:30 PM", teams: "Brentford vs Newcastle United", channel: "TNT Sports 1", kickoffISO: "2026-12-19T20:30:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Saturday, 26 December 2026",
+                matches: [
+                  { time: "08:30 PM", teams: "Aston Villa vs Leeds United", channel: "TNT Sports 1", kickoffISO: "2026-12-26T20:30:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Sunday, 27 December 2026",
+                matches: [
+                  { time: "01:30 AM", teams: "Hull City vs Liverpool", channel: "Sky Sports Premier League", kickoffISO: "2026-12-27T01:30:00+08:00", durationMinutes: 120 },
+                  { time: "04:00 AM", teams: "Newcastle United vs Manchester City", channel: "Sky Sports Premier League", kickoffISO: "2026-12-27T04:00:00+08:00", durationMinutes: 120 },
+                  { time: "10:00 PM", teams: "Coventry City vs Chelsea", channel: "Sky Sports Premier League", kickoffISO: "2026-12-27T22:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Monday, 28 December 2026",
+                matches: [
+                  { time: "12:30 AM", teams: "Manchester United vs Nottingham Forest", channel: "Sky Sports Premier League", kickoffISO: "2026-12-28T00:30:00+08:00", durationMinutes: 120 },
+                  { time: "03:00 AM", teams: "Crystal Palace vs Arsenal", channel: "Sky Sports Premier League", kickoffISO: "2026-12-28T03:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Saturday, 2 January 2027",
+                matches: [
+                  { time: "08:30 PM", teams: "Brighton & Hove Albion vs Manchester United", channel: "TNT Sports 1", kickoffISO: "2027-01-02T20:30:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Saturday, 16 January 2027",
+                matches: [
+                  { time: "11:00 PM", teams: "Coventry City vs Everton", channel: "TNT Sports 1", kickoffISO: "2027-01-16T23:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Saturday, 23 January 2027",
+                matches: [
+                  { time: "11:00 PM", teams: "Brighton & Hove Albion vs Manchester City", channel: "TNT Sports 1", kickoffISO: "2027-01-23T23:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Saturday, 30 January 2027",
+                matches: [
+                  { time: "11:00 PM", teams: "Liverpool vs Everton", channel: "TNT Sports 1", kickoffISO: "2027-01-30T23:00:00+08:00", durationMinutes: 120 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      laliga: {
+        title: "HOME OF LA LIGA — FULL SCHEDULE",
+        subtitle: "Complete Spanish La Liga fixtures & live broadcast channels (MYT).",
+        url: "https://home-of-la-liga.vercel.app/",
+        leagues: [
+          {
+            name: "LA LIGA",
+            dates: [
+              {
+                date: "Tuesday, 1 December 2026",
+                matches: [
+                  { time: "04:00 AM", teams: "Espanyol vs Getafe", channel: "Prima Sport 3, beIN Sports Arabia 2", kickoffISO: "2026-12-01T04:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Thursday, 3 December 2026",
+                matches: [
+                  { time: "02:00 AM", teams: "Real Sociedad vs Real Madrid", channel: "ESPN2 USA, beIN Sports Arabia 1", kickoffISO: "2026-12-03T02:00:00+08:00", durationMinutes: 120 },
+                  { time: "04:30 AM", teams: "Barcelona vs Atlético Madrid", channel: "ESPN2 USA", kickoffISO: "2026-12-03T04:30:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Sunday, 6 December 2026",
+                matches: [
+                  { time: "04:00 AM", teams: "Barcelona vs Celta de Vigo", channel: "Zoʻr TV", kickoffISO: "2026-12-06T04:00:00+08:00", durationMinutes: 120 },
+                  { time: "11:15 PM", teams: "Athletic Club vs Real Madrid", channel: "Zoʻr TV", kickoffISO: "2026-12-06T23:15:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Sunday, 13 December 2026",
+                matches: [
+                  { time: "01:30 AM", teams: "Málaga vs Barcelona", channel: "Zoʻr TV", kickoffISO: "2026-12-13T01:30:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Monday, 14 December 2026",
+                matches: [
+                  { time: "04:00 AM", teams: "Real Madrid vs Osasuna", channel: "Zoʻr TV", kickoffISO: "2026-12-14T04:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Monday, 21 December 2026",
+                matches: [
+                  { time: "12:00 AM", teams: "Barcelona vs Real Sociedad", channel: "Zoʻr TV", kickoffISO: "2026-12-21T00:00:00+08:00", durationMinutes: 120 },
+                  { time: "12:00 AM", teams: "Deportivo La Coruña vs Real Madrid", channel: "Zoʻr TV", kickoffISO: "2026-12-21T00:00:00+08:00", durationMinutes: 120 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      uefa: {
+        title: "HOME OF UEFA — FULL SCHEDULE",
+        subtitle: "UEFA Champions League, Europa League, Conference League & Nations League.",
+        url: "https://home-of-uefa.vercel.app/",
+        leagues: [
+          {
+            name: "UEFA CHAMPIONS LEAGUE",
+            dates: [
+              {
+                date: "Wednesday, 9 December 2026",
+                matches: [
+                  { time: "01:45 AM", teams: "PSV Eindhoven vs Sporting CP", channel: "beIN Sports Arabia 2, TNT Sports 2", kickoffISO: "2026-12-09T01:45:00+08:00", durationMinutes: 120 },
+                  { time: "04:00 AM", teams: "Real Madrid vs Liverpool", channel: "beIN Sports Arabia 1, TNT Sports 1", kickoffISO: "2026-12-09T04:00:00+08:00", durationMinutes: 120 },
+                  { time: "04:00 AM", teams: "Bayern München vs Inter Milan", channel: "beIN Sports Arabia 3, TNT Sports 3", kickoffISO: "2026-12-09T04:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Thursday, 10 December 2026",
+                matches: [
+                  { time: "01:45 AM", teams: "Atlético Madrid vs Feyenoord", channel: "beIN Sports Arabia 2", kickoffISO: "2026-12-10T01:45:00+08:00", durationMinutes: 120 },
+                  { time: "04:00 AM", teams: "Arsenal vs Paris Saint-Germain", channel: "beIN Sports Arabia 1, TNT Sports 1", kickoffISO: "2026-12-10T04:00:00+08:00", durationMinutes: 120 },
+                  { time: "04:00 AM", teams: "Barcelona vs Borussia Dortmund", channel: "beIN Sports Arabia 3, TNT Sports 2", kickoffISO: "2026-12-10T04:00:00+08:00", durationMinutes: 120 }
+                ]
+              }
+            ]
+          },
+          {
+            name: "UEFA EUROPA LEAGUE",
+            dates: [
+              {
+                date: "Friday, 11 December 2026",
+                matches: [
+                  { time: "01:45 AM", teams: "AS Roma vs Galatasaray", channel: "beIN Sports Arabia 4, TNT Sports 2", kickoffISO: "2026-12-11T01:45:00+08:00", durationMinutes: 120 },
+                  { time: "04:00 AM", teams: "Manchester United vs Real Betis", channel: "beIN Sports Arabia 1, TNT Sports 1", kickoffISO: "2026-12-11T04:00:00+08:00", durationMinutes: 120 }
+                ]
+              }
+            ]
+          },
+          {
+            name: "UEFA CONFERENCE LEAGUE",
+            dates: [
+              {
+                date: "Friday, 11 December 2026",
+                matches: [
+                  { time: "01:45 AM", teams: "Fiorentina vs Panathinaikos", channel: "beIN Sports Arabia 6", kickoffISO: "2026-12-11T01:45:00+08:00", durationMinutes: 120 },
+                  { time: "04:00 AM", teams: "Chelsea vs Legia Warszawa", channel: "TNT Sports 3, beIN Sports Arabia 5", kickoffISO: "2026-12-11T04:00:00+08:00", durationMinutes: 120 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      xtra: {
+        title: "FOOTBALL XTRA — FULL SCHEDULE",
+        subtitle: "Bundesliga, Serie A, Ligue 1, Eredivisie, Primeira Liga & Extra Leagues.",
+        url: "https://football-xtra.vercel.app/",
+        leagues: [
+          {
+            name: "BUNDESLIGA",
+            dates: [
+              {
+                date: "Saturday, 5 December 2026",
+                matches: [
+                  { time: "03:30 AM", teams: "VfB Stuttgart vs Eintracht Frankfurt", channel: "beIN Sports Arabia 5, Sky Sport Bundesliga 1", kickoffISO: "2026-12-05T03:30:00+08:00", durationMinutes: 120 },
+                  { time: "10:30 PM", teams: "Bayern München vs Bayer Leverkusen", channel: "beIN Sports Arabia 5, Sky Sport Bundesliga 1", kickoffISO: "2026-12-05T22:30:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Sunday, 6 December 2026",
+                matches: [
+                  { time: "01:30 AM", teams: "Borussia Dortmund vs RB Leipzig", channel: "beIN Sports Arabia 5, Sky Sport Bundesliga 1", kickoffISO: "2026-12-06T01:30:00+08:00", durationMinutes: 120 }
+                ]
+              }
+            ]
+          },
+          {
+            name: "SERIE A",
+            dates: [
+              {
+                date: "Saturday, 5 December 2026",
+                matches: [
+                  { time: "10:00 PM", teams: "AC Milan vs Atalanta", channel: "STARZPLAY, TNT Sports 2", kickoffISO: "2026-12-05T22:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Sunday, 6 December 2026",
+                matches: [
+                  { time: "01:00 AM", teams: "Juventus vs Napoli", channel: "STARZPLAY, TNT Sports 1", kickoffISO: "2026-12-06T01:00:00+08:00", durationMinutes: 120 },
+                  { time: "03:45 AM", teams: "Inter Milan vs Lazio", channel: "STARZPLAY, TNT Sports 1", kickoffISO: "2026-12-06T03:45:00+08:00", durationMinutes: 120 }
+                ]
+              }
+            ]
+          },
+          {
+            name: "LIGUE 1",
+            dates: [
+              {
+                date: "Saturday, 5 December 2026",
+                matches: [
+                  { time: "04:00 AM", teams: "Olympique Lyonnais vs AS Monaco", channel: "beIN Sports Arabia 4, Ligue 1+", kickoffISO: "2026-12-05T04:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Sunday, 6 December 2026",
+                matches: [
+                  { time: "04:05 AM", teams: "Paris Saint-Germain vs Olympique de Marseille", channel: "beIN Sports Arabia 1, Ligue 1+", kickoffISO: "2026-12-06T04:05:00+08:00", durationMinutes: 120 }
+                ]
+              }
+            ]
+          },
+          {
+            name: "EREDIVISIE & PRIMEIRA LIGA",
+            dates: [
+              {
+                date: "Sunday, 6 December 2026",
+                matches: [
+                  { time: "09:30 PM", teams: "Ajax vs Feyenoord", channel: "ESPN Netherlands, TrillerTV", kickoffISO: "2026-12-06T21:30:00+08:00", durationMinutes: 120 },
+                  { time: "11:30 PM", teams: "Benfica vs FC Porto", channel: "Sport TV1 Portugal", kickoffISO: "2026-12-06T23:30:00+08:00", durationMinutes: 120 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      nowsports1: {
+        title: "NOW SPORTS LIVE EVENT 1 — FULL SCHEDULE",
+        subtitle: "Dedicated fast-lane live stream channel 1.",
+        url: "https://now-sports-live-event-website.vercel.app/",
+        leagues: [
+          {
+            name: "NOW SPORTS CHANNEL 1 — FEATURED EVENTS",
+            dates: [
+              {
+                date: "Upcoming Broadcast Slots",
+                matches: [
+                  { time: "TBA", teams: "No live special event assigned to Channel 1 yet", channel: "Now Sports Live Event 1 Feed" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      nowsports2: {
+        title: "NOW SPORTS LIVE EVENT 2 — FULL SCHEDULE",
+        subtitle: "Dedicated fast-lane live stream channel 2.",
+        url: "https://now-sports-live-event-2.vercel.app/",
+        leagues: [
+          {
+            name: "NOW SPORTS CHANNEL 2 — FEATURED EVENTS",
+            dates: [
+              {
+                date: "Upcoming Broadcast Slots",
+                matches: [
+                  { time: "TBA", teams: "No live special event assigned to Channel 2 yet", channel: "Now Sports Live Event 2 Feed" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      nowsports3: {
+        title: "NOW SPORTS LIVE EVENT 3 — FULL SCHEDULE",
+        subtitle: "Dedicated fast-lane live stream channel 3.",
+        url: "https://now-sports-live-event-3-website.vercel.app/",
+        leagues: [
+          {
+            name: "NOW SPORTS CHANNEL 3 — FEATURED EVENTS",
+            dates: [
+              {
+                date: "Upcoming Broadcast Slots",
+                matches: [
+                  { time: "TBA", teams: "No live special event assigned to Channel 3 yet", channel: "Now Sports Live Event 3 Feed" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      nowsports4: {
+        title: "NOW SPORTS LIVE EVENT 4 — FULL SCHEDULE",
+        subtitle: "Dedicated fast-lane live stream channel 4.",
+        url: "https://now-sports-live-event-4-website.vercel.app/",
+        leagues: [
+          {
+            name: "NOW SPORTS CHANNEL 4 — FEATURED EVENTS",
+            dates: [
+              {
+                date: "Upcoming Broadcast Slots",
+                matches: [
+                  { time: "TBA", teams: "No live special event assigned to Channel 4 yet", channel: "Now Sports Live Event 4 Feed" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      fifaplus: {
+        title: "FIFA+ LIVE STREAM HUB — FULL SCHEDULE",
+        subtitle: "FIFA World Cup Classics, FIFA Tournaments & Official Live Streams.",
+        url: "https://fifa-plus-live-stream-hub.vercel.app/",
+        leagues: [
+          {
+            name: "FIFA+ LIVE & ON-DEMAND ARCHIVE",
+            dates: [
+              {
+                date: "24/7 Live & Classic Replays",
+                matches: [
+                  { time: "24/7", teams: "FIFA World Cup Full Match Replays & Live FIFA Events", channel: "FIFA+ Official Stream" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      intlfriendlies: {
+        title: "INTERNATIONAL FRIENDLIES HUB — FULL SCHEDULE",
+        subtitle: "Men's & Women's International Friendly matches (MYT).",
+        url: "https://example.com",
+        leagues: [
+          {
+            name: "INTERNATIONAL FRIENDLIES",
+            dates: [
+              {
+                date: "Monday, 14 December 2026",
+                matches: [
+                  { time: "04:30 AM", teams: "USA vs Jamaica", channel: "Telemundo", kickoffISO: "2026-12-14T04:30:00+08:00", durationMinutes: 120 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      aseanfootball: {
+        title: "ASEAN & ASIAN FOOTBALL HUB — FULL SCHEDULE",
+        subtitle: "AFC Champions League Elite/Two, Asian Cup Qualification, Saudi Pro League, Persian Gulf Pro League & Jordan League.",
+        url: "https://example.com",
+        leagues: [
+          {
+            name: "AFC CHAMPIONS LEAGUE ELITE & TWO",
+            dates: [
+              {
+                date: "Tuesday, 8 December 2026",
+                matches: [
+                  { time: "02:15 AM", teams: "Esteghlal vs Neftchi", channel: "Futbol TV", kickoffISO: "2026-12-08T02:15:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Wednesday, 9 December 2026",
+                matches: [
+                  { time: "09:45 PM", teams: "Gol Gohar vs Muharraq", channel: "IRIB Varzesh", kickoffISO: "2026-12-09T21:45:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Thursday, 10 December 2026",
+                matches: [
+                  { time: "12:00 AM", teams: "Al Wahda vs Nasaf", channel: "Futbol TV", kickoffISO: "2026-12-10T00:00:00+08:00", durationMinutes: 120 }
+                ]
+              }
+            ]
+          },
+          {
+            name: "SAUDI PRO LEAGUE",
+            dates: [
+              {
+                date: "Friday, 11 December 2026",
+                matches: [
+                  { time: "10:50 PM", teams: "Al Kholood vs Al Hilal", channel: "Fox Sports 2 USA", kickoffISO: "2026-12-11T22:50:00+08:00", durationMinutes: 120 }
+                ]
+              }
+            ]
+          },
+          {
+            name: "PERSIAN GULF PRO LEAGUE",
+            dates: [
+              {
+                date: "Wednesday, 2 December 2026",
+                matches: [
+                  { time: "09:00 PM", teams: "Foolad vs Tractor Sazi", channel: "IRIB Varzesh", kickoffISO: "2026-12-02T21:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Thursday, 3 December 2026",
+                matches: [
+                  { time: "08:45 PM", teams: "Zob Ahan vs Esteghlal", channel: "Shabake 3", kickoffISO: "2026-12-03T20:45:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Friday, 4 December 2026",
+                matches: [
+                  { time: "08:30 PM", teams: "Nassaji Mazandaran vs Chadormalu SC", channel: "IRIB Tabarestan TV", kickoffISO: "2026-12-04T20:30:00+08:00", durationMinutes: 120 },
+                  { time: "08:45 PM", teams: "Persepolis vs Sepahan", channel: "Shabake 3", kickoffISO: "2026-12-04T20:45:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Saturday, 5 December 2026",
+                matches: [
+                  { time: "08:45 PM", teams: "Malavan vs Shams Azar Qazvin", channel: "IRIB Baran", kickoffISO: "2026-12-05T20:45:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Saturday, 12 December 2026",
+                matches: [
+                  { time: "08:45 PM", teams: "Esteghlal vs Shams Azar Qazvin", channel: "Shabake 3", kickoffISO: "2026-12-12T20:45:00+08:00", durationMinutes: 120 },
+                  { time: "09:00 PM", teams: "Fajr Sepasi vs Tractor Sazi", channel: "IRIB Varzesh", kickoffISO: "2026-12-12T21:00:00+08:00", durationMinutes: 120 }
+                ]
+              }
+            ]
+          },
+          {
+            name: "JORDAN LEAGUE & JORDAN CUP",
+            dates: [
+              {
+                date: "Wednesday, 2 December 2026",
+                matches: [
+                  { time: "11:00 PM", teams: "Doqarah vs Al Buqa'a", channel: "Jordan TV Sport", kickoffISO: "2026-12-02T23:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Thursday, 3 December 2026",
+                matches: [
+                  { time: "09:00 PM", teams: "Al Salt vs Al Arabi", channel: "Jordan TV Sport", kickoffISO: "2026-12-03T21:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Friday, 4 December 2026",
+                matches: [
+                  { time: "12:00 AM", teams: "Al Jazeera vs Al Hussein", channel: "Jordan TV Sport", kickoffISO: "2026-12-04T00:00:00+08:00", durationMinutes: 120 },
+                  { time: "09:00 PM", teams: "Al Ramtha vs Shabab Al Ordon", channel: "Jordan TV Sport", kickoffISO: "2026-12-04T21:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Saturday, 5 December 2026",
+                matches: [
+                  { time: "12:00 AM", teams: "Al Faisaly vs Al Wihdat", channel: "Jordan TV Sport", kickoffISO: "2026-12-05T00:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Wednesday, 16 December 2026",
+                matches: [
+                  { time: "11:00 PM", teams: "Al Hussein vs Doqarah (Jordan Cup)", channel: "Jordan TV Sport", kickoffISO: "2026-12-16T23:00:00+08:00", durationMinutes: 120 }
+                ]
+              }
+            ]
+          },
+          {
+            name: "ASIAN CUP QUALIFICATION",
+            dates: [
+              {
+                date: "Friday, 8 January 2027",
+                matches: [
+                  { time: "10:00 PM", teams: "Uzbekistan vs Jordan", channel: "Jordan TV Sport", kickoffISO: "2027-01-08T22:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Wednesday, 13 January 2027",
+                matches: [
+                  { time: "10:00 PM", teams: "Jordan vs Bahrain", channel: "Jordan TV Sport, Bahrain Sport 1", kickoffISO: "2027-01-13T22:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Thursday, 14 January 2027",
+                matches: [
+                  { time: "10:00 PM", teams: "Iraq vs Australia", channel: "Al Iraqiya Sports", kickoffISO: "2027-01-14T22:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Monday, 18 January 2027",
+                matches: [
+                  { time: "10:00 PM", teams: "Korea DPR vs Jordan", channel: "Jordan TV Sport", kickoffISO: "2027-01-18T22:00:00+08:00", durationMinutes: 120 },
+                  { time: "10:00 PM", teams: "Uzbekistan vs Bahrain", channel: "Bahrain Sport 1", kickoffISO: "2027-01-18T22:00:00+08:00", durationMinutes: 120 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      footballplus: {
+        title: "FOOTBALL+ — FULL SCHEDULE",
+        subtitle: "FA Cup, A-League, EFL Championship, MLS & Scottish Premiership (MYT).",
+        url: "https://example.com",
+        leagues: [
+          {
+            name: "FA CUP",
+            dates: [
+              {
+                date: "Saturday, 5 December 2026",
+                matches: [
+                  { time: "03:30 AM", teams: "Wimborne Town vs Bradford City", channel: "TNT Sports 1", kickoffISO: "2026-12-05T03:30:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Sunday, 6 December 2026",
+                matches: [
+                  { time: "01:15 AM", teams: "Dover Athletic vs Leicester City", channel: "BBC Two", kickoffISO: "2026-12-06T01:15:00+08:00", durationMinutes: 120 },
+                  { time: "04:00 AM", teams: "Barrow vs Kidderminster Harriers", channel: "TNT Sports 1", kickoffISO: "2026-12-06T04:00:00+08:00", durationMinutes: 120 },
+                  { time: "08:15 PM", teams: "Salisbury City vs Blackpool", channel: "BBC Two", kickoffISO: "2026-12-06T20:15:00+08:00", durationMinutes: 120 },
+                  { time: "10:30 PM", teams: "Fylde vs Luton Town", channel: "TNT Sports 1", kickoffISO: "2026-12-06T22:30:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Monday, 7 December 2026",
+                matches: [
+                  { time: "01:30 AM", teams: "Plymouth Parkway vs Barnet", channel: "TNT Sports 1", kickoffISO: "2026-12-07T01:30:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Tuesday, 8 December 2026",
+                matches: [
+                  { time: "03:30 AM", teams: "Guiseley vs Notts County", channel: "TNT Sports 1", kickoffISO: "2026-12-08T03:30:00+08:00", durationMinutes: 120 }
+                ]
+              }
+            ]
+          },
+          {
+            name: "A-LEAGUE",
+            dates: [
+              {
+                date: "Saturday, 5 December 2026",
+                matches: [
+                  { time: "04:40 PM", teams: "Western Sydney Wanderers vs Perth Glory", channel: "TNT Sports 1", kickoffISO: "2026-12-05T16:40:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Sunday, 6 December 2026",
+                matches: [
+                  { time: "02:00 PM", teams: "Sydney FC vs Melbourne Victory", channel: "TNT Sports 1", kickoffISO: "2026-12-06T14:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Friday, 11 December 2026",
+                matches: [
+                  { time: "06:45 PM", teams: "Perth Glory vs Melbourne City", channel: "TNT Sports 1", kickoffISO: "2026-12-11T18:45:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Sunday, 13 December 2026",
+                matches: [
+                  { time: "02:00 PM", teams: "Western Sydney Wanderers vs Wellington Phoenix", channel: "TNT Sports 1", kickoffISO: "2026-12-13T14:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Tuesday, 15 December 2026",
+                matches: [
+                  { time: "04:30 PM", teams: "Adelaide United vs Brisbane Roar", channel: "TNT Sports 1", kickoffISO: "2026-12-15T16:30:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Saturday, 19 December 2026",
+                matches: [
+                  { time: "04:40 PM", teams: "Melbourne City vs Melbourne Victory", channel: "TNT Sports 1", kickoffISO: "2026-12-19T16:40:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Saturday, 26 December 2026",
+                matches: [
+                  { time: "04:40 PM", teams: "Western Sydney Wanderers vs Newcastle Jets", channel: "TNT Sports 1", kickoffISO: "2026-12-26T16:40:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Sunday, 27 December 2026",
+                matches: [
+                  { time: "05:00 PM", teams: "Adelaide United vs Central Coast Mariners", channel: "TNT Sports 1", kickoffISO: "2026-12-27T17:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Monday, 28 December 2026",
+                matches: [
+                  { time: "04:00 PM", teams: "Sydney FC vs Macarthur", channel: "TNT Sports 1", kickoffISO: "2026-12-28T16:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Tuesday, 29 December 2026",
+                matches: [
+                  { time: "04:00 PM", teams: "Melbourne Victory vs Wellington Phoenix", channel: "TNT Sports 1", kickoffISO: "2026-12-29T16:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Wednesday, 30 December 2026",
+                matches: [
+                  { time: "04:40 PM", teams: "Brisbane Roar vs Perth Glory", channel: "TNT Sports 1", kickoffISO: "2026-12-30T16:40:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Thursday, 31 December 2026",
+                matches: [
+                  { time: "01:50 PM", teams: "Central Coast Mariners vs Melbourne City (A-League Women)", channel: "TNT Sports 1", kickoffISO: "2026-12-31T13:50:00+08:00", durationMinutes: 120 },
+                  { time: "04:00 PM", teams: "Central Coast Mariners vs Melbourne City", channel: "TNT Sports 1", kickoffISO: "2026-12-31T16:00:00+08:00", durationMinutes: 120 }
+                ]
+              },
+              {
+                date: "Friday, 1 January 2027",
+                matches: [
+                  { time: "12:00 PM", teams: "Auckland vs Adelaide United", channel: "TNT Sports 1", kickoffISO: "2027-01-01T12:00:00+08:00", durationMinutes: 120 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      f1: {
+        title: "FORMULA 1 LIVE STREAMING HUB — FULL SCHEDULE",
+        subtitle: "2026 FIA Formula One World Championship sessions & race timetable (MYT).",
+        url: "https://f1-live-streaming-hub.vercel.app/",
+        leagues: [
+          {
+            name: "FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026",
+            dates: [
+              {
+                date: "Friday, 4 December 2026",
+                matches: [
+                  { time: "05:30 PM", teams: "Free Practice 1", channel: "Sky Sports F1, F1 TV Pro", kickoffISO: "2026-12-04T17:30:00+08:00", durationMinutes: 75 },
+                  { time: "09:00 PM", teams: "Free Practice 2", channel: "Sky Sports F1, F1 TV Pro", kickoffISO: "2026-12-04T21:00:00+08:00", durationMinutes: 75 }
+                ]
+              },
+              {
+                date: "Saturday, 5 December 2026",
+                matches: [
+                  { time: "06:30 PM", teams: "Free Practice 3", channel: "Sky Sports F1, F1 TV Pro", kickoffISO: "2026-12-05T18:30:00+08:00", durationMinutes: 75 },
+                  { time: "10:00 PM", teams: "Qualifying", channel: "Sky Sports F1, F1 TV Pro", kickoffISO: "2026-12-05T22:00:00+08:00", durationMinutes: 75 }
+                ]
+              },
+              {
+                date: "Sunday, 6 December 2026",
+                matches: [
+                  { time: "09:00 PM", teams: "Grand Prix Race", channel: "Sky Sports F1, F1 TV Pro, beIN Sports", kickoffISO: "2026-12-06T21:00:00+08:00", durationMinutes: 150 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      motogp: {
+        title: "MOTOGP LIVE STREAMING HUB — FULL SCHEDULE",
+        subtitle: "FIM MotoGP World Championship sessions & race schedule (MYT).",
+        url: "https://moto-gp-live-streaming-hub.vercel.app/",
+        leagues: [
+          {
+            name: "MOTOGP WORLD CHAMPIONSHIP",
+            dates: [
+              {
+                date: "Season Status",
+                matches: [
+                  { time: "TBA", teams: "2026 Season Concluded — 2027 Pre-Season Testing Schedule TBA", channel: "TNT Sports 2, SPOTV, MotoGP VideoPass" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      motorsportsplus: {
+        title: "HOME OF MOTORSPORTS ACTION+ — FULL SCHEDULE",
+        subtitle: "WEC, WRC, IndyCar, Formula E & GT World Challenge live events.",
+        url: "https://example.com",
+        leagues: [
+          {
+            name: "MOTORSPORTS ACTION+ BROADCASTS",
+            dates: [
+              {
+                date: "Upcoming Motorsport Events",
+                matches: [
+                  { time: "TBA", teams: "Next FIA WEC / Formula E / WRC Round — Schedule TBA", channel: "Motorsports Action+ Stream" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      sportsplus: {
+        title: "SPORTS+ — FULL SCHEDULE",
+        subtitle: "NBA, UFC, Tennis Grand Slams, Badminton BWF & Multi-Sport Live Streams.",
+        url: "https://example.com",
+        leagues: [
+          {
+            name: "SPORTS+ MULTI-SPORT SCHEDULE",
+            dates: [
+              {
+                date: "Upcoming Multi-Sport Events",
+                matches: [
+                  { time: "TBA", teams: "Next Featured Multi-Sport Event — Schedule TBA", channel: "Sports+ Live Feed" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     };
 
     let activePlatformKey = null;
@@ -1563,7 +2268,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* ==================== AUTOMATED MATCH SWITCHER (FRONT CARDS) ==================== */
+/* ==================== AUTOMATED MATCH SWITCHER (FRONT CARDS) ==================== */
     function createMatch(week, matches, displayTime, startTimeISO, durationMinutes = 120) {
       const startMs = new Date(startTimeISO).getTime();
       const endMs = startMs + (durationMinutes * 60 * 1000);
@@ -1577,9 +2282,6 @@
     }
 
     const f1Matches = [
-      createMatch("FORMULA 1 QATAR AIRWAYS QATAR GRAND PRIX 2026", [
-        { teams: "Race", channel: "TBD", hot: false }
-      ], "MON, NOV 30 • 12:00 AM MYT", "2026-11-30T00:00:00+08:00", 150),
       createMatch("FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026", [
         { teams: "Free Practice 1", channel: "TBD", hot: false }
       ], "FRI, DEC 4 • 05:30 PM MYT", "2026-12-04T17:30:00+08:00", 75),
@@ -1601,87 +2303,327 @@
       renderGenericSection(now, f1Matches, 'f1-badge', 'f1-matches-body', 'f1-time', 'f1-countdown', 'FORMULA 1 LIVE STREAMING HUB');
     }
 
-    const motoGpMatches = [
-      createMatch("MOTOGP GRAN PREMIO MOTUL DE LA COMUNITAT VALENCIANA 2026", [
-        { teams: "Warm-up", channel: "TBD", hot: false }
-      ], "SUN, NOV 29 • 04:40 PM MYT", "2026-11-29T16:40:00+08:00", 30),
-      createMatch("MOTOGP GRAN PREMIO MOTUL DE LA COMUNITAT VALENCIANA 2026", [
-        { teams: "Race", channel: "TBD", hot: false }
-      ], "SUN, NOV 29 • 09:00 PM MYT", "2026-11-29T21:00:00+08:00", 75)
-    ];
+    const motoGpMatches = [];
 
     function updateMotoGpCard(now) {
       renderGenericSection(now, motoGpMatches, 'motogp-badge', 'motogp-matches-body', 'motogp-time', 'motogp-countdown', 'MOTOGP LIVE STREAMING HUB');
     }
 
-    const nowSports1Matches = [];
+    const nowSports1Matches = [
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL SHABAB VS AL ITTIFAQ", channel: "Thmanyah", hot: false }
+      ], "THU, DEC 3 • 10:40 PM MYT", "2026-12-03T22:40:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL TAAWON VS ABHA", channel: "Thmanyah", hot: false }
+      ], "THU, DEC 3 • 10:45 PM MYT", "2026-12-03T22:45:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL HILAL VS DIRIYAH", channel: "Thmanyah", hot: false }
+      ], "FRI, DEC 4 • 01:30 AM MYT", "2026-12-04T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "NEOM VS AL KHOLOOD", channel: "Thmanyah", hot: false }
+      ], "FRI, DEC 4 • 08:40 PM MYT", "2026-12-04T20:40:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL KHALEEJ VS AL ITTIHAD", channel: "Thmanyah", hot: false }
+      ], "FRI, DEC 4 • 08:55 PM MYT", "2026-12-04T20:55:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL-AHLI VS AL FAISALY", channel: "Thmanyah", hot: false }
+      ], "FRI, DEC 4 • 11:15 PM MYT", "2026-12-04T23:15:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL NASSR VS AL QUADISIYA", channel: "Thmanyah", hot: false }
+      ], "SAT, DEC 5 • 01:30 AM MYT", "2026-12-05T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL-FAYHA VS AL FATEH", channel: "Thmanyah", hot: false }
+      ], "SAT, DEC 5 • 08:15 PM MYT", "2026-12-05T20:15:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL RIYADH VS AL HAZM", channel: "Thmanyah", hot: false }
+      ], "SAT, DEC 5 • 10:40 PM MYT", "2026-12-05T22:40:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "ABHA VS AL KHOLOOD", channel: "Thmanyah", hot: false }
+      ], "MON, DEC 7 • 09:40 PM MYT", "2026-12-07T21:40:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "ABHA VS AL RIYADH", channel: "Thmanyah", hot: false }
+      ], "THU, DEC 10 • 08:30 PM MYT", "2026-12-10T20:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL FAISALY VS AL KHALEEJ", channel: "Thmanyah", hot: false }
+      ], "THU, DEC 10 • 10:45 PM MYT", "2026-12-10T22:45:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "DIRIYAH VS AL-FAYHA", channel: "Thmanyah", hot: false }
+      ], "FRI, DEC 11 • 01:30 AM MYT", "2026-12-11T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL QUADISIYA VS AL FATEH", channel: "Thmanyah", hot: false }
+      ], "FRI, DEC 11 • 07:40 PM MYT", "2026-12-11T19:40:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL KHOLOOD VS AL HILAL", channel: "Thmanyah, Fox Sports 2 USA", hot: false }
+      ], "FRI, DEC 11 • 10:50 PM MYT", "2026-12-11T22:50:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL ITTIHAD VS AL-AHLI", channel: "Thmanyah", hot: false }
+      ], "SAT, DEC 12 • 01:30 AM MYT", "2026-12-12T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "NEOM VS AL TAAWON", channel: "Thmanyah", hot: false }
+      ], "SAT, DEC 12 • 08:40 PM MYT", "2026-12-12T20:40:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL ITTIFAQ VS AL HAZM", channel: "Thmanyah", hot: false }
+      ], "SAT, DEC 12 • 10:25 PM MYT", "2026-12-12T22:25:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL NASSR VS AL SHABAB", channel: "Thmanyah", hot: false }
+      ], "SUN, DEC 13 • 01:30 AM MYT", "2026-12-13T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL HAZM VS AL QUADISIYA", channel: "Thmanyah", hot: false }
+      ], "TUE, DEC 15 • 10:50 PM MYT", "2026-12-15T22:50:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL-AHLI VS AL ITTIFAQ", channel: "Thmanyah", hot: false }
+      ], "WED, DEC 16 • 01:30 AM MYT", "2026-12-16T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL FATEH VS AL KHOLOOD", channel: "Thmanyah", hot: false }
+      ], "WED, DEC 16 • 10:30 PM MYT", "2026-12-16T22:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL SHABAB VS NEOM", channel: "Thmanyah", hot: false }
+      ], "WED, DEC 16 • 10:45 PM MYT", "2026-12-16T22:45:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL-FAYHA VS AL NASSR", channel: "Thmanyah", hot: false }
+      ], "THU, DEC 17 • 01:30 AM MYT", "2026-12-17T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL RIYADH VS AL ITTIHAD", channel: "Thmanyah", hot: false }
+      ], "THU, DEC 17 • 10:45 PM MYT", "2026-12-17T22:45:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL HILAL VS ABHA", channel: "Thmanyah", hot: false }
+      ], "FRI, DEC 18 • 01:30 AM MYT", "2026-12-18T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL KHALEEJ VS DIRIYAH", channel: "Thmanyah", hot: false }
+      ], "FRI, DEC 18 • 09:00 PM MYT", "2026-12-18T21:00:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL TAAWON VS AL FAISALY", channel: "Thmanyah", hot: false }
+      ], "SAT, DEC 19 • 01:30 AM MYT", "2026-12-19T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL RIYADH VS AL HILAL", channel: "Thmanyah", hot: false }
+      ], "MON, DEC 21 • 10:45 PM MYT", "2026-12-21T22:45:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL ITTIHAD VS AL SHABAB", channel: "Thmanyah", hot: false }
+      ], "TUE, DEC 22 • 01:30 AM MYT", "2026-12-22T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL ITTIFAQ VS AL-FAYHA", channel: "Thmanyah", hot: false }
+      ], "THU, DEC 31 • 09:10 PM MYT", "2026-12-31T21:10:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL KHOLOOD VS AL HAZM", channel: "Thmanyah", hot: false }
+      ], "THU, DEC 31 • 11:10 PM MYT", "2026-12-31T23:10:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL ITTIHAD VS AL TAAWON", channel: "Thmanyah", hot: false }
+      ], "FRI, JAN 1 • 01:30 AM MYT", "2027-01-01T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "ABHA VS AL FATEH", channel: "Thmanyah", hot: false }
+      ], "FRI, JAN 1 • 08:50 PM MYT", "2027-01-01T20:50:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "NEOM VS AL-AHLI", channel: "Thmanyah", hot: false }
+      ], "FRI, JAN 1 • 10:00 PM MYT", "2027-01-01T22:00:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL NASSR VS AL HILAL", channel: "Thmanyah", hot: false }
+      ], "SAT, JAN 2 • 01:30 AM MYT", "2027-01-02T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL FAISALY VS AL RIYADH", channel: "Thmanyah", hot: false }
+      ], "SAT, JAN 2 • 09:30 PM MYT", "2027-01-02T21:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "DIRIYAH VS AL SHABAB", channel: "Thmanyah", hot: false }
+      ], "SAT, JAN 2 • 10:55 PM MYT", "2027-01-02T22:55:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL QUADISIYA VS AL KHALEEJ", channel: "Thmanyah", hot: false }
+      ], "SUN, JAN 3 • 01:30 AM MYT", "2027-01-03T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL-FAYHA VS NEOM", channel: "Thmanyah", hot: false }
+      ], "THU, JAN 7 • 09:35 PM MYT", "2027-01-07T21:35:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL KHOLOOD VS AL ITTIHAD", channel: "Thmanyah", hot: false }
+      ], "THU, JAN 7 • 11:10 PM MYT", "2027-01-07T23:10:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL FATEH VS AL NASSR", channel: "Thmanyah", hot: false }
+      ], "FRI, JAN 8 • 01:30 AM MYT", "2027-01-08T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL FAISALY VS AL HILAL", channel: "Thmanyah", hot: false }
+      ], "FRI, JAN 8 • 09:35 PM MYT", "2027-01-08T21:35:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL KHALEEJ VS AL TAAWON", channel: "Thmanyah", hot: false }
+      ], "FRI, JAN 8 • 10:45 PM MYT", "2027-01-08T22:45:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL-AHLI VS DIRIYAH", channel: "Thmanyah", hot: false }
+      ], "SAT, JAN 9 • 01:30 AM MYT", "2027-01-09T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL HAZM VS ABHA", channel: "Thmanyah", hot: false }
+      ], "SAT, JAN 9 • 08:30 PM MYT", "2027-01-09T20:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL RIYADH VS AL ITTIFAQ", channel: "Thmanyah", hot: false }
+      ], "SAT, JAN 9 • 11:00 PM MYT", "2027-01-09T23:00:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL QUADISIYA VS AL SHABAB", channel: "Thmanyah", hot: false }
+      ], "SUN, JAN 10 • 01:30 AM MYT", "2027-01-10T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "ABHA VS AL-AHLI", channel: "Thmanyah", hot: false }
+      ], "THU, JAN 14 • 09:00 PM MYT", "2027-01-14T21:00:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL SHABAB VS AL KHALEEJ", channel: "Thmanyah", hot: false }
+      ], "THU, JAN 14 • 11:05 PM MYT", "2027-01-14T23:05:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL ITTIFAQ VS AL FATEH", channel: "Thmanyah", hot: false }
+      ], "FRI, JAN 15 • 01:30 AM MYT", "2027-01-15T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL TAAWON VS AL KHOLOOD", channel: "Thmanyah", hot: false }
+      ], "FRI, JAN 15 • 08:40 PM MYT", "2027-01-15T20:40:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL NASSR VS AL RIYADH", channel: "Thmanyah", hot: false }
+      ], "FRI, JAN 15 • 11:05 PM MYT", "2027-01-15T23:05:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL ITTIHAD VS AL QUADISIYA", channel: "Thmanyah", hot: false }
+      ], "SAT, JAN 16 • 01:30 AM MYT", "2027-01-16T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "NEOM VS AL FAISALY", channel: "Thmanyah", hot: false }
+      ], "SAT, JAN 16 • 09:00 PM MYT", "2027-01-16T21:00:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "DIRIYAH VS AL HAZM", channel: "Thmanyah", hot: false }
+      ], "SAT, JAN 16 • 11:05 PM MYT", "2027-01-16T23:05:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL HILAL VS AL-FAYHA", channel: "Thmanyah", hot: false }
+      ], "SUN, JAN 17 • 01:30 AM MYT", "2027-01-17T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL KHALEEJ VS ABHA", channel: "Thmanyah", hot: false }
+      ], "THU, JAN 21 • 10:55 PM MYT", "2027-01-21T22:55:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL FATEH VS AL FAISALY", channel: "Thmanyah", hot: false }
+      ], "THU, JAN 21 • 11:00 PM MYT", "2027-01-21T23:00:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL NASSR VS AL ITTIFAQ", channel: "Thmanyah", hot: false }
+      ], "FRI, JAN 22 • 01:30 AM MYT", "2027-01-22T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL-FAYHA VS AL TAAWON", channel: "Thmanyah", hot: false }
+      ], "FRI, JAN 22 • 08:40 PM MYT", "2027-01-22T20:40:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL HAZM VS AL ITTIHAD", channel: "Thmanyah", hot: false }
+      ], "FRI, JAN 22 • 11:20 PM MYT", "2027-01-22T23:20:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL-AHLI VS AL HILAL", channel: "Thmanyah", hot: false }
+      ], "SAT, JAN 23 • 01:30 AM MYT", "2027-01-23T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL KHOLOOD VS DIRIYAH", channel: "Thmanyah", hot: false }
+      ], "SAT, JAN 23 • 08:40 PM MYT", "2027-01-23T20:40:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL RIYADH VS AL SHABAB", channel: "Thmanyah", hot: false }
+      ], "SAT, JAN 23 • 11:10 PM MYT", "2027-01-23T23:10:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL QUADISIYA VS NEOM", channel: "Thmanyah", hot: false }
+      ], "SUN, JAN 24 • 01:30 AM MYT", "2027-01-24T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL FAISALY VS AL QUADISIYA", channel: "Thmanyah", hot: false }
+      ], "THU, JAN 28 • 08:40 PM MYT", "2027-01-28T20:40:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL HILAL VS AL KHALEEJ", channel: "Thmanyah", hot: false }
+      ], "THU, JAN 28 • 11:15 PM MYT", "2027-01-28T23:15:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL-AHLI VS AL KHOLOOD", channel: "Thmanyah", hot: false }
+      ], "FRI, JAN 29 • 01:30 AM MYT", "2027-01-29T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL TAAWON VS AL NASSR", channel: "Thmanyah", hot: false }
+      ], "FRI, JAN 29 • 08:40 PM MYT", "2027-01-29T20:40:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL SHABAB VS AL HAZM", channel: "Thmanyah", hot: false }
+      ], "FRI, JAN 29 • 11:15 PM MYT", "2027-01-29T23:15:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "AL ITTIHAD VS AL FATEH", channel: "Thmanyah", hot: false }
+      ], "SAT, JAN 30 • 01:30 AM MYT", "2027-01-30T01:30:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "NEOM VS AL RIYADH", channel: "Thmanyah", hot: false }
+      ], "SAT, JAN 30 • 09:15 PM MYT", "2027-01-30T21:15:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "ABHA VS AL-FAYHA", channel: "Thmanyah", hot: false }
+      ], "SAT, JAN 30 • 10:15 PM MYT", "2027-01-30T22:15:00+08:00", 120),
+      createMatch("SAUDI PRO LEAGUE", [
+        { teams: "DIRIYAH VS AL ITTIFAQ", channel: "Thmanyah", hot: false }
+      ], "SUN, JAN 31 • 01:30 AM MYT", "2027-01-31T01:30:00+08:00", 120)
+    ];
+
     function updateNowSports1Card(now) {
       renderGenericSection(now, nowSports1Matches, 'nowsports1-badge', 'nowsports1-matches-body', 'nowsports1-time', 'nowsports1-countdown', 'NOW SPORTS LIVE EVENT 1');
     }
 
     const nowSports2Matches = [];
+
     function updateNowSports2Card(now) {
       renderGenericSection(now, nowSports2Matches, 'nowsports2-badge', 'nowsports2-matches-body', 'nowsports2-time', 'nowsports2-countdown', 'NOW SPORTS LIVE EVENT 2');
     }
 
     const nowSports3Matches = [];
+
     function updateNowSports3Card(now) {
       renderGenericSection(now, nowSports3Matches, 'nowsports3-badge', 'nowsports3-matches-body', 'nowsports3-time', 'nowsports3-countdown', 'NOW SPORTS LIVE EVENT 3');
     }
 
     const nowSports4Matches = [];
+
     function updateNowSports4Card(now) {
       renderGenericSection(now, nowSports4Matches, 'nowsports4-badge', 'nowsports4-matches-body', 'nowsports4-time', 'nowsports4-countdown', 'NOW SPORTS LIVE EVENT 4');
     }
 
     const motorsportsPlusMatches = [];
+
     function updateMotorSportsPlusCard(now) {
       renderGenericSection(now, motorsportsPlusMatches, 'motorsportsplus-badge', 'motorsportsplus-matches-body', 'motorsportsplus-time', 'motorsportsplus-countdown', 'HOME OF MOTORSPORTS ACTION+');
     }
 
     const sportsPlusMatches = [];
+
     function updateSportsPlusCard(now) {
       renderGenericSection(now, sportsPlusMatches, 'sportsplus-badge', 'sportsplus-matches-body', 'sportsplus-time', 'sportsplus-countdown', 'SPORTS+');
     }
 
     const eplMatches = [
       createMatch("PREMIER LEAGUE", [
-        { teams: "NOTTINGHAM FOREST VS CHELSEA", channel: "Star Sports Select 1, Sky Sports Premier League, Canal+ Foot France, beIN Sports Arabia 1, Shabake 3", hot: false }
-      ], "SAT, NOV 28 • 04:00 AM MYT", "2026-11-28T04:00:00+08:00", 120),
-      createMatch("PREMIER LEAGUE", [
-        { teams: "LEEDS UNITED VS COVENTRY CITY", channel: "beIN Sports Arabia 6", hot: false },
-        { teams: "MANCHESTER UNITED VS BRENTFORD", channel: "beIN Sports Arabia 1", hot: false }
-      ], "SAT, NOV 28 • 11:00 PM MYT", "2026-11-28T23:00:00+08:00", 120),
-      createMatch("PREMIER LEAGUE", [
-        { teams: "IPSWICH TOWN VS ASTON VILLA", channel: "Star Sports Select 1, Sky Sports Premier League, Telemundo, beIN Sports Arabia 1", hot: false }
-      ], "SUN, NOV 29 • 01:30 AM MYT", "2026-11-29T01:30:00+08:00", 120),
-      createMatch("PREMIER LEAGUE", [
-        { teams: "EVERTON VS LIVERPOOL", channel: "Star Sports Select 1, beIN Sports Arabia 1, TNT Sports 1", hot: false }
-      ], "SUN, NOV 29 • 08:00 PM MYT", "2026-11-29T20:00:00+08:00", 120),
-      createMatch("PREMIER LEAGUE", [
-        { teams: "BRIGHTON & HOVE ALBION VS NEWCASTLE UNITED", channel: "Sky Sports Premier League, beIN Sports Arabia 5", hot: false },
-        { teams: "CRYSTAL PALACE VS HULL CITY", channel: "beIN Sports Arabia 4", hot: false },
-        { teams: "FULHAM VS AFC BOURNEMOUTH", channel: "beIN Sports Arabia 6", hot: false },
-        { teams: "SUNDERLAND VS TOTTENHAM HOTSPUR", channel: "beIN Sports Arabia 1", hot: false }
-      ], "SUN, NOV 29 • 10:05 PM MYT", "2026-11-29T22:05:00+08:00", 120),
-      createMatch("PREMIER LEAGUE", [
-        { teams: "ARSENAL VS MANCHESTER CITY", channel: "Star Sports Select 1, Sky Sports Premier League, Telemundo, beIN Sports Arabia 1", hot: false }
-      ], "MON, NOV 30 • 12:30 AM MYT", "2026-11-30T00:30:00+08:00", 120),
-      createMatch("PREMIER LEAGUE", [
-        { teams: "COVENTRY CITY VS IPSWICH TOWN", channel: "beIN Sports Arabia 1", hot: false }
+        { teams: "COVENTRY CITY VS IPSWICH TOWN", channel: "Star Sports Select 1, Sky Sports Premier League, NBC Universo, ESPN4 Brazil, Canal+ Foot, beIN Sports Arabia 1", hot: false }
       ], "WED, DEC 2 • 04:00 AM MYT", "2026-12-02T04:00:00+08:00", 120),
       createMatch("PREMIER LEAGUE", [
         { teams: "CHELSEA VS CRYSTAL PALACE", channel: "beIN Sports Arabia 5", hot: false },
         { teams: "HULL CITY VS NOTTINGHAM FOREST", channel: "beIN Sports Arabia 9", hot: false },
-        { teams: "LIVERPOOL VS SUNDERLAND", channel: "beIN Sports Arabia 4", hot: false },
+        { teams: "LIVERPOOL VS SUNDERLAND", channel: "NBC Universo, ESPN4 Brazil, beIN Sports Arabia 4", hot: false },
         { teams: "MANCHESTER CITY VS LEEDS UNITED", channel: "beIN Sports Arabia 6", hot: false }
       ], "THU, DEC 3 • 03:30 AM MYT", "2026-12-03T03:30:00+08:00", 120),
       createMatch("PREMIER LEAGUE", [
-        { teams: "CHELSEA VS LIVERPOOL", channel: "TNT Sports 1", hot: false }
+        { teams: "AFC BOURNEMOUTH VS BRIGHTON & HOVE ALBION", channel: "beIN Sports Arabia 7", hot: false },
+        { teams: "ASTON VILLA VS EVERTON", channel: "beIN Sports Arabia 8", hot: false },
+        { teams: "BRENTFORD VS ARSENAL", channel: "ESPN Brazil, beIN Sports Arabia 3, IRIB Varzesh", hot: false },
+        { teams: "NEWCASTLE UNITED VS MANCHESTER UNITED", channel: "Sky Sports Premier League, ESPN2 Brazil, Canal+ Sport360, beIN Sports Arabia 2", hot: false }
+      ], "THU, DEC 3 • 04:15 AM MYT", "2026-12-03T04:15:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "TOTTENHAM HOTSPUR VS FULHAM", channel: "Star Sports Select 1, Sky Sports Premier League, NBC Universo, ESPN Brazil, Canal+ Foot, beIN Sports Arabia 1", hot: false }
+      ], "FRI, DEC 4 • 04:00 AM MYT", "2026-12-04T04:00:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "CHELSEA VS LIVERPOOL", channel: "Star Sports Select 1, Canal+ Foot, beIN Sports Arabia 1, TNT Sports 1", hot: false }
       ], "SAT, DEC 5 • 08:30 PM MYT", "2026-12-05T20:30:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "AFC BOURNEMOUTH VS HULL CITY", channel: "NBC Universo, beIN Sports Arabia 6", hot: false },
+        { teams: "ASTON VILLA VS CRYSTAL PALACE", channel: "beIN Sports Arabia 4", hot: false },
+        { teams: "LEEDS UNITED VS IPSWICH TOWN", channel: "beIN Sports Arabia 5", hot: false },
+        { teams: "MANCHESTER UNITED VS COVENTRY CITY", channel: "beIN Sports Arabia 1", hot: false }
+      ], "SAT, DEC 5 • 11:00 PM MYT", "2026-12-05T23:00:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "NOTTINGHAM FOREST VS BRIGHTON & HOVE ALBION", channel: "Star Sports Select 1, Sky Sports Premier League, NBC Universo, Canal+ Foot, beIN Sports Arabia 1", hot: false }
+      ], "SUN, DEC 6 • 01:30 AM MYT", "2026-12-06T01:30:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "BRENTFORD VS MANCHESTER CITY", channel: "Star Sports Select 1, Sky Sports Premier League, Canal+ Foot", hot: false }
+      ], "SUN, DEC 6 • 04:00 AM MYT", "2026-12-06T04:00:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "EVERTON VS FULHAM", channel: "Canal+ Sport360", hot: false },
+        { teams: "NEWCASTLE UNITED VS SUNDERLAND", channel: "Canal+ Foot", hot: false }
+      ], "SUN, DEC 6 • 10:00 PM MYT", "2026-12-06T22:00:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "TOTTENHAM HOTSPUR VS ARSENAL", channel: "Star Sports Select 1, Sky Sports Premier League, Canal+ Foot", hot: false }
+      ], "MON, DEC 7 • 12:30 AM MYT", "2026-12-07T00:30:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "MANCHESTER CITY VS CHELSEA", channel: "Sky Sports Premier League", hot: false }
+      ], "SUN, DEC 13 • 01:30 AM MYT", "2026-12-13T01:30:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "COVENTRY CITY VS ASTON VILLA", channel: "Sky Sports Premier League", hot: false }
+      ], "MON, DEC 14 • 12:30 AM MYT", "2026-12-14T00:30:00+08:00", 120),
       createMatch("PREMIER LEAGUE", [
         { teams: "CRYSTAL PALACE VS MANCHESTER UNITED", channel: "TNT Sports 1", hot: false }
       ], "MON, DEC 14 • 03:00 AM MYT", "2026-12-14T03:00:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "HULL CITY VS TOTTENHAM HOTSPUR", channel: "Sky Sports Premier League", hot: false }
+      ], "TUE, DEC 15 • 04:00 AM MYT", "2026-12-15T04:00:00+08:00", 120),
       createMatch("PREMIER LEAGUE", [
         { teams: "BRENTFORD VS NEWCASTLE UNITED", channel: "TNT Sports 1", hot: false }
       ], "SAT, DEC 19 • 08:30 PM MYT", "2026-12-19T20:30:00+08:00", 120),
@@ -1704,6 +2646,12 @@
         { teams: "CRYSTAL PALACE VS ARSENAL", channel: "Sky Sports Premier League", hot: false }
       ], "MON, DEC 28 • 03:00 AM MYT", "2026-12-28T03:00:00+08:00", 120),
       createMatch("PREMIER LEAGUE", [
+        { teams: "EVERTON VS MANCHESTER CITY", channel: "Sky Sports Premier League", hot: false }
+      ], "WED, DEC 30 • 04:15 AM MYT", "2026-12-30T04:15:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
+        { teams: "MANCHESTER UNITED VS SUNDERLAND", channel: "Sky Sports Premier League", hot: false }
+      ], "THU, DEC 31 • 03:30 AM MYT", "2026-12-31T03:30:00+08:00", 120),
+      createMatch("PREMIER LEAGUE", [
         { teams: "BRIGHTON & HOVE ALBION VS MANCHESTER UNITED", channel: "TNT Sports 1", hot: false }
       ], "SAT, JAN 2 • 08:30 PM MYT", "2027-01-02T20:30:00+08:00", 120),
       createMatch("PREMIER LEAGUE", [
@@ -1723,47 +2671,41 @@
 
     const laLigaMatches = [
       createMatch("LA LIGA", [
-        { teams: "LEVANTE VS RACING SANTANDER", channel: "Belarus 5, Prima Sport 4, beIN Sports Arabia 3", hot: false }
-      ], "SAT, NOV 28 • 04:00 AM MYT", "2026-11-28T04:00:00+08:00", 120),
-      createMatch("LA LIGA", [
-        { teams: "REAL BETIS VS RAYO VALLECANO", channel: "Belarus 5, Prima Sport 2, beIN Sports Arabia 5", hot: false }
-      ], "SAT, NOV 28 • 09:00 PM MYT", "2026-11-28T21:00:00+08:00", 120),
-      createMatch("LA LIGA", [
-        { teams: "MÁLAGA VS ATHLETIC CLUB", channel: "Prima Sport 2, beIN Sports Arabia 5", hot: false }
-      ], "SAT, NOV 28 • 11:15 PM MYT", "2026-11-28T23:15:00+08:00", 120),
-      createMatch("LA LIGA", [
-        { teams: "ELCHE VS ATLÉTICO MADRID", channel: "Belarus 5, Prima Sport 2, beIN Sports Arabia 5", hot: false }
-      ], "SUN, NOV 29 • 01:30 AM MYT", "2026-11-29T01:30:00+08:00", 120),
-      createMatch("LA LIGA", [
-        { teams: "REAL MADRID VS DEPORTIVO ALAVÉS", channel: "Zoʻr TV, Belarus 5, Prima Sport 2, beIN Sports Arabia 1", hot: false }
-      ], "SUN, NOV 29 • 04:00 AM MYT", "2026-11-29T04:00:00+08:00", 120),
-      createMatch("LA LIGA", [
-        { teams: "VALENCIA VS OSASUNA", channel: "Belarus 5, Prima Sport 5", hot: false }
-      ], "SUN, NOV 29 • 09:00 PM MYT", "2026-11-29T21:00:00+08:00", 120),
-      createMatch("LA LIGA", [
-        { teams: "DEPORTIVO LA CORUÑA VS BARCELONA", channel: "Zoʻr TV, Prima Sport 1, beIN Sports Arabia 2", hot: false }
-      ], "SUN, NOV 29 • 11:15 PM MYT", "2026-11-29T23:15:00+08:00", 120),
-      createMatch("LA LIGA", [
-        { teams: "CELTA DE VIGO VS VILLARREAL", channel: "Belarus 5, Prima Sport 2, beIN Sports Arabia 6", hot: false }
-      ], "MON, NOV 30 • 01:30 AM MYT", "2026-11-30T01:30:00+08:00", 120),
-      createMatch("LA LIGA", [
-        { teams: "REAL SOCIEDAD VS SEVILLA", channel: "Belarus 5, Prima Sport 4, beIN Sports Arabia 6", hot: false }
-      ], "MON, NOV 30 • 04:00 AM MYT", "2026-11-30T04:00:00+08:00", 120),
-      createMatch("LA LIGA", [
-        { teams: "ESPANYOL VS GETAFE", channel: "Prima Sport 3, beIN Sports Arabia 2", hot: false }
+        { teams: "ESPANYOL VS GETAFE", channel: "Prima Sport 3, beIN Sports Arabia 2, Match! Football 2", hot: false }
       ], "TUE, DEC 1 • 04:00 AM MYT", "2026-12-01T04:00:00+08:00", 120),
       createMatch("LA LIGA", [
-        { teams: "REAL SOCIEDAD VS REAL MADRID", channel: "ESPN2 USA, beIN Sports Arabia 1", hot: false }
+        { teams: "REAL SOCIEDAD VS REAL MADRID", channel: "ESPN2 USA, Belarus 5, Prima Sport 3, beIN Sports Arabia 1, IRIB Varzesh, Match TV, Match! Football 2", hot: false }
       ], "THU, DEC 3 • 02:00 AM MYT", "2026-12-03T02:00:00+08:00", 120),
       createMatch("LA LIGA", [
-        { teams: "BARCELONA VS ATLÉTICO MADRID", channel: "ESPN2 USA", hot: false }
+        { teams: "BARCELONA VS ATLÉTICO MADRID", channel: "ESPN2 USA, Belarus 5, Prima Sport 1, beIN Sports Arabia 1, Match TV, Match! Football 2", hot: false }
       ], "THU, DEC 3 • 04:30 AM MYT", "2026-12-03T04:30:00+08:00", 120),
       createMatch("LA LIGA", [
-        { teams: "BARCELONA VS CELTA DE VIGO", channel: "Zoʻr TV", hot: false }
+        { teams: "DEPORTIVO ALAVÉS VS ESPANYOL", channel: "Belarus 5, Match! Football 2", hot: false }
+      ], "SAT, DEC 5 • 04:00 AM MYT", "2026-12-05T04:00:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "RACING SANTANDER VS DEPORTIVO LA CORUÑA", channel: "Match! Football 2", hot: false }
+      ], "SAT, DEC 5 • 09:00 PM MYT", "2026-12-05T21:00:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "RAYO VALLECANO VS LEVANTE", channel: "Belarus 5, beIN Sports Arabia 9", hot: false }
+      ], "SAT, DEC 5 • 11:15 PM MYT", "2026-12-05T23:15:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "VILLARREAL VS REAL SOCIEDAD", channel: "beIN Sports Arabia 4, Match! Football 2", hot: false }
+      ], "SUN, DEC 6 • 01:30 AM MYT", "2026-12-06T01:30:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "BARCELONA VS CELTA DE VIGO", channel: "Zoʻr TV, Belarus 5, Match! Football 2", hot: false }
       ], "SUN, DEC 6 • 04:00 AM MYT", "2026-12-06T04:00:00+08:00", 120),
       createMatch("LA LIGA", [
-        { teams: "ATHLETIC CLUB VS REAL MADRID", channel: "Zoʻr TV", hot: false }
+        { teams: "OSASUNA VS ELCHE", channel: "Match! Football 2", hot: false }
+      ], "SUN, DEC 6 • 09:00 PM MYT", "2026-12-06T21:00:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "ATHLETIC CLUB VS REAL MADRID", channel: "Zoʻr TV, Match! Football 2", hot: false }
       ], "SUN, DEC 6 • 11:15 PM MYT", "2026-12-06T23:15:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "GETAFE VS VALENCIA", channel: "Belarus 5, Match! Football 2", hot: false }
+      ], "MON, DEC 7 • 01:30 AM MYT", "2026-12-07T01:30:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "ATLÉTICO MADRID VS REAL BETIS", channel: "Belarus 5, Match TV, Match! Football 2", hot: false }
+      ], "MON, DEC 7 • 04:00 AM MYT", "2026-12-07T04:00:00+08:00", 120),
       createMatch("LA LIGA", [
         { teams: "MÁLAGA VS BARCELONA", channel: "Zoʻr TV", hot: false }
       ], "SUN, DEC 13 • 01:30 AM MYT", "2026-12-13T01:30:00+08:00", 120),
@@ -1773,7 +2715,11 @@
       createMatch("LA LIGA", [
         { teams: "BARCELONA VS REAL SOCIEDAD", channel: "Zoʻr TV", hot: false },
         { teams: "DEPORTIVO LA CORUÑA VS REAL MADRID", channel: "Zoʻr TV", hot: false }
-      ], "MON, DEC 21 • 12:00 AM MYT", "2026-12-21T00:00:00+08:00", 120)
+      ], "MON, DEC 21 • 12:00 AM MYT", "2026-12-21T00:00:00+08:00", 120),
+      createMatch("LA LIGA", [
+        { teams: "ESPANYOL VS BARCELONA", channel: "Zoʻr TV", hot: false },
+        { teams: "REAL MADRID VS GETAFE", channel: "Zoʻr TV", hot: false }
+      ], "MON, JAN 4 • 12:00 AM MYT", "2027-01-04T00:00:00+08:00", 120)
     ];
 
     function updateLaLigaCard(now) {
@@ -1782,32 +2728,44 @@
 
     const footballPlusMatches = [
       createMatch("EFL CHAMPIONSHIP", [
-        { teams: "SOUTHAMPTON VS MIDDLESBROUGH", channel: "beIN Sports Arabia 4", hot: false }
-      ], "SAT, NOV 28 • 04:00 AM MYT", "2026-11-28T04:00:00+08:00", 120),
+        { teams: "SHEFFIELD UNITED VS WEST HAM UNITED", channel: "beIN Sports Arabia 4", hot: false }
+      ], "SAT, DEC 5 • 04:00 AM MYT", "2026-12-05T04:00:00+08:00", 120),
       createMatch("EFL CHAMPIONSHIP", [
-        { teams: "PRESTON NORTH END VS NORWICH CITY", channel: "beIN Sports Arabia 6", hot: false }
-      ], "SAT, NOV 28 • 08:30 PM MYT", "2026-11-28T20:30:00+08:00", 120),
+        { teams: "BOLTON WANDERERS VS BLACKBURN ROVERS", channel: "beIN Sports Arabia 4", hot: false }
+      ], "SAT, DEC 5 • 08:30 PM MYT", "2026-12-05T20:30:00+08:00", 120),
       createMatch("EFL CHAMPIONSHIP", [
-        { teams: "SWANSEA CITY VS CARDIFF CITY", channel: "beIN Sports MAX 4 France", hot: false }
-      ], "SUN, NOV 29 • 08:00 PM MYT", "2026-11-29T20:00:00+08:00", 120),
-      createMatch("MAJOR LEAGUE SOCCER", [
-        { teams: "COLUMBUS CREW VS INTER MIAMI", channel: "Fox Sports 1 USA", hot: false }
-      ], "SAT, NOV 28 • 09:00 AM MYT", "2026-11-28T09:00:00+08:00", 120),
-      createMatch("MAJOR LEAGUE SOCCER", [
-        { teams: "REAL SALT LAKE VS VANCOUVER WHITECAPS", channel: "Fox Sports 1 USA", hot: false }
-      ], "SAT, NOV 28 • 11:00 AM MYT", "2026-11-28T11:00:00+08:00", 120),
-      createMatch("MAJOR LEAGUE SOCCER", [
-        { teams: "PORTLAND TIMBERS VS DALLAS", channel: "Fox Sports 1 USA", hot: false }
-      ], "SUN, NOV 29 • 11:30 AM MYT", "2026-11-29T11:30:00+08:00", 120),
+        { teams: "BURNLEY VS PRESTON NORTH END", channel: "beIN Sports MAX 4 France", hot: false }
+      ], "SUN, DEC 6 • 08:00 PM MYT", "2026-12-06T20:00:00+08:00", 120),
+      createMatch("WOMEN'S SUPER LEAGUE", [
+        { teams: "EVERTON VS ARSENAL", channel: "Sky Sports Premier League", hot: false }
+      ], "SAT, DEC 12 • 03:00 AM MYT", "2026-12-12T03:00:00+08:00", 120),
+      createMatch("SCOTTISH PREMIERSHIP", [
+        { teams: "DUNDEE VS CELTIC", channel: "5Live", hot: false }
+      ], "THU, DEC 3 • 03:45 AM MYT", "2026-12-03T03:45:00+08:00", 120),
       createMatch("A-LEAGUE", [
         { teams: "WESTERN SYDNEY WANDERERS VS PERTH GLORY", channel: "TNT Sports 1", hot: false }
       ], "SAT, DEC 5 • 04:40 PM MYT", "2026-12-05T16:40:00+08:00", 120),
       createMatch("A-LEAGUE", [
+        { teams: "WELLINGTON PHOENIX VS ADELAIDE UNITED", channel: "TNT Sports 2", hot: false }
+      ], "SUN, DEC 6 • 10:00 AM MYT", "2026-12-06T10:00:00+08:00", 120),
+      createMatch("A-LEAGUE", [
         { teams: "SYDNEY FC VS MELBOURNE VICTORY", channel: "TNT Sports 1", hot: false }
       ], "SUN, DEC 6 • 02:00 PM MYT", "2026-12-06T14:00:00+08:00", 120),
       createMatch("A-LEAGUE", [
+        { teams: "ADELAIDE UNITED VS MACARTHUR", channel: "TNT Sports 3", hot: false }
+      ], "FRI, DEC 11 • 04:40 PM MYT", "2026-12-11T16:40:00+08:00", 120),
+      createMatch("A-LEAGUE", [
         { teams: "PERTH GLORY VS MELBOURNE CITY", channel: "TNT Sports 1", hot: false }
       ], "FRI, DEC 11 • 06:45 PM MYT", "2026-12-11T18:45:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "AUCKLAND VS SYDNEY FC", channel: "TNT Sports 2", hot: false }
+      ], "SAT, DEC 12 • 12:00 PM MYT", "2026-12-12T12:00:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "CENTRAL COAST MARINERS VS BRISBANE ROAR", channel: "TNT Sports 2", hot: false }
+      ], "SAT, DEC 12 • 02:00 PM MYT", "2026-12-12T14:00:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "MELBOURNE VICTORY VS NEWCASTLE JETS", channel: "TNT Sports 2", hot: false }
+      ], "SAT, DEC 12 • 04:40 PM MYT", "2026-12-12T16:40:00+08:00", 120),
       createMatch("A-LEAGUE", [
         { teams: "WESTERN SYDNEY WANDERERS VS WELLINGTON PHOENIX", channel: "TNT Sports 1", hot: false }
       ], "SUN, DEC 13 • 02:00 PM MYT", "2026-12-13T14:00:00+08:00", 120),
@@ -1815,11 +2773,29 @@
         { teams: "ADELAIDE UNITED VS BRISBANE ROAR", channel: "TNT Sports 1", hot: false }
       ], "TUE, DEC 15 • 04:30 PM MYT", "2026-12-15T16:30:00+08:00", 120),
       createMatch("A-LEAGUE", [
+        { teams: "SYDNEY FC VS PERTH GLORY", channel: "TNT Sports 2", hot: false }
+      ], "FRI, DEC 18 • 04:40 PM MYT", "2026-12-18T16:40:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "WELLINGTON PHOENIX VS AUCKLAND", channel: "TNT Sports 2", hot: false }
+      ], "SAT, DEC 19 • 12:00 PM MYT", "2026-12-19T12:00:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "BRISBANE ROAR VS WESTERN SYDNEY WANDERERS", channel: "TNT Sports 2", hot: false }
+      ], "SAT, DEC 19 • 02:00 PM MYT", "2026-12-19T14:00:00+08:00", 120),
+      createMatch("A-LEAGUE", [
         { teams: "MELBOURNE CITY VS MELBOURNE VICTORY", channel: "TNT Sports 1", hot: false }
       ], "SAT, DEC 19 • 04:40 PM MYT", "2026-12-19T16:40:00+08:00", 120),
       createMatch("A-LEAGUE", [
+        { teams: "ADELAIDE UNITED VS NEWCASTLE JETS", channel: "TNT Sports 2", hot: false }
+      ], "SUN, DEC 20 • 02:00 PM MYT", "2026-12-20T14:00:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "MACARTHUR VS CENTRAL COAST MARINERS", channel: "TNT Sports 2", hot: false }
+      ], "MON, DEC 21 • 04:00 PM MYT", "2026-12-21T16:00:00+08:00", 120),
+      createMatch("A-LEAGUE", [
         { teams: "WESTERN SYDNEY WANDERERS VS NEWCASTLE JETS", channel: "TNT Sports 1", hot: false }
       ], "SAT, DEC 26 • 04:40 PM MYT", "2026-12-26T16:40:00+08:00", 120),
+      createMatch("A-LEAGUE", [
+        { teams: "MELBOURNE CITY VS AUCKLAND", channel: "TNT Sports 2", hot: false }
+      ], "SUN, DEC 27 • 03:00 PM MYT", "2026-12-27T15:00:00+08:00", 120),
       createMatch("A-LEAGUE", [
         { teams: "ADELAIDE UNITED VS CENTRAL COAST MARINERS", channel: "TNT Sports 1", hot: false }
       ], "SUN, DEC 27 • 05:00 PM MYT", "2026-12-27T17:00:00+08:00", 120),
@@ -1839,26 +2815,59 @@
         { teams: "AUCKLAND VS ADELAIDE UNITED", channel: "TNT Sports 1", hot: false }
       ], "FRI, JAN 1 • 12:00 PM MYT", "2027-01-01T12:00:00+08:00", 120),
       createMatch("A-LEAGUE WOMEN", [
+        { teams: "ADELAIDE UNITED VS SYDNEY FC", channel: "TNT Sports 2", hot: false }
+      ], "FRI, DEC 11 • 01:50 PM MYT", "2026-12-11T13:50:00+08:00", 120),
+      createMatch("A-LEAGUE WOMEN", [
+        { teams: "CANBERRA UNITED VS WELLINGTON PHOENIX", channel: "TNT Sports 3", hot: false }
+      ], "SAT, DEC 12 • 02:00 PM MYT", "2026-12-12T14:00:00+08:00", 120),
+      createMatch("A-LEAGUE WOMEN", [
+        { teams: "CENTRAL COAST MARINERS VS BRISBANE ROAR", channel: "TNT Sports 2", hot: false }
+      ], "SUN, DEC 13 • 02:00 PM MYT", "2026-12-13T14:00:00+08:00", 120),
+      createMatch("A-LEAGUE WOMEN", [
+        { teams: "MELBOURNE CITY VS MELBOURNE VICTORY", channel: "TNT Sports 3", hot: false }
+      ], "SAT, DEC 19 • 01:55 PM MYT", "2026-12-19T13:55:00+08:00", 120),
+      createMatch("A-LEAGUE WOMEN", [
+        { teams: "WELLINGTON PHOENIX VS BRISBANE ROAR", channel: "TNT Sports 2", hot: false }
+      ], "SUN, DEC 20 • 10:00 AM MYT", "2026-12-20T10:00:00+08:00", 120),
+      createMatch("A-LEAGUE WOMEN", [
+        { teams: "SYDNEY FC VS CENTRAL COAST MARINERS", channel: "TNT Sports 4", hot: false }
+      ], "SUN, DEC 20 • 02:00 PM MYT", "2026-12-20T14:00:00+08:00", 120),
+      createMatch("A-LEAGUE WOMEN", [
+        { teams: "MELBOURNE CITY VS SYDNEY FC", channel: "TNT Sports 2", hot: false }
+      ], "SUN, DEC 27 • 12:15 PM MYT", "2026-12-27T12:15:00+08:00", 120),
+      createMatch("A-LEAGUE WOMEN", [
+        { teams: "ADELAIDE UNITED VS CENTRAL COAST MARINERS", channel: "TNT Sports 3", hot: false }
+      ], "SUN, DEC 27 • 01:50 PM MYT", "2026-12-27T13:50:00+08:00", 120),
+      createMatch("A-LEAGUE WOMEN", [
+        { teams: "WESTERN SYDNEY WANDERERS VS CANBERRA UNITED", channel: "TNT Sports 2", hot: false }
+      ], "MON, DEC 28 • 02:00 PM MYT", "2026-12-28T14:00:00+08:00", 120),
+      createMatch("A-LEAGUE WOMEN", [
+        { teams: "MELBOURNE VICTORY VS WELLINGTON PHOENIX", channel: "TNT Sports 2", hot: false }
+      ], "TUE, DEC 29 • 01:15 PM MYT", "2026-12-29T13:15:00+08:00", 120),
+      createMatch("A-LEAGUE WOMEN", [
+        { teams: "BRISBANE ROAR VS PERTH GLORY", channel: "TNT Sports 2", hot: false }
+      ], "WED, DEC 30 • 01:50 PM MYT", "2026-12-30T13:50:00+08:00", 120),
+      createMatch("A-LEAGUE WOMEN", [
         { teams: "CENTRAL COAST MARINERS VS MELBOURNE CITY", channel: "TNT Sports 1", hot: false }
       ], "THU, DEC 31 • 01:50 PM MYT", "2026-12-31T13:50:00+08:00", 120),
-      createMatch("SCOTTISH PREMIERSHIP", [
-        { teams: "MOTHERWELL VS HIBERNIAN", channel: "5Plus", hot: false }
-      ], "SUN, NOV 29 • 01:45 AM MYT", "2026-11-29T01:45:00+08:00", 120),
       createMatch("FA CUP", [
         { teams: "WIMBORNE TOWN VS BRADFORD CITY", channel: "TNT Sports 1", hot: false }
       ], "SAT, DEC 5 • 03:30 AM MYT", "2026-12-05T03:30:00+08:00", 120),
       createMatch("FA CUP", [
-        { teams: "DOVER ATHLETIC VS LEICESTER CITY", channel: "BBC Two", hot: false }
+        { teams: "DOVER ATHLETIC VS LEICESTER CITY", channel: "BBC Two, TNT Sports 2", hot: false }
       ], "SUN, DEC 6 • 01:15 AM MYT", "2026-12-06T01:15:00+08:00", 120),
       createMatch("FA CUP", [
         { teams: "BARROW VS KIDDERMINSTER HARRIERS", channel: "TNT Sports 1", hot: false }
       ], "SUN, DEC 6 • 04:00 AM MYT", "2026-12-06T04:00:00+08:00", 120),
       createMatch("FA CUP", [
-        { teams: "SALISBURY CITY VS BLACKPOOL", channel: "BBC Two", hot: false }
+        { teams: "SALISBURY CITY VS BLACKPOOL", channel: "BBC Two, TNT Sports 2", hot: false }
       ], "SUN, DEC 6 • 08:15 PM MYT", "2026-12-06T20:15:00+08:00", 120),
       createMatch("FA CUP", [
         { teams: "FYLDE VS LUTON TOWN", channel: "TNT Sports 1", hot: false }
       ], "SUN, DEC 6 • 10:30 PM MYT", "2026-12-06T22:30:00+08:00", 120),
+      createMatch("FA CUP", [
+        { teams: "CREWE ALEXANDRA VS PLYMOUTH ARGYLE", channel: "TNT Sports 2", hot: false }
+      ], "SUN, DEC 6 • 11:15 PM MYT", "2026-12-06T23:15:00+08:00", 120),
       createMatch("FA CUP", [
         { teams: "PLYMOUTH PARKWAY VS BARNET", channel: "TNT Sports 1", hot: false }
       ], "MON, DEC 7 • 01:30 AM MYT", "2026-12-07T01:30:00+08:00", 120),
@@ -1872,96 +2881,93 @@
     }
 
     const aseanFootballMatches = [
-      createMatch("JORDAN LEAGUE", [
-        { teams: "AL BUQA'A VS AL JAZEERA", channel: "Jordan TV Sport", hot: false }
-      ], "THU, NOV 26 • 11:00 PM MYT", "2026-11-26T23:00:00+08:00", 120),
-      createMatch("PERSIAN GULF PRO LEAGUE", [
-        { teams: "ALUMINIUM ARAK VS PERSEPOLIS", channel: "Shabake 3", hot: false }
-      ], "FRI, NOV 27 • 08:45 PM MYT", "2026-11-27T20:45:00+08:00", 120),
-      createMatch("PERSIAN GULF PRO LEAGUE", [
-        { teams: "ESTEGHLAL KHUZESTAN VS MALAVAN", channel: "IRIB Baran", hot: false }
-      ], "FRI, NOV 27 • 09:00 PM MYT", "2026-11-27T21:00:00+08:00", 120),
-      createMatch("JORDAN LEAGUE", [
-        { teams: "SHABAB AL ORDON VS AL SALT", channel: "Jordan TV Sport", hot: false }
-      ], "FRI, NOV 27 • 10:00 PM MYT", "2026-11-27T22:00:00+08:00", 120),
-      createMatch("JORDAN LEAGUE", [
-        { teams: "AL WIHDAT VS DOQARAH", channel: "Jordan TV Sport", hot: false }
-      ], "SAT, NOV 28 • 12:30 AM MYT", "2026-11-28T00:30:00+08:00", 120),
-      createMatch("PERSIAN GULF PRO LEAGUE", [
-        { teams: "TRACTOR SAZI VS ZOB AHAN", channel: "IRIB Varzesh", hot: false }
-      ], "SAT, NOV 28 • 07:45 PM MYT", "2026-11-28T19:45:00+08:00", 120),
-      createMatch("SAUDI PRO LEAGUE", [
-        { teams: "AL HAZM VS AL NASSR", channel: "Fox Sports 2 USA, Prima Sport 4", hot: false }
-      ], "SAT, NOV 28 • 08:15 PM MYT", "2026-11-28T20:15:00+08:00", 120),
-      createMatch("PERSIAN GULF PRO LEAGUE", [
-        { teams: "ESTEGHLAL VS SANAT NAFT", channel: "Shabake 3", hot: false }
-      ], "SAT, NOV 28 • 08:45 PM MYT", "2026-11-28T20:45:00+08:00", 120),
-      createMatch("PERSIAN GULF PRO LEAGUE", [
-        { teams: "SEPAHAN VS NASSAJI MAZANDARAN", channel: "IRIB Tabarestan TV", hot: false }
-      ], "SAT, NOV 28 • 10:00 PM MYT", "2026-11-28T22:00:00+08:00", 120),
-      createMatch("JORDAN LEAGUE", [
-        { teams: "AL ARABI VS AL FAISALY", channel: "Jordan TV Sport", hot: false }
-      ], "SAT, NOV 28 • 10:00 PM MYT", "2026-11-28T22:00:00+08:00", 120),
-      createMatch("SAUDI PRO LEAGUE", [
-        { teams: "AL ITTIFAQ VS AL HILAL", channel: "Fox Sports 2 USA", hot: false }
-      ], "SAT, NOV 28 • 10:20 PM MYT", "2026-11-28T22:20:00+08:00", 120),
-      createMatch("JORDAN LEAGUE", [
-        { teams: "AL RAMTHA VS AL HUSSEIN", channel: "Jordan TV Sport", hot: false }
-      ], "SUN, NOV 29 • 12:30 AM MYT", "2026-11-29T00:30:00+08:00", 120),
-      createMatch("PERSIAN GULF PRO LEAGUE", [
-        { teams: "FOOLAD VS TRACTOR SAZI", channel: "IRIB Varzesh", hot: false }
-      ], "WED, DEC 2 • 09:00 PM MYT", "2026-12-02T21:00:00+08:00", 120),
-      createMatch("JORDAN LEAGUE", [
-        { teams: "DOQARAH VS AL BUQA'A", channel: "Jordan TV Sport", hot: false }
-      ], "WED, DEC 2 • 11:00 PM MYT", "2026-12-02T23:00:00+08:00", 120),
-      createMatch("PERSIAN GULF PRO LEAGUE", [
-        { teams: "ZOB AHAN VS ESTEGHLAL", channel: "Shabake 3", hot: false }
-      ], "THU, DEC 3 • 08:45 PM MYT", "2026-12-03T20:45:00+08:00", 120),
-      createMatch("JORDAN LEAGUE", [
-        { teams: "AL SALT VS AL ARABI", channel: "Jordan TV Sport", hot: false }
-      ], "THU, DEC 3 • 09:00 PM MYT", "2026-12-03T21:00:00+08:00", 120),
-      createMatch("JORDAN LEAGUE", [
-        { teams: "AL JAZEERA VS AL HUSSEIN", channel: "Jordan TV Sport", hot: false }
-      ], "FRI, DEC 4 • 12:00 AM MYT", "2026-12-04T00:00:00+08:00", 120),
-      createMatch("PERSIAN GULF PRO LEAGUE", [
-        { teams: "NASSAJI MAZANDARAN VS CHADORMALU SC", channel: "IRIB Tabarestan TV", hot: false }
-      ], "FRI, DEC 4 • 08:30 PM MYT", "2026-12-04T20:30:00+08:00", 120),
-      createMatch("PERSIAN GULF PRO LEAGUE", [
-        { teams: "PERSEPOLIS VS SEPAHAN", channel: "Shabake 3", hot: false }
-      ], "FRI, DEC 4 • 08:45 PM MYT", "2026-12-04T20:45:00+08:00", 120),
-      createMatch("JORDAN LEAGUE", [
-        { teams: "AL RAMTHA VS SHABAB AL ORDON", channel: "Jordan TV Sport", hot: false }
-      ], "FRI, DEC 4 • 09:00 PM MYT", "2026-12-04T21:00:00+08:00", 120),
-      createMatch("JORDAN LEAGUE", [
-        { teams: "AL FAISALY VS AL WIHDAT", channel: "Jordan TV Sport", hot: false }
-      ], "SAT, DEC 5 • 12:00 AM MYT", "2026-12-05T00:00:00+08:00", 120),
-      createMatch("PERSIAN GULF PRO LEAGUE", [
-        { teams: "MALAVAN VS SHAMS AZAR QAZVIN", channel: "IRIB Baran", hot: false }
-      ], "SAT, DEC 5 • 08:45 PM MYT", "2026-12-05T20:45:00+08:00", 120),
+      createMatch("I-LEAGUE", [
+        { teams: "SREENIDI DECCAN VS GOKULAM", channel: "DD Sports", hot: false }
+      ], "MON, NOV 30 • 06:30 PM MYT", "2026-11-30T18:30:00+08:00", 120),
+      createMatch("I-LEAGUE", [
+        { teams: "NAGALAND UNITED VS DEMPO", channel: "DD Sports", hot: false }
+      ], "MON, NOV 30 • 09:00 PM MYT", "2026-11-30T21:00:00+08:00", 120),
+      createMatch("AFC CHAMPIONS LEAGUE ELITE", [
+        { teams: "KASHIWA REYSOL VS CONG AN HANOI", channel: "beIN Sports Arabia 3", hot: false },
+        { teams: "POHANG STEELERS VS SHANGHAI PORT", channel: "beIN Sports Arabia 4", hot: false },
+        { teams: "VISSEL KOBE VS NEWCASTLE JETS", channel: "beIN Sports Arabia 2", hot: false }
+      ], "TUE, DEC 1 • 06:00 PM MYT", "2026-12-01T18:00:00+08:00", 120),
+      createMatch("AFC CHAMPIONS LEAGUE ELITE", [
+        { teams: "BEIJING GUOAN VS RATCHABURI", channel: "beIN Sports Arabia 6", hot: false },
+        { teams: "BURIRAM UNITED VS KYOTO SANGA", channel: "beIN Sports Arabia 7", hot: false },
+        { teams: "JOHOR DARUL TA'ZIM VS DAEJEON CITIZEN", channel: "beIN Sports Arabia 5", hot: false }
+      ], "TUE, DEC 1 • 08:15 PM MYT", "2026-12-01T20:15:00+08:00", 120),
+      createMatch("AFC CHAMPIONS LEAGUE ELITE", [
+        { teams: "JEONBUK MOTORS VS GAMBA OSAKA", channel: "beIN Sports Arabia 5", hot: false }
+      ], "WED, DEC 2 • 06:00 PM MYT", "2026-12-02T18:00:00+08:00", 120),
+      createMatch("AFC CHAMPIONS LEAGUE ELITE", [
+        { teams: "PORT FC VS KASHIMA ANTLERS", channel: "beIN Sports Arabia 6", hot: false }
+      ], "WED, DEC 2 • 08:15 PM MYT", "2026-12-02T20:15:00+08:00", 120),
       createMatch("AFC CHAMPIONS LEAGUE ELITE", [
         { teams: "ESTEGHLAL VS NEFTCHI", channel: "Futbol TV", hot: false }
       ], "TUE, DEC 8 • 02:15 AM MYT", "2026-12-08T02:15:00+08:00", 120),
+      createMatch("AFC CHAMPIONS LEAGUE TWO", [
+        { teams: "SEOUL VS MELBOURNE VICTORY", channel: "beIN Sports Arabia 3", hot: false },
+        { teams: "VIETTEL VS PERSIB", channel: "beIN Sports Arabia 2", hot: false }
+      ], "WED, DEC 2 • 06:00 PM MYT", "2026-12-02T18:00:00+08:00", 120),
+      createMatch("AFC CHAMPIONS LEAGUE TWO", [
+        { teams: "ADELAIDE UNITED VS BANGKOK GLASS", channel: "beIN Sports Arabia 5", hot: false },
+        { teams: "LION CITY SAILORS VS WOFOO TAI PO", channel: "beIN Sports Arabia 4", hot: false },
+        { teams: "MACHIDA ZELVIA VS TAMPINES ROVERS", channel: "beIN Sports Arabia 2", hot: false },
+        { teams: "SHANGHAI SHENHUA VS SVAY RIENG", channel: "beIN Sports Arabia 3", hot: false }
+      ], "THU, DEC 3 • 06:00 PM MYT", "2026-12-03T18:00:00+08:00", 120),
+      createMatch("AFC CHAMPIONS LEAGUE TWO", [
+        { teams: "KITCHEE VS KUCHING CITY", channel: "beIN Sports Arabia 6", hot: false },
+        { teams: "PHNOM PENH CROWN VS GANGWON", channel: "beIN Sports Arabia 8", hot: false }
+      ], "THU, DEC 3 • 08:15 PM MYT", "2026-12-03T20:15:00+08:00", 120),
       createMatch("AFC CHAMPIONS LEAGUE TWO", [
         { teams: "GOL GOHAR VS MUHARRAQ", channel: "IRIB Varzesh", hot: false }
       ], "WED, DEC 9 • 09:45 PM MYT", "2026-12-09T21:45:00+08:00", 120),
       createMatch("AFC CHAMPIONS LEAGUE TWO", [
         { teams: "AL WAHDA VS NASAF", channel: "Futbol TV", hot: false }
       ], "THU, DEC 10 • 12:00 AM MYT", "2026-12-10T00:00:00+08:00", 120),
-      createMatch("JORDAN LEAGUE", [
-        { teams: "AL BUQA'A VS AL HUSSEIN", channel: "Jordan TV Sport", hot: false }
-      ], "FRI, DEC 11 • 09:00 PM MYT", "2026-12-11T21:00:00+08:00", 120),
-      createMatch("SAUDI PRO LEAGUE", [
-        { teams: "AL KHOLOOD VS AL HILAL", channel: "Fox Sports 2 USA", hot: false }
-      ], "FRI, DEC 11 • 10:50 PM MYT", "2026-12-11T22:50:00+08:00", 120),
-      createMatch("JORDAN LEAGUE", [
-        { teams: "AL WIHDAT VS AL SALT", channel: "Jordan TV Sport", hot: false }
-      ], "SAT, DEC 12 • 12:00 AM MYT", "2026-12-12T00:00:00+08:00", 120),
+      createMatch("PERSIAN GULF PRO LEAGUE", [
+        { teams: "FOOLAD VS TRACTOR SAZI", channel: "IRIB Varzesh", hot: false }
+      ], "WED, DEC 2 • 09:00 PM MYT", "2026-12-02T21:00:00+08:00", 120),
+      createMatch("PERSIAN GULF PRO LEAGUE", [
+        { teams: "ZOB AHAN VS ESTEGHLAL", channel: "Shabake 3", hot: false }
+      ], "THU, DEC 3 • 08:45 PM MYT", "2026-12-03T20:45:00+08:00", 120),
+      createMatch("PERSIAN GULF PRO LEAGUE", [
+        { teams: "NASSAJI MAZANDARAN VS CHADORMALU SC", channel: "IRIB Tabarestan TV", hot: false }
+      ], "FRI, DEC 4 • 08:30 PM MYT", "2026-12-04T20:30:00+08:00", 120),
+      createMatch("PERSIAN GULF PRO LEAGUE", [
+        { teams: "PERSEPOLIS VS SEPAHAN", channel: "Shabake 3", hot: false }
+      ], "FRI, DEC 4 • 08:45 PM MYT", "2026-12-04T20:45:00+08:00", 120),
+      createMatch("PERSIAN GULF PRO LEAGUE", [
+        { teams: "MALAVAN VS SHAMS AZAR QAZVIN", channel: "IRIB Baran", hot: false }
+      ], "SAT, DEC 5 • 08:45 PM MYT", "2026-12-05T20:45:00+08:00", 120),
       createMatch("PERSIAN GULF PRO LEAGUE", [
         { teams: "ESTEGHLAL VS SHAMS AZAR QAZVIN", channel: "Shabake 3", hot: false }
       ], "SAT, DEC 12 • 08:45 PM MYT", "2026-12-12T20:45:00+08:00", 120),
       createMatch("PERSIAN GULF PRO LEAGUE", [
         { teams: "FAJR SEPASI VS TRACTOR SAZI", channel: "IRIB Varzesh", hot: false }
       ], "SAT, DEC 12 • 09:00 PM MYT", "2026-12-12T21:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "DOQARAH VS AL BUQA'A", channel: "Jordan TV Sport", hot: false }
+      ], "WED, DEC 2 • 11:00 PM MYT", "2026-12-02T23:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL SALT VS AL ARABI", channel: "Jordan TV Sport", hot: false }
+      ], "THU, DEC 3 • 09:00 PM MYT", "2026-12-03T21:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL JAZEERA VS AL HUSSEIN", channel: "Jordan TV Sport", hot: false }
+      ], "FRI, DEC 4 • 12:00 AM MYT", "2026-12-04T00:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL RAMTHA VS SHABAB AL ORDON", channel: "Jordan TV Sport", hot: false }
+      ], "FRI, DEC 4 • 09:00 PM MYT", "2026-12-04T21:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL FAISALY VS AL WIHDAT", channel: "Jordan TV Sport", hot: false }
+      ], "SAT, DEC 5 • 12:00 AM MYT", "2026-12-05T00:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL BUQA'A VS AL HUSSEIN", channel: "Jordan TV Sport", hot: false }
+      ], "FRI, DEC 11 • 09:00 PM MYT", "2026-12-11T21:00:00+08:00", 120),
+      createMatch("JORDAN LEAGUE", [
+        { teams: "AL WIHDAT VS AL SALT", channel: "Jordan TV Sport", hot: false }
+      ], "SAT, DEC 12 • 12:00 AM MYT", "2026-12-12T00:00:00+08:00", 120),
       createMatch("JORDAN LEAGUE", [
         { teams: "AL ARABI VS AL RAMTHA", channel: "Jordan TV Sport", hot: false }
       ], "SAT, DEC 12 • 09:00 PM MYT", "2026-12-12T21:00:00+08:00", 120),
@@ -1993,16 +2999,12 @@
         { teams: "AL WIHDAT VS AL JAZEERA", channel: "Jordan TV Sport", hot: false }
       ], "TUE, DEC 29 • 11:00 PM MYT", "2026-12-29T23:00:00+08:00", 120),
       createMatch("ASIAN CUP QUALIFICATION", [
-        { teams: "UZBEKISTAN VS JORDAN", channel: "Jordan TV Sport", hot: false }
-      ], "FRI, JAN 8 • 10:00 PM MYT", "2027-01-08T22:00:00+08:00", 120),
-      createMatch("ASIAN CUP QUALIFICATION", [
-        { teams: "JORDAN VS BAHRAIN", channel: "Jordan TV Sport, Bahrain Sport 1", hot: false }
+        { teams: "JORDAN VS BAHRAIN", channel: "Bahrain Sport 1", hot: false }
       ], "WED, JAN 13 • 10:00 PM MYT", "2027-01-13T22:00:00+08:00", 120),
       createMatch("ASIAN CUP QUALIFICATION", [
         { teams: "IRAQ VS AUSTRALIA", channel: "Al Iraqiya Sports", hot: false }
       ], "THU, JAN 14 • 10:00 PM MYT", "2027-01-14T22:00:00+08:00", 120),
       createMatch("ASIAN CUP QUALIFICATION", [
-        { teams: "KOREA DPR VS JORDAN", channel: "Jordan TV Sport", hot: false },
         { teams: "UZBEKISTAN VS BAHRAIN", channel: "Bahrain Sport 1", hot: false }
       ], "MON, JAN 18 • 10:00 PM MYT", "2027-01-18T22:00:00+08:00", 120)
     ];
@@ -2012,14 +3014,8 @@
     }
 
     const intlFriendliesMatches = [
-      createMatch("WOMEN'S INTERNATIONAL FRIENDLY", [
-        { teams: "FRANCE VS VENEZUELA", channel: "France 4", hot: false }
-      ], "SAT, NOV 28 • 04:00 AM MYT", "2026-11-28T04:00:00+08:00", 120),
-      createMatch("WOMEN'S INTERNATIONAL FRIENDLY", [
-        { teams: "ARGENTINA VS GERMANY", channel: "ZDF", hot: false }
-      ], "MON, NOV 30 • 07:15 AM MYT", "2026-11-30T07:15:00+08:00", 120),
       createMatch("INTERNATIONAL FRIENDLY", [
-        { teams: "USA VS JAMAICA", channel: "Telemundo", hot: false }
+        { teams: "USA VS JAMAICA", channel: "Telemundo, NBC Universo", hot: false }
       ], "MON, DEC 14 • 04:30 AM MYT", "2026-12-14T04:30:00+08:00", 120)
     ];
 
